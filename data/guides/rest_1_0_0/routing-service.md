@@ -2,12 +2,11 @@
 
 
 ## Routing service
-Performs route computations through the road network. Also performs isochrone and origin destination matrix calculations.
+Performs route computations through the road network. Also performs isochrone and origin-destination matrix calculations.
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples

@@ -1,8 +1,8 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Reverse-Geocoding service
-Reverse geocoding is the process of back (reverse) coding of a point location (latitude, longitude) to a readable address or place name. This permits the identification of nearby street addresses, places, and/or areal subdivisions such as neighbourhoods, county, state, or country. Combined with geocoding and routing services, reverse geocoding is a critical component of mobile location-based services and Enhanced 911 to convert a coordinate obtained by GPS to a readable street address which is easier to understand by the end user.
+Reverse geocoding is the process of converting a point location (latitude, longitude) to a readable address or place name. This permits the identification of nearby street addresses, places, and/or areal subdivisions such as neighbourhoods, counties, states, or countries. Combined with geocoding and routing services, reverse geocoding is a critical component of mobile location-based services and Enhanced 911 to convert a coordinate obtained by GPS to a readable street address which is easier for the end user to understand.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Reverse_geocoding)_
 
@@ -27,7 +27,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 ##### __action__: Name of service (action), here is `revgeocoding`.
 
-##### __radius__: Maximum search radius around GPS point. The value is in meter.
+##### __radius__: Maximum search radius around GPS point. The value is in meters.
 * Possible exceptions are `MissingRadiusParameterException`.
 
 ##### __version__: Version of BND protocol, here is `1.0.0`.
@@ -58,12 +58,12 @@ Format:
 * Available values are `XML`, `JSON` and `JSONP`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
-##### __language__: Define the language that will be used to perform the address lookup. Objects for which defined language code is not available, default language will be used. Values language Code - An US-ASCII string that defines an ISO 639-1 (2-letter) language code. The specials "IC" (no sensitive case) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
-* Example for French : `&LANGUAGE=FR`.
+##### __language__: Define the language that will be used to perform the address lookup. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (case-insensitive) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
+* Example for French: `&LANGUAGE=FR`.
 
-##### __maxResult__: The maximum number of items used to perform the research and returned items by the server.
+##### __maxResult__: The maximum number of items used to perform the search and returned by the server.
 * Default value: `1`.
 
 ##### __options__: Comma-separated list of one or more reverse-geocoding options.
@@ -71,19 +71,19 @@ Format:
  * `POLYLINE`: Return the list of coordinates of road segment.
  * `ROAD_FEATURE`: Return the network information of a road segment.
  * `SEGMENTID`: Return the segment ID (like link Id).
- * `START_AT_RADIUS`: Force to start research directly at radius passed in parameter.
+ * `START_AT_RADIUS`: Starts the search directly at the full radius given in the request (instead of expanding progressively).
  * `SKIP_EMPTY_STREETNAME`: Skip elements without street name if other element(s) have a street name.
  * `OPPOSITE_POSTAL_ADDRESS`: Return the opposite postal address only if different from postal address field.
- * `OPPOSITE_POSTAL_ADDRESS_ALWAYS`:Return the opposite postal address, always even if the values are same as postal address field.
+ * `OPPOSITE_POSTAL_ADDRESS_ALWAYS`: Always return the opposite postal address, even if the values are the same as postal address field.
  * `TRAFFIC`: Return the traffic information.
- * `TRAFFIC_HISTORICAL`: (Beta) Return the historical traffic information. the time stamp defined in each coordinates are used.
- * `TRAFFIC_PREDICTIVE`: Return the predictive traffic information. the time stamp defined in each coordinates are used.
- * `URBAN_AREA`: Set this flag to true if you need to know if the resulting matched point is in an urban area.
+ * `TRAFFIC_HISTORICAL`: (Beta) Return the historical traffic information. The timestamp defined in each coordinate is used.
+ * `TRAFFIC_PREDICTIVE`: Return the predictive traffic information. The timestamp defined in each coordinate is used.
+ * `URBAN_AREA`: Add this option if you need to know if the resulting matched point is in an urban area.
 * Possible exception is `NotValidOptionsParameterException`.
 
 ##### __speed__: Accessor to the GPS speed measure (in km/h).
 
-##### __transportType__: Transportation mode, Car, pedestrian, truck, etc.
+##### __transportType__: Transportation mode: car, pedestrian, truck, etc.
 * Available values:
  * `BICYCLE`: Bicycle.
  * `CAR`: Passenger car, tourist car.
@@ -97,7 +97,7 @@ Format:
 * Default value is `CAR`.
 * Possible exception is `NotValidTransportTypeParameterException`.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 
 ### Response
@@ -166,15 +166,15 @@ The bounding box contains a couple of coordinates that represent the bottom left
 ##### __RoadFeature__: Information about the road segment where the coordinate are matched.
 * AverageSpeed: Average speed in km/h.
 * Bridge: flag that indicates if road is part of a bridge or not.
-* CarPool: A flag that indicates if road is reserved to carpooling.
+* CarPool: A flag that indicates whether the road is reserved for carpooling.
 * ConditionalMaxSpeeds and ConditionalMaxSpeed:
  * type: condition type.
  * value: condition value (see HAZMAT, WEATHER, WEIGHT: in tenths of tons, trailer: in number of trailers, vehicle type: a mask of transportation modes).
  * speed: speed in km/h.
 * DirectionFlow: the direction of traffic flow per transportation modes.
 * Length: length in meters.
-* MainCategory: flag that enables discrimination within road's of a same FCC type (depends of map provider).
-* DualCarriageway: flag that indicates if road is part of a dual carriageway (e.g. with physical separation between opposite traffic sides). 0 for no or unknown. 1 for yes.
+* MainCategory: flag that distinguishes between roads of the same FCC type (depends on the map provider).
+* DualCarriageway: flag that indicates if road is part of a dual carriageway (i.e. with physical separation between opposite traffic directions). 0 for no or unknown. 1 for yes.
 * MaxSpeed: speed limit in km/h (0 if not available).
 * MaxSpeedVerified: maximum speed verified flag (true: verified, false: calculated).
 * MatchDir: the matching direction. Available values:
@@ -200,7 +200,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
  * `ELEVATOR`: elevator.
  * `ESCALATOR`: escalator.
  * `FOOTBRIDGE`: footbridge.
-* Tax: Indicates if road is submitted to a government tax (like German MAUT, etc). 0 means no tax, 1-3 defines the tax category (country dependent).
+* Tax: Indicates whether the road is subject to a government tax (like German MAUT, etc). 0 means no tax, 1-3 defines the tax category (country dependent).
 * Toll: Toll information. Available values:
  * `0`: no toll.
  * `1`: toll in positive direction.
@@ -234,11 +234,11 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * reason: flag to define the reason a road condition. Available values:
  * `NA`: not available.
  * `CONGESTION`: traffic congestion (jam).
- * `CARRIAGEWAY_REDUCED`: carriage-way reduced.
+ * `CARRIAGEWAY_REDUCED`: carriageway reduced.
  * `ACCIDENT`: accident.
  * `INCIDENT`: Incident.
  * `INFORMATION`: Information.
- * `NON_RECOMMANDED_ROAD`: Non re-commanded road.
+ * `NON_RECOMMANDED_ROAD`: Road not recommended.
  * `ROAD_CONDITION_DETERIORATED`: Road condition deteriorated.
  * `BLOCKED_ROAD`: Blocked road.
  * `ROAD_UNDER_CONTRUCTION`: Road under construction.

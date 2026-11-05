@@ -104,6 +104,3 @@ Enables additional output features such as polyline geometry.
 }
 ```
 
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

@@ -1,5 +1,5 @@
 # Charging Station service
-Returns the list of charging station (EVSE) around a coordinate.
+Returns the list of charging stations (EVSE) around a coordinate, along a corridor or within a bounding box.
 
 ## Sample
 For more details see the documentation API of [Charging Station service](index.html#subpage-rest_1_0_0-chargingstation-search-service.md).

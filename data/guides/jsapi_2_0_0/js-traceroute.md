@@ -110,7 +110,7 @@ new bemap.TraceRoute(context)
 | Field | Type | Notes |
 | --- | --- | --- |
 | `destinations` **R** | `Array<TraceRouteDestination>` | GPS samples wrapped as `TraceRouteDestination`. |
-| `routingVehicleProfile` | `bemap.RoutingVehicleProfile` | Same shape as Routing v2. |
+| `routingVehicleProfile` **R** | `bemap.RoutingVehicleProfile` | Same shape as Routing v2. Required: without it the server answers 400 "Vehicle profile (vp) is required!". |
 | `options` | `Array<String>` | `bemap.TraceRouteOptions.*` (16-flag enum). |
 | `language` | String (ISO 639-1) | |
 | `requestId` | String | Cancellation id. |

@@ -2,7 +2,7 @@
 
 # Mobile &amp; fleet — z/x/y tiles
 
-<p class="bemap-tagline">Delivery mode 2 of 2: classic <code>{z}/{x}/{y}.pbf</code> vector tiles for native mobile apps, fleet backends and batch jobs — the same map data as the browser PMTiles archive, one tile per request.</p>
+<p class="bemap-tagline">Delivery mode 2 of 2: classic <code>{z}/{x}/{y}.pbf</code> vector tiles for native mobile apps, fleet backends and batch jobs. It serves the same map data as the browser PMTiles archive, one tile per request.</p>
 
 <div class="bemap-callout">
 <strong>Decompress exactly once.</strong> Tiles are served <code>Content-Encoding: gzip</code>. Most HTTP clients inflate the body for you; gunzipping a second time is the single most common integration failure on this endpoint. Read <a href="#thegzipdecisionmatrix">the gzip decision matrix</a> before writing a byte of decoding code.<br>
@@ -16,7 +16,7 @@
 <li>Format: Mapbox Vector Tile (MVT, protobuf) — decode with <code>@mapbox/vector-tile</code>, <code>vtzero</code>, <code>go-mvt</code>, MapLibre Native, …</li>
 <li><code>&lt;map&gt;</code> resolves exactly like the PMTiles archive: <code>tilesFile → geoserver → 'default'</code>.</li>
 <li>Auth: <code>?token=&lt;JWT&gt;</code> query parameter, or the <code>X-Session-Token</code> header. Missing/invalid → <strong>401</strong>.</li>
-<li><strong>204 No Content</strong> on an out-of-data tile (open ocean) is normal — "nothing to draw here", not an error.</li>
+<li><strong>204 No Content</strong> means the archive holds no tile at this address — in practice a zoom beyond 14: render nothing or overzoom the z14 tile. An empty tile in range (open ocean) is a <strong>200</strong> with a few dozen bytes. Neither is an error.</li>
 <li>Zoom range <code>0–14</code>, scheme <code>xyz</code>. Token TTL ~1 h; rate limit 100 req/s per user; HTTPS only.</li>
 </ul>
 
@@ -26,7 +26,7 @@
 
 The JWT comes from `POST {tilesBase}/api/login` with HTTP Basic credentials — the full
 contract (response shape, TTL, the three ways to attach the token, refresh) lives on
-[Tiles authentication](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md). Keep credentials out of the app binary: in
+[Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md). Keep credentials out of the app binary: in
 production, fetch the token from your own backend.
 
 ```bash
@@ -38,7 +38,7 @@ TOKEN=$(curl -s -X POST "https://mptiles-api-beta.benomad.net/api/login" \
 ### 2. Fetch a tile
 
 ```bash
-# 200 with a tile body, or 204 when the tile is empty
+# 200 with a tile body (a few dozen bytes when empty), or 204 above zoom 14
 curl --compressed -s -o tile.mvt -w "%{http_code}\n" \
   -H "User-Agent: YourApp/1.0" \
   "https://mptiles-api-beta.benomad.net/default/12/2074/1409.pbf?token=$TOKEN"
@@ -74,7 +74,7 @@ Four steps, in whatever language your client is written in:
 4. Walk `layers[]` and repoint every layer whose `source` was the placeholder at the new source name. Then pass the modified style to the map.
 
 The style also carries a `metadata.place_label_placeholder` for bilingual labels —
-see [Styles &amp; placeholders](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md).
+see [Styles &amp; BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md).
 
 ### 4. Keep the session alive
 
@@ -98,7 +98,7 @@ rebuild the style JSON with the new token and hand it back to the map through wh
 
 | Request | Success | Notes |
 | --- | --- | --- |
-| `GET /<map>/{z}/{x}/{y}.pbf?token=<JWT>` | **200** tile · **204** empty | MVT (protobuf), gzip-encoded. |
+| `GET /<map>/{z}/{x}/{y}.pbf?token=<JWT>` | **200** tile · **204** no tile (zoom > 14) | MVT (protobuf), gzip-encoded. |
 | `POST /api/login` (HTTP Basic) | 200 `{ ok, username, token }` | Token TTL ~1 h. |
 | `GET /api/status?token=<JWT>` | 200 valid · **401** expired | Cheap liveness probe. |
 | `GET /api/default-style?token=<JWT>` | 200 | Style JSON with placeholders to substitute. |
@@ -109,7 +109,7 @@ rebuild the style JSON with the new token and hand it back to the map through wh
 | Code | Meaning | What to do |
 | --- | --- | --- |
 | `200` | Tile body follows | Decode as MVT. |
-| `204` | Empty tile, no body | Draw nothing. **Not an error.** |
+| `204` | No tile at this address (in practice zoom > 14), no body | Draw nothing or overzoom z14. **Not an error.** |
 | `401` | Missing / invalid / expired token | Re-login, rebuild the style. |
 | `403` | Map not entitled, or gateway blocked the User-Agent | Send a real UA; if it persists, ask BeNomad to provision the tileset. |
 | `429` | Rate limit (100 req/s per user) | Throttle; cap concurrency in bulk jobs. |
@@ -151,7 +151,7 @@ almost always this, not a credentials problem.
 
 ### Gotchas
 
-- **`204` treated as failure.** Clients that only special-case `200` will log errors, retry, and burn rate limit over open ocean. Handle `204` as an empty tile.
+- **`204` treated as failure.** Above zoom 14 the server answers `204`; clients that only special-case `200` will log errors and retry. Declare `maxzoom: 14` on the source (MapLibre then overzooms) or treat `204` as nothing to draw.
 - **Invalid MVT / protobuf parse error on bytes starting `1f 8b`** → you handed gzip to the MVT decoder. Decompress first.
 - **`not in gzip format` / `incorrect header check`** → you gunzipped bytes the client had already inflated. Decode as MVT directly.
 - **okhttp:** the default client auto-decompresses — but the moment you set your *own* `Accept-Encoding` header it stops, and you own the gunzip.
@@ -163,7 +163,7 @@ almost always this, not a credentials problem.
 ## See also
 
 - [BeNomad Tiles — overview](index.html#subpage-jsapi_2_0_0-js-tiles-overview.md) — the two delivery modes and when to pick which
-- [Tiles authentication](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — login, token TTL, refresh, the three ways to attach it
+- [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — login, token TTL, refresh, the three ways to attach it
 - [Web — PMTiles](index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md) — delivery mode 1 of 2, the browser path
-- [Styles &amp; placeholders](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) — substituting the source and bilingual-label placeholders
+- [Styles &amp; BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) — substituting the source and bilingual-label placeholders
 - [Tiles troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md) — symptom → cause → fix

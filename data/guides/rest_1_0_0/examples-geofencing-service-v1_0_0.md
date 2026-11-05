@@ -1,5 +1,5 @@
 # Geo-fencing
-A geo-fence is a virtual perimeter for a real-world geographic area. A geo-fence could be dynamically generated-as in a radius around a point location, or a geo-fence can be a predefined set of boundaries (such as school zones or neighborhood boundaries).
+A geofence is a virtual perimeter for a real-world geographic area. A geofence could be dynamically generated, as in a radius around a point location, or a geofence can be a predefined set of boundaries (such as school zones or neighborhood boundaries).
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geo-fence)_
 

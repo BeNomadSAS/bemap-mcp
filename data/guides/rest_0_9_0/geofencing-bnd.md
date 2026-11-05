@@ -1,11 +1,11 @@
 <span class="float-right shadow">![Fences on map](images/geofencing-bnd-fences_on_map.png =300x*)</span>
 
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
-## Geo-fencing service
+## Geofencing service
 
-A geo-fence is a virtual perimeter for a real-world geographic area. A geo-fence could be dynamically generated-as in a radius around a point location, or a geo-fence can be a predefined set of boundaries (such as school zones or neighborhood boundaries).
+A geofence is a virtual perimeter for a real-world geographic area. A geofence could be dynamically generated, as in a radius around a point location, or a geofence can be a predefined set of boundaries (such as school zones or neighborhood boundaries).
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geo-fence)_
 
@@ -30,7 +30,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 ##### __action__: Name of service (action), here is `geofencing`.
 
-##### __fence__: Define a fence shape to perform a intersection test between the route and fence.
+##### __fence__: Define a fence shape to perform an intersection test between the coordinates and the fence.
 This parameters can be repeated.
 * Example: `fence=1,POLYGON,7.07863,43.61533,7.07863,43.61533,7.08136,43.61156,7.0786,43.6153`.
 * Possible exception is `NotValidFenceParameterException`.
@@ -51,7 +51,7 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
 
 ##### __version__: Version of BND protocol, here is `1.0.0`.
 
-##### __xy__: The coordinates will be compared with the fences. This parameters can be repeated.
+##### __xy__: Coordinates to compare with the fences. This parameters can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 2. latitude: latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
@@ -72,14 +72,14 @@ Format:
 * Available values are `XML`, `JSON` and `JSONP`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
 ##### __options__: Comma-separated list of one or more geo-fencing options.
 * Available values:
  * `SEARCH`: Enable to search the fences with the `xy` coodinates, in this case the `xy` parameter can be use the radius, like `&xy=7.41692,43.73223,150`.
 * Possible exception is `NotValidOptionsParameterException`.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 ##### __xyType__: Define type of xy parameter used to perform a comparison between fence shapes and xy coordinates.
 * Available values:
@@ -89,7 +89,7 @@ Format:
 
 
 ### Response
-Return a list in same order of xy parameters (list of coordinates) with state INSIDE, OUTSIDE or INTERSECT.
+Returns a list in the same order as the `xy` parameters (list of coordinates), with the state INSIDE, OUTSIDE or INTERSECT.
 
 #### Details of fields
 
@@ -108,9 +108,9 @@ Return a list in same order of xy parameters (list of coordinates) with state IN
 
 | Values     | Illustration | Description |
 |:----------:|:------------:|-------------|
-| `INSIDE` | ![inside](images/geofencing-bnd-inside.svg =164x*) | Defines if the tested coordinate is in fence. |
-| `OUTSIDE`    | ![outside](images/geofencing-bnd-outside.svg =164x*) | Defines if the tested coordinate is out of fence. |
-| `INTERSECT` | ![intersect](images/geofencing-bnd-intersect.svg =164x*) | Position is not completely inside or outside but the shapes are intersected. |
+| `INSIDE` | ![inside](images/geofencing-bnd-inside.svg =164x*) | Defines if the tested coordinate is inside the fence. |
+| `OUTSIDE`    | ![outside](images/geofencing-bnd-outside.svg =164x*) | Defines if the tested coordinate is outside the fence. |
+| `INTERSECT` | ![intersect](images/geofencing-bnd-intersect.svg =164x*) | The position is neither completely inside nor outside; the shapes intersect. |
 
 ##### __CircleShape__: Circle geometry information of fence.
 * longitude: longitude of center of circle ([WGS84](index.html#page-glossary-coordinate_system.md)).

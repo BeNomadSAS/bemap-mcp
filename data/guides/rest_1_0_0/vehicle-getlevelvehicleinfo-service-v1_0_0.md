@@ -6,15 +6,15 @@
 
 This API returns the list of available vehicle information for a specified brand (by ID) and level.
 It can be used to populate dropdown lists (combo-boxes).
-The determined parameter values will be sent to the "find vehicle" API.
+The selected values can then be passed as parameters to the Find vehicles API.
 
 
 HTTP method `GET`.
 URI: `/bgis/service/vehicle/1.0/getlevelvehicleinfo`
 
 
-Please note that when asking for an info level, all lower level info has to be provided in the request (unless they're optional ; see the specified order below), and higher level info present in the request will not be taken into account.
-For example, when you try to get the available battery capacity values :
+Please note that when asking for an info level, all lower level info has to be provided in the request (unless they are optional; see the order below), and higher level info present in the request will not be taken into account.
+For example, when you request the available battery names:
 * if you do not provide a name value, the service will not work.
 * if you provide a DC charge power value, it will be ignored. 
 
@@ -42,9 +42,9 @@ Optional parameters:
 
 
 
-#### Requests sample
+#### Request samples
 
-##### Vehicles model name
+##### Vehicle model names
 
 For `level` parameter set to `NAME` and `brandId` of `Audi`.
 
@@ -79,7 +79,7 @@ Request:
 /bgis/service/vehicle/1.0/getlevelvehicleinfo?level=BATTERY_NAME&brandId=<brandId>&name=R8 e-tron5
 ```
 
-JSON Sample:
+Response:
 ```
 {"bemap":{"language":"javascript"}}
 [

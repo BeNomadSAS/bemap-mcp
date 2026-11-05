@@ -1,16 +1,16 @@
 # Charging station filter v1
 
-To define filter pattern that will filter charging station search results.
+This page describes how to define filter patterns that filter charging station search results.
 
 ### Filters parameter
 
-The charging station filters parameter is a list of `String` representing filter pattern on which the charging stations will be selected or not. Each filter pattern must be formatted according to the following pattern: `CLASS.FIELD OPERATOR VALUE`.
+The charging station filters parameter is a list of `String` values representing the filter patterns used to select charging stations. Each filter pattern must be formatted according to the following pattern: `CLASS.FIELD OPERATOR VALUE`.
 
-Filters support the OR operator `||` example: `Filter pattern 1 || Filter pattern 2` means a charging station will be accepted if it matches any of the two filter patterns. Can be used for two or more filter patterns.
+Filters support the OR operator `||`. For example, `Filter pattern 1 || Filter pattern 2` means a charging station will be accepted if it matches any of the two filter patterns. Can be used for two or more filter patterns.
 
 By default, a filter pattern is an exclusion rule: any object that does not comply with all of the filters will not be included in the response. Instead, you can also specify actions on a filter. A filter with an action will not exclude objects that do not match its condition, it will apply the action on the matching objects. To specify an action, the filter must follow the following pattern: `Filter pattern -> ACTION`. The filter pattern definition supports the OR operator.
 
-This page describes version 1 of the filters, the default of `filtersVersion` (charging station search) and `csfsVersion` (EV smart routing). Under version 2 an action also excludes what it does not match, like a filter without action: see [Charging station filter v2](index.html#page-chargingstation-filter-v2.md).
+This page describes version 1 of the filters, the default of `filtersVersion` (charging station search) and `csfsVersion` (EV Smart Routing). Under version 2 an action also excludes what it does not match, like a filter without action: see [Charging station filter v2](index.html#page-chargingstation-filter-v2.md).
 
 #### Filter pattern syntax:
 - __CLASS__: must be one of:
@@ -27,8 +27,8 @@ This page describes version 1 of the filters, the default of `filtersVersion` (c
   - `IN`: for a list of possible values separated by `;`.
   - `/=`: for a regular expression delimited by `/` at beginning and end of string. `/i` can be used as the end delimiter instead if the match should be case insensitive. The expression must match the whole value, and without `/i` it is case-sensitive: `pool.brand /= /Tesla/` and `pool.brand /= /tesla.*/` find no `Tesla Destination` pool, `/Tesla.*/` and `/tesla.*/i` find it.
 - __VALUE__: the value you want to be compared with the selected field value.
-- __ACTION__: Action to be executed if the filter pattern are matched. Formatted as `-> ACTION_KEY = ACTION_VALUE;`. The trailing `;` is mandatory: without it the action is not read, and the filter excludes like a filter without action. See below the available actions:
-  - `prefCoeff`: Represents the preference coefficient to apply (1 neutral value, >1 preferred, <1 to avoid) if the filter condition is met. The value must be a double. To prioritizes a network set `prefCoeff` value greater than 1 up to 10 ( ]1, 10] ). To avoid a network set `prefCoeff` value between 0.1 and 0.999999 ( [0.1, 1[ ).
+- __ACTION__: Action to be executed if the filter pattern is matched. Formatted as `-> ACTION_KEY = ACTION_VALUE;`. The trailing `;` is mandatory: without it the action is not read, and the filter excludes like a filter without action. The available actions are:
+  - `prefCoeff`: Represents the preference coefficient to apply (1 neutral value, >1 preferred, <1 to avoid) if the filter condition is met. The value must be a double. To prioritize a network, set the `prefCoeff` value greater than 1 up to 10 ( ]1, 10] ). To avoid a network set `prefCoeff` value between 0.1 and 0.999999 ( [0.1, 1[ ).
 
 Example of JSON representation:
 ```
@@ -81,8 +81,8 @@ The special filter `available`, on a pool, a station or a charging point, is `tr
 * __freeCharging__: Whether charging at this station is free. Type: `boolean`
 * __creditCardPayment__: Whether credit card payment is supported at this station. Type: `boolean`
 * __chargePass__: Name or id of charge pass. Type: `String`
-* __rfidAuth__: Whether the station supports RFID authentication. Type : `boolean`
-* __appAuth__: Whether the station supports Application authentication. Type : `boolean`
+* __rfidAuth__: Whether the station supports RFID authentication. Type: `boolean`
+* __appAuth__: Whether the station supports app authentication. Type: `boolean`
 ```
 {"bemap":{"language":"!include","url":"/bgis/service/documentation/1.0/buildchargingstationfilters.md?className=com.benomad.bgis.be.model.chargingStation.Station"}}
 ```
@@ -104,8 +104,4 @@ The special filter `available`, on a pool, a station or a charging point, is `tr
 ```
 
 
-> Note: Null values in a pool's vehicle access restrictions are considered as no restrictions and therefore are always compliant with any filters.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._
+> Note: Null values in a pool's vehicle access restrictions are treated as no restriction and therefore always pass any filter.

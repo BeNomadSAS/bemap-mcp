@@ -347,10 +347,7 @@ export function typeOf(node) {
   let label = types.join(' | ');
   if (node.enum) label = `enum ${label}`.trim();
   /* `format: byte` is a single base64 string, never an array of numbers —
-     the Java declaration says `byte[]`, the wire says otherwise. Unless the
-     source declares a single `byte`, which springdoc publishes the same way
-     and Jackson reads from a JSON number. */
-  if (node.format === 'byte' && /^(?:byte|Byte)$/.test(node['x-javaType'] ?? '')) return 'integer (Java byte)';
+     the Java declaration says `byte[]`, the wire says otherwise. */
   if (node.format === 'byte' || node.contentEncoding === 'base64') return 'string (base64)';
   if (node.format) label += ` (${node.format})`;
   return label;

@@ -67,10 +67,6 @@ export function fieldTable(fields, { full = false, withRequired = true, descript
       bits.push(`Also accepted as ${field.node['x-aliases'].map((alias) => `\`${alias}\``).join(', ')} — prefer \`${field.name}\`.`);
     }
     if (field.readOnly) bits.push('Read-only.');
-    const byte = field.node?.['x-javaType'] ? field.node : field.node?.items?.['x-javaType'] ? field.node.items : null;
-    if (byte) {
-      bits.push(`A JSON number from -128 to 127: the source declares a Java \`${byte['x-javaType']}\`. The specification says a base64 string (\`format: byte\`), which BeMap refuses for it.`);
-    }
     const text = cell(bits.filter(Boolean).join(' '));
     return withRequired
       ? `| ${name} | \`${cell(field.type)}\` | ${field.required ? '**required**' : ''} | ${text} |`
@@ -189,8 +185,6 @@ export function renderOperation(op, { detail = 'summary', snapshot = loadSnapsho
       const description = [
         clip(links(parameter.description ?? node.description ?? ''), full ? 2000 : 220),
         values ? `Values: ${enumCell(values, { full, limit: full ? 200 : 10 })}` : '',
-        /* A Java `byte`, which springdoc publishes as a base64 string. */
-        node['x-javaType'] ? 'A number from -128 to 127: the source declares a Java `byte`; base64 is refused.' : '',
       ]
         .filter(Boolean)
         .join(' ');

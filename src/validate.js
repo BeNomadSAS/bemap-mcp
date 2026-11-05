@@ -104,11 +104,10 @@ export function groupIssues(issues) {
 /**
  * The JSON types a property's schema declares, or `null` when it declares none
  * this check can read: a reference or a composition is an object, visited on
- * its own. A Java `byte` the specification calls a base64 string is a number.
+ * its own.
  */
 function declaredTypes(node) {
   if (!node || node.$ref || node.allOf || node.oneOf || node.anyOf) return null;
-  if (node.format === 'byte' && /^(?:byte|Byte)$/.test(node['x-javaType'] ?? '')) return ['integer'];
   const types = Array.isArray(node.type) ? node.type : node.type ? [node.type] : [];
   return types.length ? types : null;
 }
@@ -157,7 +156,6 @@ function typeProblem(value, node) {
 /** A declared type as a reader names it. */
 function typeLabel(node) {
   const types = declaredTypes(node) ?? [];
-  if (node?.['x-javaType']) return 'a number (a Java byte)';
   const article = (type) => (/^[aeiou]/.test(type) ? `an ${type}` : `a ${type}`);
   return types.filter((type) => type !== 'null').map(article).join(' or ');
 }

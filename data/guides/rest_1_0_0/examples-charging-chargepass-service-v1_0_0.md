@@ -1,8 +1,8 @@
 # Charge Pass service
-List of charge pass for a provider.
+List of charge passes for a provider.
 
-The charge pass can be used in the [Charging Stations](index.html#subpage-rest_1_0_0-examples-charging-station-service-v1_0_0.md), see the [API Charging Stations](index.html#subpage-rest_1_0_0-chargingstation-search-service.md)
-and the [EV Smart Routing](index.html#subpage-rest_2_0_0-examples-evsmartrouting-service-v2_0_0.md), see [API EV Smart Routing](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md).
+Charge passes can be used with the [Charging Stations](index.html#subpage-rest_1_0_0-examples-charging-station-service-v1_0_0.md) service (see the [API Charging Stations](index.html#subpage-rest_1_0_0-chargingstation-search-service.md))
+and the [EV Smart Routing](index.html#subpage-rest_2_0_0-examples-evsmartrouting-service-v2_0_0.md) service (see the [API EV Smart Routing](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md)).
 
 ## Sample
 For more details see the documentation API of [Charge Pass service](index.html#subpage-rest_1_0_0-chargingstation-chargepass-service.md).

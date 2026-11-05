@@ -2,17 +2,19 @@
 
 
 
-To change the graphic style in OpenLayer you can used the `STYLES` parameter. See the complete OpenLayer [example](index.html#page-examples-mapping-display-ol4.md).
+To change the graphic style in OpenLayers you can use the `STYLES` parameter. See the complete OpenLayers [example](index.html#page-examples-mapping-display-ol4.md).
 
 See the API of [WMS 1.1.1](index.html#page-mapping-wms-1-1-1-getmap.md) or [WMS 1.3.0](index.html#page-mapping-wms-1-3-0-getmap.md) or [BND 1.0.0](index.html#page-mapping-bnd.md) for more details on the protocols parameters.
 
-Here the `STYLES` parameter is set to ``traffic` to display the real time traffic information.
+Here the `STYLES` parameter is set to `traffic` to display the real time traffic information.
 Also the parameter `TRANSPARENT` is set to `true` and parameter `FORMAT` use `image/png24` as value.
 
 
 
 ```
 {"bemap":{"language":"javascript","mapid":"mapDefault","run":true,"hide":true}}
+document.getElementById('mapDefault').style.height = '420px';
+
 var mapDefault = new ol.Map({
   target: 'mapDefault',
   view: new ol.View({

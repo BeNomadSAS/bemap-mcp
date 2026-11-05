@@ -10,6 +10,11 @@ Convert geographic coordinates (latitude and longitude) into readable addresses.
 
 - [Reverse geocoding](index.html#subpage-rest_1_0_0-examples-reversegeocoding-service-v1_0_0.md)
 
+## Tutorials
+
+- [Reverse geocoding parameters](index.html#subpage-rest_1_0_0-tutorials-reversegeocoding-service-v1_0_0-parameters.md): all the parameters of the request.
+- [Reverse geocoding options](index.html#subpage-rest_1_0_0-tutorials-reversegeocoding-service-v1_0_0-options.md): how to use the `options` parameter.
+
 ## API reference
 
 - [Reverse geocoding](index.html#subpage-rest_1_0_0-reversegeocoding-service.md)

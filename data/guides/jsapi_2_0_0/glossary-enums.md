@@ -189,7 +189,7 @@ isochrone and matrix families, which do not apply to a trace. See
 | `DURATION_ASC` | Quickest to reach first. |
 | `DURATION_DESC` | Slowest first. |
 
-Distance is as-the-crow-flies; duration is drive time. For "the closest station" they
+Distance is the travel distance along the road network for the chosen transport mode, not as the crow flies; duration is travel time. For "the closest station" they
 frequently disagree, and duration is usually what the user means.
 
 ### `bemap.RevGeocodingOptions`
@@ -256,7 +256,7 @@ much later, with a much worse message.
 
 **Enums are not entitlements.** A constant existing in the bundle says nothing about
 whether your account may use the feature. `TRAFFIC` compiles for everyone and returns
-`403` without the grant. Check with the [ACL service](index.html#subpage-jsapi_2_0_0-js-acl-service.md).
+HTTP 400 without the grant. Check with the [ACL service](index.html#subpage-jsapi_2_0_0-js-acl-service.md).
 
 ### Gotchas
 

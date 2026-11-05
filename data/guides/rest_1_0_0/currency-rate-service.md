@@ -2,7 +2,7 @@
 
 
 ## Currency rate service
-To get single currency rate for a currency code.
+Returns the exchange rate of a single currency code.
 
 ### Summary
 1. Request
@@ -21,7 +21,7 @@ Sample: `/bgis/service/currency/1.0/rate?code=FJD`
 
 
 #### __Parameters__
-No parameters are required by this service.
+`code` (mandatory): the ISO 4217 currency code, e.g. `code=USD`.
 
 
 ### Response

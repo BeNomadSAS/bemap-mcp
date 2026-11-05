@@ -1,4 +1,4 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Feature service
@@ -65,36 +65,36 @@ Format:
 * Available values are `XML`, `JSON` and `JSONP`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
-##### __language__: Define the language that will be used to perform the address lookup. Objects for which defined language code is not available, default language will be used. Values language Code - An US-ASCII string that defines an ISO 639-1 (2-letter) language code. The specials "IC" (no sensitive case) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
-* Example for French : `&LANGUAGE=FR`.
+##### __language__: Define the language that will be used to perform the address lookup. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (case-insensitive) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
+* Example for French: `&LANGUAGE=FR`.
 
-##### __layers__: Comma-separated list of one or more layers name (or [BeNomad class id](index.html#page-sdk-jsiv-classids.md)) to be queried.
+##### __layers__: Comma-separated list of one or more layer names (or [BeNomad class id](index.html#page-sdk-jsiv-classids.md)) to be queried.
 See the page [Class ID list](index.html#page-sdk-jsiv-classids.md) to know the available values. 
 
-##### __maxResult__: The maximum number of items used to perform the research and returned items by the server. `0` to disable.
+##### __maxResult__: The maximum number of items used to perform the search and returned by the server. `0` to disable.
 * Default value: `0`.
 
 ##### __options__: Comma-separated list of one or more options.
 * Available values:
  * `REVGEOCODING_SEARCH`: Enable the road match search by reverse geocoding to return a postal address.
- * `POLYGON_SEARCH`: Enable the research on polygon layer type.
+ * `POLYGON_SEARCH`: Enable search on polygon layers.
  * `OTHER_SEARCH`: Enable the research on any layers type (POI, park, etc.). See the layers parameter.
  * `VISIBLE_FILTER`: Return only the objects visible on the map.
  * `POLYGON`: Return the list of coordinates of geometry.
  * `DISTANCE_FROMCENTER`: Calculate the distance in meters between the request center and each element.
- * `FILTERBY_RADIUS`: Exclude all out side element of request radius.
+ * `FILTERBY_RADIUS`: Exclude all elements outside the request radius.
  * `SORTBY_NEARTOFAR_FROMCENTER`: Can return a sorted list by distance between the request center and element, add the distance from the request center value in response. Value is in meters.
  * `TRAFFIC`: Return the traffic information.
- * `TRAFFIC_PREDICTIVE`: Return the predictive traffic information. the time stamp defined in each coordinates are used.
- * `TRAFFIC_HISTORICAL`: (Beta) Return the historical traffic information. the time stamp defined in each coordinates are used.
- * `RAWDATA`: Returns the native value of map data base (like SVS attributes).
+ * `TRAFFIC_PREDICTIVE`: Return the predictive traffic information. The timestamp defined in each coordinate is used.
+ * `TRAFFIC_HISTORICAL`: (Beta) Return the historical traffic information. The timestamp defined in each coordinate is used.
+ * `RAWDATA`: Returns the native values of the map database (like SVS attributes).
  * `SVS_ALL_CLASS`: Export all layers (class).
  * `SVS_ALL_ATTRIBUTE`: Export all attributes for each element found (form).
 * Possible exception is `NotValidOptionsParameterException`.
 
-##### __radius__: Maximum search radius around GPS point (xy parameter). The value is in meter.
+##### __radius__: Maximum search radius around GPS point (xy parameter). The value is in meters.
 * Possible exceptions are `MissingRadiusParameterException` and `NotValidRadiusParameterException`.
 
 ##### __styles__: Comma-separated list of one or more style name to be queried.
@@ -105,8 +105,8 @@ Mandatory if the options `SVS_ALL_CLASS` or `SVS_ALL_ATTRIBUTE` are set. Integer
 
 ##### __viewBbox__: Define a bounding box (in WGS84 format) to restrict the research.
 The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn.
-First couple of coordinates is composed by minimal values of longitude (X axis) and latitude (Y axis).
-Second couple of coordinates is composed by maximal values of longitude (X axis) and latitude (Y axis).
+First couple of coordinates is composed of minimal values of longitude (X axis) and latitude (Y axis).
+Second couple of coordinates is composed of maximal values of longitude (X axis) and latitude (Y axis).
 * URL Format: `&viewBbox=minimal X,minimal Y,maximal X,maximal Y`.
 * Example: `&viewBbox=1.13342,40.75561,6.51123,46.13342`.
 * Possible exceptions are `MissingBBoxParameterException` and `NotValidBBoxParameterException`.
@@ -119,7 +119,7 @@ Second couple of coordinates is composed by maximal values of longitude (X axis)
 * Default value is `-1`.
 * Possible exceptions are `MissingDimensionValueException` and `InvalidDimensionValueException`.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 ##### __xyShape__: Define the geometry interpretation of xy parameter(s). By default `CIRCLE`.
 * Available values:
@@ -190,11 +190,11 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * reason: flag to define the reason a road condition. Available values:
  * `NA`: not available.
  * `CONGESTION`: traffic congestion (jam).
- * `CARRIAGEWAY_REDUCED`: carriage-way reduced.
+ * `CARRIAGEWAY_REDUCED`: carriageway reduced.
  * `ACCIDENT`: accident.
  * `INCIDENT`: Incident.
  * `INFORMATION`: Information.
- * `NON_RECOMMANDED_ROAD`: Non re-commanded road.
+ * `NON_RECOMMANDED_ROAD`: Road not recommended.
  * `ROAD_CONDITION_DETERIORATED`: Road condition deteriorated.
  * `BLOCKED_ROAD`: Blocked road.
  * `ROAD_UNDER_CONTRUCTION`: Road under construction.

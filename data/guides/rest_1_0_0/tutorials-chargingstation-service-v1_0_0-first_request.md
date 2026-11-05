@@ -293,12 +293,8 @@ This response tells you:
 
 - It offers 3 Type 2 connectors, all rated at 11 kW.
 
-- The location is restricted access.
+- Access to the location is restricted.
 
 - No real-time availability info is provided (`availabilityStatus: NA`).
 
 You can now use this structure to interpret any search results and optionally display them on a map or in your UI.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

@@ -253,7 +253,7 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
         <select id="vehicle" title="Select your vehicle model" class="form-control"></select>
       </p>
       <p>
-        <span class="fas fa-suitcase"></span> <span id="payloadValue"></span> kg of extra payload (consumables or passengers weight for example).
+        <span class="fas fa-suitcase"></span> <span id="payloadValue"></span> kg of extra payload (for example, consumables or passengers' weight).
         <div id="payloadSlider"></div>
       </p>
       <p>&nbsp;</p>
@@ -431,11 +431,11 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
         </div>
         <div class="row table-even-tok">
           <div class="col-sm-6 feature-label">Weight (x0.1 t)</div>
-          <div class="col-sm-6 feature-content"><input type="text" id="vehicleFeatureWeight" value="" title="Weight of vehicle in tens of metric tons, e.i: 3.5t = `35`." class="form-control" /></div>
+          <div class="col-sm-6 feature-content"><input type="text" id="vehicleFeatureWeight" value="" title="Weight of vehicle in tenths of metric tons, e.i: 3.5t = `35`." class="form-control" /></div>
         </div>
         <div class="row table-even-tik">
           <div class="col-sm-6 feature-label">Axle weight (x0.1 t)</div>
-          <div class="col-sm-6 feature-content"><input type="text" id="vehicleFeatureAxleWeight" value="" title="Axle weight in tens of metric tons, e.i: 1.2t = `12`." class="form-control" /></div>
+          <div class="col-sm-6 feature-content"><input type="text" id="vehicleFeatureAxleWeight" value="" title="Axle weight in tenths of metric tons, e.i: 1.2t = `12`." class="form-control" /></div>
         </div>
         <div class="row table-even-tok">
           <div class="col-sm-6 feature-label">Number of trailers</div>
@@ -467,12 +467,12 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
         </div>
         <div class="row table-even-tik">
           <div class="col-sm-6 feature-label">Vehicle weight</div>
-          <div class="col-sm-6 feature-content"><input type="text" id="vehicleFeatureVehWeight" value="" title="Defines vehicle's weight in tens of tons (use field weight to define total weight : vehicle + trailer)." class="form-control" /></div>
+          <div class="col-sm-6 feature-content"><input type="text" id="vehicleFeatureVehWeight" value="" title="Defines vehicle's weight in tenths of tons (use field weight to define total weight : vehicle + trailer)." class="form-control" /></div>
         </div>
         <div class="row table-even-tok">
           <div class="col-sm-6 feature-label">Use physical features only</div>
           <div class="col-sm-6 feature-content">
-            <select id="vehicleFeatureOnlyPhysical" value="false" title="Defines if vehicle's weight (weight, weight per axle and trailers) and hazardous materials (hazardous materials and ADR) should be ignored outside respectively bridges and tunnels. By default is set to false." class="form-control">
+            <select id="vehicleFeatureOnlyPhysical" value="false" title="Defines if vehicle's weight (weight, weight per axle and trailers) and hazardous materials (hazardous materials and ADR) should be ignored except on bridges (weight) and in tunnels (hazardous materials). By default is set to false." class="form-control">
               <option value="false">False</option>
               <option value="true">True</option>
             </select>

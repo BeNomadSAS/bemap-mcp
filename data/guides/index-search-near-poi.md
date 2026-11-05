@@ -12,7 +12,7 @@ Find POIs (restaurants, hotels, etc.) around a location. Results can be limited 
 
 ## API reference
 
-- [Near POI](index.html##subpage-rest_1_0_0-nearpoi-service.md)
+- [Near POI](index.html#subpage-rest_1_0_0-nearpoi-service.md)
 
 ### Additional API references
 

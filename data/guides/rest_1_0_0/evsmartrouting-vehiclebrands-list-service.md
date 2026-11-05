@@ -2,7 +2,7 @@
 
 
 ## EV Brands list service
-List of electrical vehicle brand.
+List of electric vehicle brands.
 
 __DEPRECATED API__: please use the [Get brands API of Vehicle Service](index.html#subpage-rest_1_1_0-vehicle-getbrands-service-v1_1_0.md).
 

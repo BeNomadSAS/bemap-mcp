@@ -1,4 +1,4 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Geoserverinfo service
@@ -36,17 +36,17 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * Available values are `XML`, `JSON` and `JSONP`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
-##### __language__: Define the language that will be used. Objects for which defined language code is not available, default language will be used. Values language Code - An US-ASCII string that defines an ISO 639-1 (2-letter) language code. The specials "IC" (no sensitive case) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
-* Example for French : `&LANGUAGE=FR`.
+##### __language__: Define the language that will be used. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (case-insensitive) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
+* Example for French: `&LANGUAGE=FR`.
 
 ##### __layersInfoOptions__: Comma-separated list of one or more options.
 * Available values:
  * `COUNTRY_NAME`: Enable country name.
 * Possible exception is `NotValidOptionsParameterException`.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 
 ### Response
@@ -87,7 +87,7 @@ The bounding box parameter is contains a couple of coordinates that represent th
  * maxX: maximal value of longitude (X axis).
  * maxY: maximal value of latitude (Y axis).
 
-##### __TransportTypes__: Transportation mode, Car, pedestrian, truck, etc.
+##### __TransportTypes__: Transportation mode: car, pedestrian, truck, etc.
 * Available values:
  * `BICYCLE`: Bicycle.
  * `CAR`: Passenger car, tourist car.

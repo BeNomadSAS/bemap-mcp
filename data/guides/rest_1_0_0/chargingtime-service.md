@@ -2,12 +2,11 @@
 
 
 ## Charging Time service
-Computes an estimated charging time, based on energy vehicle feature (`vehicle` or `evf` parameters), connector power and charge need.
+Computes an estimated charging time, based on the vehicle (`vehicle` or `energyVehicleFeature` parameter), connector power and charge need.
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples
@@ -42,7 +41,7 @@ POST data:
 
 
 ### Response
-The calculated charging time for an electrical vehicle.
+The calculated charging time for an electric vehicle.
 
 #### Details of fields
 

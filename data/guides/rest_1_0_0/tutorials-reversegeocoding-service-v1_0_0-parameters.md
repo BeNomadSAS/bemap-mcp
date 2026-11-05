@@ -23,7 +23,7 @@ Each section includes:
 Specify the exact location (latitude & longitude) to reverse geocode and get the nearest address or place name.
 
 💡 **Description**
-Defines the geographical coordinates used to search for an address. This is the core parameter and mandatory.
+Defines the geographical coordinates used to search for an address. This core parameter is mandatory.
 
 🔧 **How to include**
 ```
@@ -1376,7 +1376,3 @@ Some roads and addresses vary depending on the **type of vehicle** or transport.
   "maximunResult": 5
 }
 ```
-
----
-
-_BeNomad MCP: a tutorial BeMap does not publish yet, served until it does (BEMAP-1938)._

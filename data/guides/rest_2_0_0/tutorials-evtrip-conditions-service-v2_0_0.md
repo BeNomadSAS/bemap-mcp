@@ -22,11 +22,11 @@ When this option is enabled (`true`), the EV routing engine is meant to suggest 
 - **Optimize energy consumption**
 - **Bypass low-power charging stations** in favor of better options further ahead
 
-Instead of simply driving as fast as possible, the algorithm may recommend slowing down **to skip an extra charging stop** — resulting in faster **total travel time.**
+Instead of simply driving as fast as possible, the algorithm may recommend slowing down **to skip an extra charging stop**, resulting in a shorter **total travel time.**
 
 > ⚠️ This is a recommendation, not a restriction — the driver is still free to ignore it.
 
-> ⚠️ Measured on prod (29 September 2026): no request field selects an algorithm version, and no response field carries a recommended speed. The example below answers exactly as it does without the flag — the same route, the same charge, the same response, with or without `routeDetails`.
+> ⚠️ Measured on production (29 September 2026): no request field selects an algorithm version, and no response field carries a recommended speed. The example below answers exactly as it does without the flag — the same route, the same charge, the same response, with or without `routeDetails`.
 
 🔧 How to enable
 
@@ -237,7 +237,7 @@ You want to **include charging stations** even if their **availability status is
 
 💡 **What it does**
 
-By default, the routing service **excludes charging stations** with an availability status marked as `NA` (Not Available or Unknown).
+By default, the routing service **excludes charging stations** with an availability status marked as `NA` (unknown availability).
 Setting `allowNaStatus: true` allows the algorithm to consider these stations during route planning — useful when coverage is sparse or data is incomplete.
 
 🔧 **How to enable**
@@ -443,7 +443,7 @@ Add `allowNaStatus: true` to the `condition` block in your routing request.
 <a name="evsmartrouting_alternative_tutorial"></a>
 ✅ **Use case**
 
-You want to compare different route options for the same trip — for example, to choose between the fastest, shortest, or most energy-efficient route.
+You want to compare different route options for the same trip, for example to offer the driver a second route option.
 
 💡 **What it does**
 
@@ -456,13 +456,13 @@ The number indicates the index of the alternative in the list of available optio
 
 🔧 **How to enable**
 
-Add `alternative: 1` (or other non-zero index) to the condition block of your request.
+Add `alternative: 1` (or another non-zero index) to the condition block of your request.
 ```
 "condition": {
   "alternative": 1
 },
 ```
-> ⚠️ Send `alternative` as a number. The specification shows it as a base64 string (`format: byte`), but BeMap reads a number: `1` and `"1"` answer `200`, while `"AQ=="` answers `400 INVALID_ARGUMENT` *"Invalid request"*, which names no field (measured on prod, 29 September 2026).
+> ⚠️ Send `alternative` as a number. The specification shows it as a base64 string (`format: byte`), but BeMap reads a number: `1` and `"1"` answer `200`, while `"AQ=="` answers `400 INVALID_ARGUMENT` *"Invalid request"*, which names no field (measured on production, 29 September 2026).
 
 📦 **Example**
 ```
@@ -604,14 +604,14 @@ Add `alternative: 1` (or other non-zero index) to the condition block of your re
 <a name="evsmartrouting_chargePluggingTime_tutorial"></a>
 ✅ **Use case**  
 
-You want to simulate more realistic charging stops by accounting for **fixed time needed to plug in, to start charging and to unplug.**.
+You want to simulate more realistic charging stops by accounting for **fixed time needed to plug in, to start charging and to unplug.**
 
 💡 **What it does**  
 
 Adds a fixed time (in seconds) to every charging stop during the trip.  
 This reflects the real-world time needed to plug, begin charging and unplug.
 
-📌 Default: `300` seconds — a request without the field already adds 5 minutes to each stop. Send `0` to leave it out.
+📌 Default: `300` seconds; a request without the field already adds 5 minutes to each stop. Send `0` to leave it out.
 
 🔧 **How to enable**  
 
@@ -790,9 +790,9 @@ Each object is of type `ChargeTimeSlotFront`; only `duration` is required:
 - `maxWalkingDistance`: Max distance (in meters) from POI to the vehicle, from `50` to `1000` (default: `1000`)
 - `serviceCategory`: Logical expression to filter POI categories. Example: (`7315`) [Service Category Reference](index.html#page-sdk-jsiv-classids.md)
 
-> ⚠️ The window is read as local time, and an offset such as `+02:00` is dropped. Measured on prod (29 September 2026), the example below: departing from Paris at `1752126600000` (epoch milliseconds, see `departureTime`: 05:50 UTC, 07:50 Paris time), a `08:00:00`–`10:00:00` window gave a stop from 07:11 to 07:41 UTC, i.e. 09:11–09:41 Paris time.
+> ⚠️ The window is read as local time, and an offset such as `+02:00` is dropped. Measured on production (29 September 2026), the example below: departing from Paris at `1752126600000` (epoch milliseconds, see `departureTime`: 05:50 UTC, 07:50 Paris time), a `08:00:00`–`10:00:00` window gave a stop from 07:11 to 07:41 UTC, i.e. 09:11–09:41 Paris time.
 
-A window the journey cannot use is reported in `journeys[].timeSlotWarns` — `TSS_NO_POOL_FOUND`, `TSS_IGNORED_BEGIN_AFTER_ARRIVAL` — and the route is computed without it; a window that ends before the departure answers `400 CANNOT_PERFORM_ROUTING` (measured on prod, 29 September 2026).
+A window the journey cannot use is reported in `journeys[].timeSlotWarns` — `TSS_NO_POOL_FOUND`, `TSS_IGNORED_BEGIN_AFTER_ARRIVAL` — and the route is computed without it; a window that ends before the departure answers `400 CANNOT_PERFORM_ROUTING` (measured on production, 29 September 2026).
 ```
   "condition": {
     "chargeTimeSlots": [
@@ -813,7 +813,7 @@ Use the following operators:
 - `|` for OR
 - `&` for AND
 - `!` for NOT
-- `()` to group expressions Refer to the glossary for full POI class ID list.
+- `()` to group expressions. Refer to the glossary for the full list of POI class IDs.
   
 📦 **Example**
 ```
@@ -962,13 +962,13 @@ Use the following operators:
 ## 🔌 chargingStationDeprecatedConnector – Allow deprecated charging connector types
 ✅ **Use case**
 
-Some charging stations are still described with **deprecated connector types** — legacy ids of BeMap's connector catalogue, which duplicate current ones (e.g. `3` "Attached cable Combo-Type 2" beside `38` "Type 2 Combo", `2` "Attached cable CHAdeMO" beside `36` "CHAdeMO") — and you want the routing engine to include **charging stations with these deprecated connectors**.
+Some charging stations are still described with **deprecated connector types** — legacy IDs of BeMap's connector catalogue, which duplicate current ones (e.g. `3` "Attached cable Combo-Type 2" beside `38` "Type 2 Combo", `2` "Attached cable CHAdeMO" beside `36` "CHAdeMO") — and you want the routing engine to include **charging stations with these deprecated connectors**.
 
 > 📘 Deprecated does not mean an old plug standard: CHAdeMO (`36`) and Type 1 (`31`) are current ids (`deprecated: false`). The deprecated ids are `0`–`29`, `33`, `56`–`57`, `59`–`64` and `67`: `GET /bgis/service/chargingstation/connector/list/1.0?deprecatedConnector=true` lists them with `deprecated: true` — see the [Charging station connector service](index.html#subpage-rest_1_0_0-chargingstation-connector-service.md).
 
 💡 **What it does**
 
-By default, the EV Routing API uses only the connector types of the vehicle — those the vehicle database defines for it, or the list you send in `condition.connectorTypes` — to filter compatible charging stations.
+By default, the EV Smart Routing API uses only the connector types of the vehicle — those the vehicle database defines for it, or the list you send in `condition.connectorTypes` — to filter compatible charging stations.
 
 If `chargingStationDeprecatedConnector` is set to `true`, then stations that only support deprecated types can be included in the route, if those connectors match your vehicle's capabilities.
 
@@ -1127,7 +1127,7 @@ This is especially useful for:
 - Only available for electric vehicles (EVs)
 - The routing engine calculates the CO₂ saved along the route, compared to an equivalent ICE vehicle.
   
-When enabled, the routing engine calculates **estimated CO₂ emissions** for the entire trip, based on vehicle characteristics, energy consumption, and routing data.
+When enabled, the routing engine calculates the **estimated CO₂ emissions saved** over the entire trip, compared to an equivalent ICE vehicle, based on vehicle characteristics, energy consumption, and routing data.
 > 📏 Result is expressed in kilograms (kg).
 
 🔧 **How to enable**<br>
@@ -1268,7 +1268,7 @@ Set the boolean field in the `condition` block:
 You want to **restrict the route to charging stations compatible with your vehicle’s connector(s)**.
 Useful when:
 
-- Your vehicle only supports specific connectors (e.g., CCS, CHAdeMO, Type2)
+- Your vehicle only supports specific connectors (e.g., CCS, CHAdeMO, Type 2)
 - You want to avoid deprecated or incompatible connectors
 
 💡 **What it does**
@@ -1284,7 +1284,7 @@ Provide a list of connector IDs in the `connectorTypes` field inside the `condit
 ```
 > 📘 The connector IDs correspond to internal enum values (e.g., 32 = Type 2, AC; 38 = Type 2 Combo, the CCS, DC).
 The full list of IDs, with each one's current type and maximum power, is returned by `GET /bgis/service/chargingstation/connector/list/1.0` — see the [Charging station connector service](index.html#subpage-rest_1_0_0-chargingstation-connector-service.md).
-Measured on prod (29 September 2026), the example trip with `[32]` alone charges on AC at 7.2 kW for 4,772 s; with `[38]`, on DC at 77 kW for 454 s.
+Measured on production (29 September 2026), the example trip with `[32]` alone charges on AC at 7.2 kW for 4,772 s; with `[38]`, on DC at 77 kW for 454 s.
 
 📦 **Example**
 ```
@@ -1627,7 +1627,7 @@ Provide the `departureTime` field inside the `condition` block.
 
 You can use two formats:
 
-- 🕰️ **Epoch timestamp in milliseconds** (UTC) — recommended:
+- 🕰️ **Epoch timestamp in milliseconds** (UTC, recommended):
 
   - `"1672531200000"` (a number is accepted too)
 
@@ -1637,7 +1637,7 @@ You can use two formats:
   - `"2011-12-03T10:15:30+01:00"`
   - `"2011-12-03T10:15:30+01:00[Europe/Paris]"`
 
-> ⚠️ An ISO time loses its offset: the wall-clock time is read as UTC. Measured on prod (29 September 2026): `"2026-10-10T08:00:00+02:00"`, `"2026-10-10T08:00:00"` and `"2026-10-10T08:00:00+02:00[Europe/Paris]"` all depart at `1791619200000` — 08:00 UTC, two hours late for Paris — while the same instant in epoch milliseconds, `"1791612000000"`, departs at 06:00 UTC as sent. Send epoch milliseconds.
+> ⚠️ An ISO time loses its offset: the wall-clock time is read as UTC. Measured on production (29 September 2026): `"2026-10-10T08:00:00+02:00"`, `"2026-10-10T08:00:00"` and `"2026-10-10T08:00:00+02:00[Europe/Paris]"` all depart at `1791619200000` — 08:00 UTC, two hours late for Paris — while the same instant in epoch milliseconds, `"1791612000000"`, departs at 06:00 UTC as sent. Send epoch milliseconds.
 
 📦 **Example** — departing on 10 July 2025 at 08:00 Paris time (06:00 UTC):
 ```
@@ -1815,7 +1815,7 @@ To use custom values:
 ```
 🧩 **Custom fields (used with `mode: CUSTOM`)**
 - `limitMaxSpeed`	:	Max speed in km/h. Null uses vehicle's DB. Use with `allowOverVehSpdLim`.
-- `allowOverVehSpdLim` : Allows to exceed max speed in DB.
+- `allowOverVehSpdLim` : Allows exceeding the maximum speed stored in the vehicle database.
 - `maxAcc` : Average acceleration (m/s²), > 0. Example: 1.25
 - `maxDec` : Average deceleration (m/s²), < 0. Example: -1.25
 - `sps`	:	Road-type speed adjustment list (`SpeedPonderationFront`).
@@ -1986,7 +1986,7 @@ To use custom values:
 **📊 Tips**
 
 - Use `ECO` to simulate energy saving strategies.
-- Use `SPORT` to simulate real-time driving with time constraints.
+- Use `SPORT` to simulate a fast, dynamic driving style (stronger acceleration, highways preferred).
 - Use `CUSTOM` for total control over routing physics.
 ---
 <a name="evsmartrouting_encodedGeometry_tutorial"></a>
@@ -2190,7 +2190,7 @@ You want to influence how the route is calculated — for example, to **avoid to
 
 💡 **What it does**
 
-The `criterias` field lets you specify a list of **route constraints** or **preferences**. Each criteria modifies how the routing engine computes the path, such as avoiding certain road types or using traffic data.
+The `criterias` field lets you specify a list of **route constraints** or **preferences**. Each criterion modifies how the routing engine computes the path, such as avoiding certain road types or using traffic data.
 
 🔧 **How to enable**
 
@@ -2298,7 +2298,7 @@ You want to **display the full route line** on a map using raw coordinates (poly
 When `geometry` is set to `true`, the API returns the entire route geometry as a sequence of longitude/latitude points.<br>
 If set to `false`, no route shape is returned — you’ll still receive steps, distances, and metadata, but not the full path.
 
-📌 Default: `false` — a request without the field returns no geometry (measured on prod, 29 September 2026, with the example below: 4,456 characters and no `geometry` without the field, 66,576 characters with `geometry: true`). The specification says *"True by default"*.
+📌 Default: `false` — a request without the field returns no geometry (measured on production, 29 September 2026, with the example below: 4,456 characters and no `geometry` without the field, 66,576 characters with `geometry: true`). The specification says *"True by default"*.
 
 🔧 **How to enable**
 ```
@@ -2389,7 +2389,7 @@ The response includes a geometry field with an array of coordinates forming the 
 ## 🔄 ignoreAvailableStatus – Use all charging pools, even those with unknown status
 ✅ **Use case**
 
-You want to **maximize the number of available charging stations**, even if their real-time availability is unknown or not provided by the CSP.
+You want to **maximize the number of usable charging stations**, even if their real-time availability is unknown or not provided by the charging station provider (CSP).
 
 This is useful in rural areas or networks with incomplete availability data.
 
@@ -2745,7 +2745,7 @@ This parameter **caps the maximum state of charge (SoC)** the vehicle is allowed
 <a name="evsmartrouting_minArrivalBatLvl_tutorial"></a>
 ## 🎯 minArrivalBatLvl – Minimum battery level at arrival
 ✅ **Use case**
-You want to **arrive at your destination with a minimum battery charge**, for safety margin, operational needs, or to avoid full depletion.
+You want to **arrive at your destination with a minimum battery charge**, for a safety margin, operational needs, or to avoid full depletion.
 
 💡 **What it does**
 This parameter defines the **lowest acceptable battery level** (in %) when reaching the final destination.
@@ -3332,7 +3332,7 @@ These details may include:
 
 Each `ROUTE` event then carries `routeConsumptions[]`, one point every `routeDetailsFreq` seconds (60 by default), each with `lon`, `lat`, `alt`, `time`, `distFromStart`, `speed`, `cumulativeConsumption`, `consumption` and `batteryLevel`. No extra key is needed.
 
-> ⚠️ Measured on prod (29 September 2026): turning `routeDetails` on can change the trip's battery levels and charging cost, depending on `routeDetailsFreq` — on the same 325,881 m and 66.35 kWh. Without `routeDetails`, the example arrives at 10 %, with a charge arriving at 10.42 % for 5.42 EUR (without VAT); with `routeDetailsFreq: 120`, at 10.1 % and 5.45 EUR; with `routeDetailsFreq: 3600`, at 24.1 %, with a charge arriving at 4.12 % — below `minBatLvl` — for 7.92 EUR. Read the levels and the cost from a request without `routeDetails`.
+> ⚠️ Measured on production (29 September 2026): turning `routeDetails` on can change the trip's battery levels and charging cost, depending on `routeDetailsFreq`, even though the distance (325,881 m) and the consumption (66.35 kWh) stay the same. Without `routeDetails`, the example arrives at 10 %, with a charge arriving at 10.42 % for 5.42 EUR (without VAT); with `routeDetailsFreq: 120`, at 10.1 % and 5.45 EUR; with `routeDetailsFreq: 3600`, at 24.1 %, with a charge arriving at 4.12 % — below `minBatLvl` — for 7.92 EUR. Read the levels and the cost from a request without `routeDetails`.
 
 🔧 **How to enable**
 ```
@@ -3469,7 +3469,7 @@ Defines the **interval in seconds** at which route event data is sampled and ret
 - A **lower value** gives **finer granularity** (more data points, more precision).
 - A **higher value** gives **coarser granularity** (fewer points, lighter response).
 
-📌 Default: `60` seconds, which is also the minimum. A lower value is read as `60` without any error — measured on prod (29 September 2026): `30` returns points at 0, 60, 120 s…; `120` at 0, 120, 240 s…
+📌 Default: `60` seconds, which is also the minimum. A lower value is read as `60` without any error — measured on production (29 September 2026): `30` returns points at 0, 60, 120 s…; `120` at 0, 120, 240 s…
 
 > ⚠️ The sampling frequency can change the trip's battery levels and charging cost — see the note under `routeDetails`.
 
@@ -3718,7 +3718,7 @@ The route sheet is the `routesheet[]` array of each `ROUTE` event: in the defaul
 ## 🌍 routesheetLanguage – Define the language of the route sheet
 ✅ **Use case**
 
-You want the **route-sheet instructions** to be generated in a specific language — for example, English for international drivers or French for local deliveries.
+You want the **route sheet instructions** to be generated in a specific language — for example, English for international drivers or French for local deliveries.
 
 💡 **What it does**
 
@@ -3828,15 +3828,15 @@ This is particularly useful when generating instructions for drivers who speak d
 ```
 ---
 <a name="evsmartrouting_routesheetMode_tutorial"></a>
-## 🧾 routesheetMode – Define the output mode of the route-sheet
+## 🧾 routesheetMode – Define the output mode of the route sheet
 ✅ **Use case**
 
-You want to customize the format of the route-sheet in the API response: just simple instructions, detailed step-by-step metadata, or both.
+You want to customize the format of the route sheet in the API response: just simple instructions, detailed step-by-step metadata, or both.
 This is helpful for frontend display (text), backend processing (details), or full route reports (text + details).
 
 💡 **What it does**
 
-Controls the content and structure of the route-sheet output.
+Controls the content and structure of the route sheet output.
 Combined with `"routesheet": true`, this field defines how the journey instructions are rendered.
 
 🔧 **Available values**
@@ -3987,14 +3987,14 @@ Combined with `"routesheet": true`, this field defines how the journey instructi
 ```
 ---
 <a name="evsmartrouting_routesheetVerboseLevel_tutorial"></a>
-## 🗣️ routesheetVerboseLevel – Control the amount of detail in the route-sheet instructions
+## 🗣️ routesheetVerboseLevel – Control the amount of detail in the route sheet instructions
 ✅ **Use case**
 
 You want to **adjust the level of detail** in the guidance returned by the `routesheet`. This is useful to match different user needs: only the main instructions for experienced drivers, or every one of them for novices.
 
 💡 **What it does**
 
-Determines **how many instructions** the route-sheet returns. The wording of an instruction is the same at every level — it names the roads at `LOW` as at `MEDIUM` (e.g. "From Quai des Célestins straight on Quai Henri IV"); a higher level adds instructions.
+Determines **how many instructions** the route sheet returns. The wording of an instruction is the same at every level — it names the roads at `LOW` as at `MEDIUM` (e.g. "From Quai des Célestins straight on Quai Henri IV"); a higher level adds instructions.
 
 🔧 **Available values**
 
@@ -4004,7 +4004,7 @@ Determines **how many instructions** the route-sheet returns. The wording of an 
 
 - `HIGH` – The most instructions.
 
-Measured on prod (29 September 2026), the example below in `TEXT_DETAILS`: 55 instructions at `LOW`, 70 at `MEDIUM`, 188 at `HIGH`.
+Measured on production (29 September 2026), the example below in `TEXT_DETAILS`: 55 instructions at `LOW`, 70 at `MEDIUM`, 188 at `HIGH`.
 
 >⚠️ **Note**: Has effect only if `routesheet` is enabled.
 
@@ -4163,10 +4163,10 @@ At the start point, and at any via point where `useStartAngle` (with a `heading`
 
 - Type: `integer`
 - Default: `3000`
-- The unit follows `optimMode`: the specification gives *"1/10th seconds / meters / Wh in resp. FASTEST / SHORTEST / ECO mode"*. Measured on the routing service (`/routing/1.0`), it is **metres** for `SHORTEST` and **tenths of a second** for `FASTEST` — `3000` is 300 s.
+- The unit follows `optimMode`: the specification gives *"1/10th seconds / meters / Wh in resp. FASTEST / SHORTEST / ECO mode"*. Measured on the routing service (`/routing/1.0`), it is **meters** for `SHORTEST` and **tenths of a second** for `FASTEST` — `3000` is 300 s.
 - `0` disables the threshold: the direction is always kept. Do not send a negative value.
 
-> ⚠️ Measured on prod (29 September 2026), Paris → Arc de Triomphe, start heading 180° with `useStartAngle`, `optimMode: "SHORTEST"`: EV smart routing answered the same 4,859 m route with `startUTurnThreshold` at `1`, at the default and at `99999`, while the routing service, from the same start, turned around at `1` (5,063 m) and kept the direction at `99999` (5,847 m). Check the answer before relying on this field here.
+> ⚠️ Measured on production (29 September 2026), Paris → Arc de Triomphe, start heading 180° with `useStartAngle`, `optimMode: "SHORTEST"`: EV Smart Routing answered the same 4,859 m route with `startUTurnThreshold` at `1`, at the default and at `99999`, while the routing service, from the same start, turned around at `1` (5,063 m) and kept the direction at `99999` (5,847 m). Check the answer before relying on this field here.
 
 🔧 **How to enable**
 ```
@@ -4337,7 +4337,7 @@ Defines the outside **temperature in Celsius** that impacts energy consumption e
   "temperature": 5
 }
 ```
-> ⚠️ Measured on prod (29 September 2026): `temperature` is applied even when `weather` is `true` — see the note under `weather`.
+> ⚠️ Measured on production (29 September 2026): `temperature` is applied even when `weather` is `true` — see the note under `weather`.
 
 📦 **Example**
 ```
@@ -4479,13 +4479,13 @@ Defines the outside **temperature in Celsius** that impacts energy consumption e
 ## 💶 tollCost – Include toll costs and toll events in the journey
 ✅ **Use case**
 
-You want to know **how much the tolls of the trip cost** and where they are met — to budget a trip, or to compare it with a toll-free one (`criterias: ["AVOID_TOLLS"]`).
+You want to know **how much the tolls of the trip cost** and where they occur on the route — to budget a trip, or to compare it with a toll-free one (`criterias: ["AVOID_TOLLS"]`).
 
 💡 **What it does**
 
 When `tollCost` is `true`, the response adds:
 
-- `summary.tollSumFees`: the toll fees of the whole journey, as `feeMin` and `feeMax` with their `currency` — in the example below, the motorcycle price (9.6 EUR) and the price for the `ALL (HT_VEH_MAX,200)(WT_VEH_MAX,3500)` category (16.3 EUR);
+- `summary.tollSumFees`: the toll fees of the whole journey, as `feeMin` and `feeMax` with their `currency` (in the example below: 9.6 EUR, the motorcycle price, and 16.3 EUR, the price for the `ALL (HT_VEH_MAX,200)(WT_VEH_MAX,3500)` category);
 - a `TOLL` event at each toll point, with its `tollType` (`OBTAIN_TICKET`, `PAY_PER_TICKET`…) and `coord`; the event where the toll is paid also carries `meanOfPayments` and `charges[]`, one price per vehicle category.
 
 The prices follow `currency`.
@@ -4500,7 +4500,7 @@ The prices follow `currency`.
   "tollCost": true
 }
 ```
-> ⚠️ Measured on prod (29 September 2026), on the example trip: the toll data came with `"geoserver": "here"`. With `"osm"`, the same request answered `200` with no toll at all — no `tollSumFees`, no `TOLL` event, and nothing saying why.
+> ⚠️ Measured on production (29 September 2026), on the example trip: the toll data came with `"geoserver": "here"`. With `"osm"`, the same request answered `200` with no toll at all — no `tollSumFees`, no `TOLL` event, and nothing saying why.
 
 📦 **Example**
 ```
@@ -4707,7 +4707,7 @@ When set to `true`, the routing system is meant to fetch **real-time weather dat
   "weather": true
 }
 ```
-> ⚠️ Measured on prod (29 September 2026): `weather: true` has no measurable effect, and the manual `temperature` is still applied. With `temperature: -5`, `weather: true` and `weatherProvider: "owm"`, the example trip consumes 85.08 kWh and charges for 1,657 s — exactly as with `weather: false`; with `weather: true` and no `temperature`, it consumes 66.35 kWh, the same as at the 20 °C default. Every answer is `200`, and nothing in it says the weather was not applied. Set `temperature` to the expected temperature.
+> ⚠️ Measured on production (29 September 2026): `weather: true` has no measurable effect, and the manual `temperature` is still applied. With `temperature: -5`, `weather: true` and `weatherProvider: "owm"`, the example trip consumes 85.08 kWh and charges for 1,657 s — exactly as with `weather: false`; with `weather: true` and no `temperature`, it consumes 66.35 kWh, the same as at the 20 °C default. Every answer is `200`, and nothing in it says the weather was not applied. Set `temperature` to the expected temperature.
 📦 **Example**
 ```
 {
@@ -4847,7 +4847,7 @@ Defines which weather API provider will be used to retrieve live weather data du
 
 - Type: `String`
 - Only effective if `"weather": true` (see the note under `weather`)
-- Accepted value: `owm` (OpenWeatherMap). `"openweathermap"` answers `400` *"Weather provider not found 'openweathermap'"* (measured on prod, 29 September 2026)
+- Accepted value: `owm` (OpenWeather Map). `"openweathermap"` answers `400` *"Weather provider not found 'openweathermap'"* (measured on production, 29 September 2026)
 
 ```
 "condition": {
@@ -4980,7 +4980,3 @@ Defines which weather API provider will be used to retrieve live weather data du
                 "predictedOccupancy": 4
               },
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

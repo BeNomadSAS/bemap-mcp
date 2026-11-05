@@ -1,8 +1,8 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Charging Station service
-Returns the list of charging station (EVSE) around a coordinate.
+Returns the list of charging stations (EVSE) around a coordinate or along a corridor.
 
 ### Summary
 1. Request
@@ -27,14 +27,14 @@ Sample:
 
 ##### __version__: Version of BND protocol, here is `1.0.0`.
 
-##### __xy__: Coordinate of center of research, will be used with `radius` parameter.
+##### __xy__: Coordinate of the search center, will be used with `radius` parameter.
 The `xy` parameter is optional if the `corridor` parameter is set.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: Longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 2. latitude: Latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 3. altitude: Altitude in meter (optional).
 
-##### __corridor__: List of coordinate in degrees decimal (WGS84) represent the corridor of research, will be used with `radius` parameter.
+##### __corridor__: List of coordinates in decimal degrees (WGS84) representing the search corridor, will be used with `radius` parameter.
 The `corridor` parameter is optional if the `xy` parameter is set.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: Longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
@@ -50,31 +50,31 @@ Format:
 
 ##### __callback__: Define the JSONP callback name.
 
-##### __cnnTypeIdFilters__: Comma-separated list of one or more connector type ID, used to perform a filtration based on those connector.
+##### __cnnTypeIdFilters__: Comma-separated list of one or more connector type IDs used to filter charging stations.
 
 ##### __format__: Define the format of output.
 * Default value is `XML`.
 * Available values are `XML`, `JSON` and `JSONP`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
-##### __maxPoolResult__: Define the maximum pools will be returned in response.
+##### __maxPoolResult__: Maximum number of pools returned in the response.
 
-##### __maxProviderResult__: Define the maximum of provider item researched.
+##### __maxProviderResult__: Maximum number of items requested from the provider.
 
-##### __mode__: Mode of charging station research.
+##### __mode__: Charging station search mode.
 * Available values:
- * `LOCAL`: Perform the research only with the local database or cache.
- * `REMOTE`: Transfer and perform the request research to the provider database.
- * `LOCAL_AND_REMOTE`: Perform the research on local database/cache and provider database, the results are merged in single response.
- * `LOCAL_OR_REMOTE`: Capability preference between local and remote request. If the provider have the local capability mode, the request will executed only in local. If not, the remote mode will be used (if remote is available too).
- * `REMOTE_OR_LOCAL`: Capability preference between remote and local request. If the provider have the remote capability mode, the request will be send to remote provider. If not, the local mode will be used (if local is available too).
+ * `LOCAL`: Perform the search only in the local database or cache.
+ * `REMOTE`: Forward the search request to the provider database.
+ * `LOCAL_AND_REMOTE`: Perform the research on local database/cache and provider database, the results are merged into a single response.
+ * `LOCAL_OR_REMOTE`: Capability preference between local and remote request. If the provider supports the local capability mode, the request is executed locally only. If not, the remote mode will be used (if remote is available too).
+ * `REMOTE_OR_LOCAL`: Capability preference between remote and local request. If the provider supports the remote capability mode, the request is sent to the remote provider. If not, the local mode will be used (if local is available too).
 * Default value is `LOCAL`.
 
 ##### __options__: Comma-separated list of one or more options.
 * Available values:
- * `AVAILABLE_CONNECTOR_TYPES`: Return the list of available connector type supported by the server.
+ * `AVAILABLE_CONNECTOR_TYPES`: Return the list of available connector types supported by the server.
  * `DEPRECATED_CONNECTOR`: Include all deprecated connector types.
  * `PATH_POOL`: Depth of path limited to the pool information.
  * `PATH_STATION`: Depth of path limited to the station information.
@@ -89,7 +89,7 @@ Format:
 
 ##### __stationIdFilter__: Station ID filter, return only the station with the input ID.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 
 ### Response
@@ -149,10 +149,10 @@ Format:
 * addressComplement: Information about address.
 * floorNumber: Floor number.
 * phoneNumber: Phone number.
-* open24x7: Pool is opened 24x7 hours.
-* numberOfParkingSpace: Number of parking space in the pool (parking).
+* open24x7: Pool is open 24/7.
+* numberOfParkingSpace: Number of parking spaces in the pool (parking).
 * maxNominalPower: Nominal power in kW.
-* numberOfChargingPoint: Summarized of number of charging point present in pool.
+* numberOfChargingPoint: Number of charging points in the pool.
 * comment: Comment.
 * OpeningHour: Define the opening hour (Date and time) of a pool of charging station. It's an array in JSON output format. See details below:
  * dayOfweek: Day of week.
@@ -220,10 +220,10 @@ Format:
  * `IN_SERVICE_BUSY`: In service but busy.
  * `IN_SERVICE_RESERVED`: In service but reserved.
  * `FUTURE`: Future.
-* availabilityUntil: Availability available until time (Time stamp in milliseconds).
+* availabilityUntil: Time until which the charging point is available (timestamp in milliseconds).
 * currentType: Current type (AC/DC).
 * voltage: Voltage of current.
-* ampere: Ampere of current.
+* ampere: Current in amperes.
 * nominalPower: Nominal power in kW.
 * chargingSpeed: Category of charging speed. Available values below:
  * `NA`: Not available.
@@ -233,7 +233,7 @@ Format:
  * `ULTRA`: Ultra.
 * connectorTypeIds: List of connector type id, see the ConnectorTypes list for the mapping with name or norm of the connector.
 * currency: Currency ISO 4217 Code.
-* tariffs: List of tariff.
+* tariffs: List of tariffs.
 
 ##### __Tariff__:
 * restriction: Price restriction, this feature will be available in next release.
@@ -242,15 +242,15 @@ Format:
 ##### __priceRestriction__:
 * startTime: Start time of day (format `hh:mm`).
 * endTime: End time of day (format `hh:mm`).
-* startDate: Start date (format `AAAA-MM-DD`).
-* endDate: End date (format `AAAA-MM-DD`).
+* startDate: Start date (format `YYYY-MM-DD`).
+* endDate: End date (format `YYYY-MM-DD`).
 * minKwh: Minimum used energy in kWh for this tariff to be valid.
 * maxKwh: Maximum used energy in kWh for this tariff to be valid.
 * minPower: Minimum power in kW for this tariff to be valid.
 * maxPower: Maximum power in kW for this tariff to be valid.
 * minDuration: Minimum duration in seconds for this tariff to be valid.
 * maxDuration: Maximum duration in seconds for this tariff to be valid.
-* dayOfWeek: List of day of the week for this tariff to be valid. Available values can be `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`.
+* dayOfWeek: Days of the week on which this tariff is valid. Available values can be `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`.
 
 ##### __Price__:
 * type: Type of price dimension. Possible values are: 

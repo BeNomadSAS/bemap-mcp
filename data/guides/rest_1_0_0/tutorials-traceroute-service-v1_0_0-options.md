@@ -4,7 +4,7 @@ The `options` array in the TraceRoute API allows you to customize the output con
 
 This tutorial explains the purpose and effect of each option, when to use them, and provides examples of how to include them in your request.
 
-> ℹ️ In the examples' `routingVehicleFeature`, `height`, `width` and `length` are in centimetres and `weight` in tenths of a tonne: `15` = 1.5 t. The specification describes `weight` as "in tens of metric tons", which its own example (`35` = 3.5t) contradicts: one unit is 100 kg.<br>
+> ℹ️ In the examples' `routingVehicleFeature`, `height`, `width` and `length` are in centimeters and `weight` in tenths of a tonne: `15` = 1.5 t. The specification describes `weight` as "in tens of metric tons", which its own example (`35` = 3.5t) contradicts: one unit is 100 kg.<br>
 > ℹ️ The sample responses were measured on production on 29 September 2026. A response marked *truncated* shows only the first entries of its long arrays (`polyline`, `waypointPolyline`, `segmentIds`).
 ---
 <a name="traceroute_energyConsumption_tutorial"></a>
@@ -15,7 +15,7 @@ You want to retrieve an **energy consumption estimate** for the route, based on 
 
 💡 **What it does**
 
-When this option is set, the API returns a `energyConsumption` field in the response (`routingRoutes[].energyConsumption`), representing the **estimated energy usage** in kilowatt-hours (kWh) across the entire route: one total per route.
+When this option is set, the API returns an `energyConsumption` field in the response (`routingRoutes[].energyConsumption`), representing the **estimated energy usage** in kilowatt-hours (kWh) across the entire route: one total per route.
 This helps assess whether a full trip is feasible with the current battery or if charging stops are needed.
 For per-segment data, use `EVENT` with `EVT_ENERGY_CONSUMPTION_SAMPLE` instead: the route's `events` then carry an energy sample for each second of travel (`distFromStart`, `speed`, `cumulativeConsumption` in Wh, …).
 
@@ -366,9 +366,9 @@ This **"minimal waypoints" algorithm** keeps the response small.
 
 Enabling `NO_MINIMAL_WAYPOINTS` disables this behavior:
 
-🔁 **Every input coordinate** used by the service is returned in the `waypoints` array, with or without `keptByMinimalWp` (measured with the example below: 10 waypoints, 4 without the option),
+🔁 **Every input coordinate** used by the service is returned in the `waypoints` array, with or without `keptByMinimalWp` (measured with the example below: 10 waypoints, 4 without the option).
 
-📈 Resulting in faster processing (the minimal algorithm is skipped) and better fidelity when analyzing the full trace.
+📈 This results in faster processing (the minimal algorithm is skipped) and better fidelity when analyzing the full trace.
 
 > ℹ️ This is a **sub-option** of the `WAYPOINTS` option.
 It has no effect unless `WAYPOINTS` is also included.
@@ -844,7 +844,7 @@ You want to **identify off-road segments** between GPS points that **do not alig
 
 💡 **What it does**
 
-When enabled, the API adds an **offRoad** object to the **waypoint** after which the route leaves the road network — in the example below, a trace that ends inside the Jardin du Luxembourg, where the map has no road.
+When enabled, the API adds an **offRoad** object to the **waypoint** after which the route leaves the road network. In the example below, the trace ends inside the Jardin du Luxembourg, where the map has no road.
 A GPS point close to a road is simply snapped onto it, and gets no `offRoad`.
 
 > 🧩 This is a **sub-option** of the `WAYPOINTS` option. It has **no effect** unless `WAYPOINTS` is also included.<br>
@@ -1505,7 +1505,7 @@ Add `OPENLR` to the `options` array in your TraceRoute request.
     ]
 }
 ```
-> ✅ Adds an `openLrBase64` field to each route in the response with a base64-encoded representation of the route geometry — measured with the example above: `"openLrBase64": "CwUGVB8EFRuHJAYn/kAjEw=="`.<br>
+> ✅ Adds an `openLrBase64` field to each route in the response with a base64-encoded representation of the route geometry. Measured with the example above: `"openLrBase64": "CwUGVB8EFRuHJAYn/kAjEw=="`.<br>
 > ⚠️ May be missing if encoding is not possible (e.g. U-turns).
 ---
 <a name="traceroute_polyline_tutorial"></a>
@@ -2986,7 +2986,7 @@ You need a **very detailed route sheet**, with more steps than the default one. 
 
 This option increases the verbosity of the route sheet returned when `ROUTESHEET` is active. The verbosity changes the **number of instructions**, not their fields:
 
-- `ROUTESHEET_VERBOSE_HIGH` adds "straight on" `FOLLOW` steps between the manoeuvres — measured with the example below: 18 instructions, against 11 at the default level,
+- `ROUTESHEET_VERBOSE_HIGH` adds "straight on" `FOLLOW` steps between the maneuvers — measured with the example below: 18 instructions, against 11 at the default level,
 - every instruction carries the same fields at every level (`type`, `manoeuvre`, `geoElementType`, `length`, `duration`, names and `text`); no level adds a functional road class (FRC) or road type field.
 
 This option is only effective when `ROUTESHEET` is already enabled.
@@ -3684,7 +3684,7 @@ You want to retrieve a **simple and minimal route sheet** for clear and concise 
 
 When this option is enabled:
 
-- The route sheet includes only the manoeuvres (roundabouts, turns, arrival), without the "straight on" `FOLLOW` steps that `ROUTESHEET_VERBOSE_HIGH` adds.
+- The route sheet includes only the maneuvers (roundabouts, turns, arrival), without the "straight on" `FOLLOW` steps that `ROUTESHEET_VERBOSE_HIGH` adds.
 - Each instruction has the same fields as at the other levels (e.g., maneuver type, road name, distance).
 - This is the default verbosity level if none is explicitly defined: measured with the example below, the answer is identical to `ROUTESHEET` alone (11 instructions).
 
@@ -5206,7 +5206,7 @@ Add the `SEGMENTIDS` option to the `options` array in your routing request:
 ## 🧩 USED_DESTINATIONS_OFF – Disable used destinations list in response
 ✅ **Use case**
 
-You want to **reduce the size** of the response or you don't need the `usedDestinations` field, which normally lists the destinations effectively matched to the route.
+You want to **reduce the size** of the response or you don't need the `usedDestinations` field, which normally lists the destinations actually matched to the route.
 
 Useful when:
 
@@ -5877,7 +5877,7 @@ Add `WAYPOINTS` to the `options` array in your routing request:
   ]
 }
 ```
-> ✅ Returns minimal but complete waypoint list to reconstruct the route on another device.
+> ✅ Returns a minimal but complete waypoint list to reconstruct the route on another device.
 ---
 <a name="traceroute_waypointsPolyline_tutorial"></a>
 ## 🧭 WAYPOINTS_POLYLINE – Include Waypoint Coordinates in the Polyline
@@ -6330,7 +6330,3 @@ Add the following option to your request:
   ]
 }
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

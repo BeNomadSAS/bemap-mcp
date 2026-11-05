@@ -4,8 +4,8 @@
 ## Charge pass service
 The service returns a list of charge pass information.
 
-The charge pass can be used in the [Charging Stations](index.html#subpage-rest_1_0_0-examples-charging-station-service-v1_0_0.md), see the [API Charging Stations](index.html#subpage-rest_1_0_0-chargingstation-search-service.md)
-and the [EV Smart Routing](index.html#subpage-rest_2_0_0-examples-evsmartrouting-service-v2_0_0.md), see [API EV Smart Routing](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md).
+Charge passes can be used with the [Charging Stations](index.html#subpage-rest_1_0_0-examples-charging-station-service-v1_0_0.md) service (see the [API Charging Stations](index.html#subpage-rest_1_0_0-chargingstation-search-service.md))
+and the [EV Smart Routing](index.html#subpage-rest_2_0_0-examples-evsmartrouting-service-v2_0_0.md) service (see the [API EV Smart Routing](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md)).
 
 
 
@@ -15,12 +15,12 @@ The request must be sent with the HTTP method `GET`.
 Sample:
 URI: `/bgis/service/chargingstation/chargepass/1.0/list`
 
-Exemple: `/bgis/service/chargingstation/chargepass/1.0/list?providerName=ecoMovement`
+Example: `/bgis/service/chargingstation/chargepass/1.0/list?providerName=ecoMovement`
 
 #### __Parameters__
 
-- `providerName`: Define the provider name of charge pass will used the return the charge pass list.
-- `geoServer`: Optional, define the Geo-server to use. A Geo-server is a reference to the server configuration. It can be selected in left menu of documentation page. Also is provided by the account configuration. 
+- `providerName`: Name of the charge pass provider whose charge pass list is returned.
+- `geoServer`: Optional, define the geoserver to use. A geoserver is a reference to the server configuration. It can be selected in the left menu of the documentation page. It is also provided by the account configuration. 
 
 
 ### Response

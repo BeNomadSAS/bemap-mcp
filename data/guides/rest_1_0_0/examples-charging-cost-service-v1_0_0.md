@@ -1,5 +1,5 @@
 # Charging Cost service
-Computes an estimated charging cost and time, based on vehicle, connector power, charge need and prices list.
+Computes an estimated charging cost and time, based on vehicle, connector power, charge need and price list.
 
 ## Sample
 For more details see the documentation API of [Charging Cost service](index.html#subpage-rest_1_0_0-chargingcost-service.md).

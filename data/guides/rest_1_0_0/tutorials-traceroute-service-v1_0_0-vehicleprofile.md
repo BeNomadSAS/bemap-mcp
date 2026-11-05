@@ -1,6 +1,6 @@
 <a name="traceroute_routingVehicleProfile_tutorial"></a>
 # 📦 TraceRoute - routingVehicleProfile Detailed Usage
-This tutorial explains how to use the `routingVehicleProfile` object in the TraceRoute API to define the physical and legal characteristics of the vehicle. These features influence route calculation, especially regarding **height**, **weight**, **hazardous materials**, and **access restrictions**.
+This tutorial explains how to use the `routingVehicleProfile` object in the TraceRoute API to define the physical and legal characteristics of the vehicle. These features influence how the GPS trace is matched to the road network, especially regarding **height**, **weight**, **hazardous materials**, and **access restrictions**.
 ---
 
 ## 🚀 Purpose – Control routing with vehicle characteristics
@@ -20,7 +20,7 @@ The `routingVehicleProfile` affects how the trace is matched to the road network
 - **routingEnergyVehicleFeature** is used by the energy options (`ENERGY_CONSUMPTION`, `EVT_ENERGY_*`), and **maxSpeeds** caps the speed and changes the ETA (measured on this page's trace: 827 s with a `maxSpeed` of 10 km/h, 245 s without)
 - **routingSpeedPonderations** and **routingCrossPenaltiesCoefficients** have no effect on TraceRoute (per the specification)
 
-> ℹ️ Units of `routingVehicleFeature`: `height`, `width` and `length` in centimetres, `weight` and `axleWeight` in tenths of a tonne (`35` = 3.5 t). The specification describes the weights as "in tens of metric tons", which its own examples (`35` = 3.5t, `12` = 1.2t) contradict: one unit is 100 kg.<br>
+> ℹ️ Units of `routingVehicleFeature`: `height`, `width` and `length` in centimeters, `weight` and `axleWeight` in tenths of a tonne (`35` = 3.5 t). The specification describes the weights as "in tens of metric tons", which its own examples (`35` = 3.5t, `12` = 1.2t) contradict: one unit is 100 kg.<br>
 > ℹ️ The sample responses were measured on production on 29 September 2026. A response marked *truncated* shows only the first points of its `polyline`.
 
 🔧 **How to enable**
@@ -28,10 +28,10 @@ The `routingVehicleProfile` affects how the trace is matched to the road network
 Include the `routingVehicleProfile` object with at least the required field `transportMode`. For trucks or restricted vehicles, also define `routingVehicleFeature`.
 - `transportMode`: e.g., `CAR` or `TRUCK`.
 - `routingVehicleFeature`: object with vehicle characteristics.
-- Optionally, `maxSpeeds` if you want to define a speed limit per use case.
+- Optionally, `maxSpeeds`, to cap the vehicle's speed for route calculation, for the ETA, or for both.
 ---
 
-📦 Example 1 – Car with basic dimensions
+📦 Example: Car with basic dimensions
 
 ```
 "routingVehicleProfile": {
@@ -1259,7 +1259,7 @@ You want to:
 
 💡 **What it does**
 
-- The `routingVehicleFeature` object provides the physical dimensions and legal attributes of the vehicle. These affect:
+The `routingVehicleFeature` object provides the physical dimensions and legal attributes of the vehicle. These affect:
 - Road eligibility (tunnel height, weight limits, bridge restrictions, etc.).
 - Toll cost estimation depending on vehicle type and attributes.
 
@@ -1859,7 +1859,7 @@ The `transportMode` defines how the routing engine interprets the road network f
 - Toll and traffic rules
 - Routing preferences and road types used
 
-`transportMode` is **required**. The specification marks it optional, with a default of `EMERGENCY` for TraceRoute, but measured on production a request without it fails: `400` MISSING_PARAMETER, with a message that does not name the field — *"Some parameter are missing, please check your request."*, followed by a Java error about the vehicle's transport type. For the emergency-vehicle behaviour, send `"transportMode": "EMERGENCY"` explicitly.
+`transportMode` is **required**. The specification marks it optional, with a default of `EMERGENCY` for TraceRoute, but measured on production a request without it fails: `400` MISSING_PARAMETER, with a message that does not name the field — *"Some parameter are missing, please check your request."*, followed by a Java error about the vehicle's transport type. For the emergency-vehicle behavior, send `"transportMode": "EMERGENCY"` explicitly.
 
 🔧 **How to enable**
 
@@ -2412,7 +2412,3 @@ Here’s a **functional TraceRoute request** using `transportMode: CAR`:
 }
 ```
 > ✅ Ensures the routing engine applies car-specific traffic rules and avoids restricted zones.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

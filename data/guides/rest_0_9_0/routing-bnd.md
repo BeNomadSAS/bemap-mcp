@@ -1,4 +1,4 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Routing service
@@ -23,7 +23,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 #### __Mandatory parameters__
 
-##### __acc__: List of country code will be avoided. The ISO3166 Alpha3 country code of the country to add.
+##### __acc__: List of countries to avoid, as ISO 3166 alpha-3 country codes.
 * URL example `&acc=AUT,ITA`.
 * Possible exception is `NotValidAvoidCountryCodeParameterException`. 
 
@@ -60,7 +60,7 @@ This parameter is comma-separated list, see below the details of parameter forma
 11. ignoreRoadBlocks: (optional) Defines if road blocks should be ignored by route planner between this waypoint and next one. Available values are `true` or `false`. `false` by default.
 12. ignoreRestrictions (optional) Defines if forbidden maneuvers and blocked passages should be ignored by route planner between this waypoint and next one. Available values are `true` or `false`. `false` by default.
 13. avoidUTurn: (optional) Defines if a UTurn should be avoided (if possible) by route planner at this location. Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
-14. useStartAngle: (optional) If true and location is on is on a 2 way road, location's angle will be used as a general direction for departure from location. Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
+14. useStartAngle: (optional) If true and location is on a two-way road, location's angle will be used as a general direction for departure from location. Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
 15. useStopRoadSide: (optional) Defines if route planner must arrive on this waypoint on waypoint's side (if waypoint is on a 2 way road). Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
 16. mandatory: (optional) If mandatory is set to true, the coordinate will be kept in the way-points response array. Available values are `true` or `false`. `false` by default.
 17-n. customData: Custom data can be repeated and contains a key and value separated by `:`. URL format `[key]:[value],[key]:[value],[key]:[value]`. URL example `a_key:the_value_of_a,b_key:the_value_of_b,c_key:the_value_of_c`.
@@ -76,12 +76,12 @@ Format:
 
 ##### __callback__: Define the JSONP callback name.
 
-##### __cf__: Features of Electrical charge used during the routing calculation.
+##### __cf__: Electric charge features used during the routing calculation.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. socAlert: SOC below which the driver does not want to descend (in % of the vehicle's battery's capacity).
 2. socAtArrival: Desired SOC at the arrival. If reachChargePointAtArrival is true, this is computed by the algorithm as the SOC to reach the closest charging pool at arrival.
 3. reachChargePointAtArrival: Specifies that the SOC at arrival must be sufficient to reach a suitable charge point (true by default).
-[comment]: <> "5. connectorTypeIdFilters: List of connector type ID to perform a filtration based on those values."
+[comment]: <> "5. connectorTypeIdFilters: List of connector type IDs to filter by."
 * URL format `&cf=socAlert,socAtArrival,reachChargePointAtArrival`.
 * URL example `&cf=5,80`.
 * Possible exception is `NotValidChargeFeatureParameterException``.
@@ -109,7 +109,7 @@ This parameter is comma-separated list.
 * URL format `&criterias=[criteria 1],[criteria 2],etc`.
 * URL example `&criterias=AVOID_MOTORWAYS,AVOID_FERRIES`.
 
-##### __departureTime__: This parameter is an EPOCH time stamp in milliseconds (UTC) or can take an string with ISO local date time format like '2011-12-03T10:15:30', '2011-12-03T10:15:30+01:00' or '2011-12-03T10:15:30+01:00[Europe/Paris]'. It is used to define the date and time of routing departure. (For traffic patterns support, this method does not have any effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases).
+##### __departureTime__: This parameter is an EPOCH time stamp in milliseconds (UTC) or a string in ISO local date-time format like '2011-12-03T10:15:30', '2011-12-03T10:15:30+01:00' or '2011-12-03T10:15:30+01:00[Europe/Paris]'. It is used to define the date and time of routing departure. (For traffic patterns support, this parameter has no effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases).
 * Possible exception is `NotValidDepartureTimeParameterException`.
 
 ##### <s> __*euroEmiClass*__ </s>: (Deprecated) Define the Euro class used by the Eco-tax feature. Replaced by vehicle's emission type of vf parameter.
@@ -119,12 +119,12 @@ This parameter is comma-separated list.
 ##### __evf__: Energy vehicle feature used for energy consumption estimation.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1.  scx: Product of vehicle's front area and aerodynamic coefficient (in m²).
-2.  crr: Vehicle's tire rolling resistance coefficient (dimension-less, in interval ]0, 1[).
-3.  engineEfficiency: Vehicle's efficiency coefficient between engine and gear (dimension-less, in interval ]0, 1[).
-4.  batCapacity: Vehicle's capacity of the battery (in kWh, only if electric vehicle or hybrid re-chargeable, 0 otherwise).
+2.  crr: Vehicle's tire rolling resistance coefficient (dimensionless, in interval ]0, 1[).
+3.  engineEfficiency: Vehicle's efficiency coefficient between engine and gear (dimensionless, in interval ]0, 1[).
+4.  batCapacity: Vehicle's capacity of the battery (in kWh, only for an electric vehicle or a plug-in hybrid vehicle (PHEV), 0 otherwise).
 5.  dryWeight: Vehicle's weight without any consumables or passengers (in kg).
 6.  payload: Vehicle's extra load (consumables and passengers weight) (in kg).
-7.  auxConsumption: Vehicle's instantaneous auxiliary equipments consumption (in W).
+7.  auxConsumption: Vehicle's instantaneous auxiliary equipment consumption (in W).
 8.  maxAccel: Maximum acceleration (> 0.1, in m/s², based on vehicle's acceleration capacity and expected driving behavior).
 9.  maxDecel: Maximum deceleration (< -0.1, in m/s², based on vehicle's braking capacity and expected driving behavior).
 10. extTemp: Outside temperature (in °C).
@@ -142,7 +142,7 @@ Comma-separated list of one or more options.
 * URL example `&evRange=50000,100000`.
 * Possible exception is `NotValidEnergyVehicleFeatureParameterException`.
 
-##### __fence__: Define a fence shape to perform a intersection test between the route and fence.
+##### __fence__: Define a fence shape to perform an intersection test between the route and the fence.
 This parameters can be repeated.
 * Example: `fence=1,POLYGON,7.07863,43.61533,7.07863,43.61533,7.08136,43.61156,7.0786,43.6153`.
 * Possible exception is `NotValidFenceParameterException`.
@@ -166,32 +166,32 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
 * Available values are `XML`, `JSON`, `JSONP`, `GEOJSON` and `GPX`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
 ##### __isoChroneLimit__: The limit of the isochrone. Either meters, seconds or watt/hour depending on criteria argument (meters if `SHORTEST`, seconds if `FASTEST` and Wh if `ECO_ENERGY`).
 
-##### __language__: Define the language that will be used to perform the address lookup. Objects for which defined language code is not available, default language will be used. Values language Code - An US-ASCII string that defines an ISO 639-1 (2-letter) language code. The specials "IC" (no sensitive case) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
-* Example for French : `&LANGUAGE=FR`.
+##### __language__: Define the language that will be used to perform the address lookup. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (case-insensitive) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
+* Example for French: `&LANGUAGE=FR`.
 
 ##### __matrixStartCount__:	Number of destination points (`xy` parameter) to be used as start points (all other points will be used as stop points). `0` to disable: all destination points are used both as start and stop points.
 
-##### __maxAlter__: Define the maximum number of alternative routes (in range between `0` to `2`). If not `0`, routing calculation will try to compute several routes. Routes are ordered by decreasing relevance.
+##### __maxAlter__: Define the maximum number of alternative routes (from `0` to `2`). If not `0`, routing calculation will try to compute several routes. Routes are ordered by decreasing relevance.
 
 ##### __options__: Comma-separated list of one or more options.
 * Available values:
- * `MAPMATCH_AVOID_TUNNEL`: Avoid tunnel during the map matching of input coordinates.
- * `MAPMATCH_AVOID_BRIDGE`: Avoid bridge during the map matching of input coordinates.
+ * `MAPMATCH_AVOID_TUNNEL`: Avoids tunnels during the map matching of input coordinates.
+ * `MAPMATCH_AVOID_BRIDGE`: Avoids bridges during the map matching of input coordinates.
  * `STARTSTOPINFO_WITHVIA`: Return the start/stop information with via coordinates found by the routing calculation.
  * `ROUTESHEET`: Return the route sheet.
  * `ROUTESHEET_VERBOSE_LOW`: Low level of verbose for the route sheet (default).
  * `ROUTESHEET_VERBOSE_MEDIUM`: Medium level of verbose for the route sheet.
  * `ROUTESHEET_VERBOSE_HIGH`: High level of verbose for the route sheet.
- * `FENCE_SHAPE`: Return the shape of fence used to perform the test.
+ * `FENCE_SHAPE`: Return the shape of the fence used to perform the test.
  * `POLYLINE`: Return the polyline (geometry) of itinerary.
- * `DETAILED_POLYLINE`: Return the polyline (geometry) of itinerary with more information for each sub-segments.
+ * `DETAILED_POLYLINE`: Return the polyline (geometry) of itinerary with more information for each sub-segment.
  * `POLYLINE_INDEX`: Enable the index calculation of used destination on the polyline.
  * `OPENLR`: Return the geometry of route as an encoded OpenLR base64 string.
- * `SEGMENTIDS`: Return the list of segments id of itinerary.
+ * `SEGMENTIDS`: Return the list of segment IDs of the itinerary.
  * `ROAD_SEGMENTS`: Return the list of road segments of itinerary.
  * `JUNCTION_NODES`: Return the junction notes of itinerary.
  * `MINIMAL_WAYPOINTS`: Enable the minimal way-points algorithm.
@@ -200,19 +200,19 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
  * `TRAFFIC`: Use the traffic info for routing.
  * `TRAFFIC_PREDICTIVE`: Use the predictive traffic info for routing.
  * `TRAFFIC_PATTERNS`: Need the additional `DepartureTime` parameter to work. Use the traffic patterns for routing. Requires the additional DepartureTime parameter. This option does not have any effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases.
- * `OPTIMIZED_TRIP`: Computes an optimized travel through location points. Keep the start and stop points. An optional departure date time (local time) to be used for time dependent restrictions and speeds.
- * `OPTIMIZED_TRIP_ROUND`: See `OPTIMIZED_TRIP` option. Keep the start and come back to the initial point, but don't close the route. To close the route add `OPTIMIZED_TRIP_CLOSED` option.
+ * `OPTIMIZED_TRIP`: Computes an optimized travel through location points. Keep the start and stop points. An optional departure date and time (local time) can be set to take time-dependent restrictions and speeds into account.
+ * `OPTIMIZED_TRIP_ROUND`: See `OPTIMIZED_TRIP` option. Keep the start and come back to the initial point, but don't close the route. To close the route, add the `OPTIMIZED_TRIP_CLOSE` option.
  * `OPTIMIZED_TRIP_UNDEFSTOP`: See `OPTIMIZED_TRIP` option. Trip from a start point to an undefined final point.
  * `OPTIMIZED_TRIP_CLOSE`: See `OPTIMIZED_TRIP` options. Close the route by performing a routing calculation between the end point and the start point of ordered input coordinates.
  * `ENERGY_CONSUMPTION`: Enable energy consumption estimation. The Energy vehicle feature, `evf` parameter is mandatory.
  * <s>`TOLL_COST`</s>: (Deprecated) Enable the toll cost calculation. The Vehicle feature, `vf` parameter is mandatory. Replaced by `EVT_TOLL_COST` option.
  * <s>`TAX_COST`</s>: (Deprecated) Enable the tax cost calculation. The Vehicle feature, `vf` parameter is mandatory. Replaced by `EVT_TAX_COST` option.
  * <s>`ECO_TAX`</s>: (Deprecated) Enable the eco-tax calculation. The Vehicle feature, `vf` parameter and Euro emission class are mandatory. You can used the additional `departureTime` parameter. Replaced by `EVT_TAX_COST` option.
- * `SORTBY_USED_ORDER`: Sort the UsedDestinations section by the value of useOrder field.
+ * `SORTBY_USED_ORDER`: Sorts the UsedDestinations section by the value of the usedOrder field.
  * `REVGEO_STRICT_DISABLE`: Disable the exception event when a coordinate entry is not found.
  * `REVGEO_POSTAL_ADDRESS`: Return the postal address of matched input coordinates.
  * `ISOCHRONE_FORWARD`: Isochrone is built in the direction of traffic flow.
- * `ISOCHRONE_BACKWARD`: Isochrone is built in reverse direction of traffic flow. (by default).
+ * `ISOCHRONE_BACKWARD`: Isochrone is built in the reverse direction of traffic flow (default).
  * `EVENT`: Enable structure of events on road. See `EVT_` other values.
  * `EVT_DUPLICATE_FILTER`: Enable filter on repeated values to reduce the output flow.
  * `EVT_ROAD_FEATURE`: Add road feature information.
@@ -226,7 +226,7 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
  * `EVT_LENGTH`: Enable length calculation.
  * `EVT_DURATION`: Enable duration calculation (ETA).
  * `EVT_ENERGY_CONSUMPTION`: Enable energy consumption estimation in events structure. The Energy vehicle feature, `evf` parameter is mandatory. This option can calculate the end of autonomy distance.
- * `EVT_ENERGY_CONSUMPTION_SAMPLE`: Enable energy consumption estimation with samples data in events structure. The Energy vehicle feature, `evf` parameter is mandatory. This option can calculate the end of autonomy distance.
+ * `EVT_ENERGY_CONSUMPTION_SAMPLE`: Enable energy consumption estimation with sample data in the events structure. The Energy vehicle feature, `evf` parameter is mandatory. This option can calculate the end of autonomy distance.
  * `EVT_CHARGING_STATION`: Add electrical charging station information (static data).
  * `EVT_CHARGING_STATION_DYNAMIC`: Add electrical charging station information (dynamic data).
  * `EVT_TOLL_COST`: Enable the toll cost calculation in event structure. The Vehicle feature, `vf` parameter is mandatory. This option disable the `Tolls` list of `TollCost` output structure.
@@ -237,8 +237,8 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
  * `EVT_TRAFFIC_STATISTIC`: Enable the predictive traffic information (traffic patterns) in event structure.
  * `EVT_ROUTESHEET`: Enable the route-sheet instructions in event structure.
  * `EVT_TRAFFIC_SIGNS`: Enable the traffic sign information in event structure.
- * `OPTIMIZED_ROUTE_FOR_CHARGING_STATION`: Optimizes electric vehicles charges. Checks if the route is feasible with the current vehicle profile and the given electric vehicle routing profile. If not the method will try to find optimal (according to the criteria used to compute the route) charging stops.
- * `MATRIX_COMPLEMENT`: Matrix complement's path weights are defined in meters if fastest mode, seconds otherwise. Also, for performance question, these weights are calculated only for couples of points which are close to each other. For other couples of points, the default value of complement is 0x0FFFFFFF.
+ * `OPTIMIZED_ROUTE_FOR_CHARGING_STATION`: Optimizes electric vehicle charging stops. Checks if the route is feasible with the current vehicle profile and the given electric vehicle routing profile. If not the method will try to find optimal (according to the criteria used to compute the route) charging stops.
+ * `MATRIX_COMPLEMENT`: Matrix complement's path weights are defined in meters if fastest mode, seconds otherwise. Also, for performance reasons, these weights are calculated only for pairs of points which are close to each other. For other pairs of points, the default value of complement is 0x0FFFFFFF.
 
 * Possible exception is `NotValidOptionsParameterException`.
 
@@ -252,7 +252,7 @@ Available values of routingRoadAttribute:
 * `PREFERRED_UNDEFINED`: Roads belonging to preferred undefined network.
 * `PREFERRED_STAA`: Roads belonging to preferred STAA network.
 * `PREFERRED_NATIONAL_ACCESS`: Roads belonging to preferred national access network.
-* `PREFERRED_TRUCK_ROUTE`: Roads belonging to preferred route truck network.
+* `PREFERRED_TRUCK_ROUTE`: Roads belonging to the preferred truck route network.
 * `PREFERRED_TRUCK_BYPASS`: Roads belonging to preferred bypass truck network.
 * `PREFERRED_TRUCK_LOCAL`: Roads belonging to preferred local truck network.
 * `PREFERRED_HAZMAT_NRHM`: Roads belonging to preferred NRHM hazmat network.
@@ -272,7 +272,7 @@ Available values of routingRoadAttribute:
 * `BUILT_UP`: Roads belonging to built-up areas.
 * `TUNNEL`: Roads in tunnels.
 * `BRIDGE`: Roads on bridges.
-* `TAX`: Roads submitted to government tax (like German MAUT, etc.).
+* `TAX`: Roads subject to a government tax (like the German Maut).
 * `CARPOOL`: Roads reserved to carpooling.
 
 Available values of routingPonderationType:
@@ -284,7 +284,7 @@ Format:
 * URL format `&pr=[factor],[routingRoadAttribute],[routingPonderationType]`.
 * URL example `&pr=0.1,TOLL_ROAD,CAL`.
 
-##### __rb__: List of road blocks. Specifies a location where route must not go through. As many road blocks as desired can be set. A ponderation can be set to define that location is not blocked but average speed is slow down on that location. For instance, a ponderation of 0.4 means that average speed is 40% of the usual average speed.
+##### __rb__: List of road blocks. Specifies a location the route must not go through. As many road blocks as desired can be set. A ponderation can be set to define that location is not blocked but average speed is slow down on that location. For instance, a ponderation of 0.4 means that average speed is 40% of the usual average speed.
 This parameter can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: longitude in degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
@@ -307,7 +307,7 @@ Format:
 Note: since road attributes are non exclusive, ponderations are cumulated. They are also cumulated with ponderations defined on road levels and types.
 This parameter can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
-1. factor: Specifies a new ponderation factor for speeds, by default is `1`. A value under `0` to reduce the speed, i.g: `0.8`. A value upper to `1` for increase the speed, i.g: `1.3`.
+1. factor: Specifies a new ponderation factor for speeds, by default is `1`. A value below `1` reduces the speed, e.g. `0.8`. A value above `1` increases the speed, e.g. `1.3`.
 2. level: Road network level (`0`: all 4 levels, `1`: main level, `2`: secondary level, `3`: third level, `4`: fourth level).
 3. routingRoadType: Define the road type.
 4. routingPonderationType: Define the ponderation type.
@@ -315,7 +315,7 @@ This parameter is comma-separated list, see below the details of parameter forma
 Available values of routingRoadType:
 * ALL: All road network.
 * DEFAULT: Default type of roads.
-* FERRY: Ferries way.
+* FERRY: Ferry route.
 * MOTORWAY: Motor-way.
 * PEDESTRIAN: Pedestrian.
 * ROUNDABOUNT: Roundabout.
@@ -335,16 +335,16 @@ Format:
 ##### <s> __*speedType*__ </s>: (Deprecated) Defines if max speed should be used for route calculation and/or for route time estimation (ETA). Deprecated field, see `maxSpeed` field.
 * By default is `ALL`.
 * Available values:
- * `ALL`: Maximum speed apply to route calculation and to route ETA.
- * `CAL`: Maximum speed apply only to route calculation.
- * `ETA`: Maximum speed apply only to route ETA.
+ * `ALL`: Maximum speed applies to route calculation and to route ETA.
+ * `CAL`: Maximum speed applies only to route calculation.
+ * `ETA`: Maximum speed applies only to route ETA.
 
 ##### __maxSpeed__: Specifies a maximum speed for vehicles in range between `0` to `115` (km/h) and defines if max speed should be used for route calculation and/or for route time estimation (ETA).
 By default type is set to `ALL`.
 Available values of type:
-* `ALL`: Maximum speed apply to route calculation and to route ETA.
-* `CAL`: Maximum speed apply only to route calculation.
-* `ETA`: Maximum speed apply only to route ETA.
+* `ALL`: Maximum speed applies to route calculation and to route ETA.
+* `CAL`: Maximum speed applies only to route calculation.
+* `ETA`: Maximum speed applies only to route ETA.
 
 Format:
 * URL format `&maxSpeed=[speed],[type]`.
@@ -369,8 +369,8 @@ This parameter is comma-separated list, see below the details of parameter forma
 1. height: height of vehicle in centimeters.
 2. width: width of vehicle in centimeters.
 3. length: length of vehicle in centimeters.
-4. weight: weight of vehicle in tens of metric tons, e.i: 3.5t = `35`.
-5. axleWeight: axle weight in tens of metric tons, e.i: 1.2t = `12`.
+4. weight: weight of vehicle in tenths of metric tons, e.i: 3.5t = `35`.
+5. axleWeight: axle weight in tenths of metric tons, e.i: 1.2t = `12`.
 6. hazardousMaterials: (optional) hazardous materials carried by the vehicle. See the available values below.
 7. tollTransportCategory: (optional) vehicle category of toll. See the available values below.
 8. caravan: (optional) defines if trailer is a caravan for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
@@ -385,11 +385,11 @@ This parameter is comma-separated list, see below the details of parameter forma
 17. nbPassengers: (optional) defines the number of passengers.
 18. vehHeight: (optional) defines vehicle's height in centimeters (use field height to define total height : vehicle + trailer).
 19. trailHeight: (optional) defines trailer's height in centimeters (use field height to define total height : vehicle + trailer).
-20. vehWeight: (optional) defines vehicle's weight in tens of tons (use field weight to define total weight : vehicle + trailer).
+20. vehWeight: (optional) defines vehicle's weight in tenths of tons (use field weight to define total weight : vehicle + trailer).
 21. emissionClass: (optional) The vehicle's emission type. See the available values below. See more on [Wikipedia European emission standards](http://en.wikipedia.org/wiki/European_emission_standards).
 22. nbTrailer: (optional) vehicle's number of trailers (`-1`: not defined, `0`: no trailer).
 23. adrTunnelCategory: (optional) ADR tunnel category defines all supported ADR (European Agreement concerning the International Carriage of Dangerous Goods by Road) tunnel categories. 
-24. onlyPhysical: (optional) Defines if vehicle's weight (weight, weight per axle and trailers) and hazardous materials (hazardous materials and ADR) should be ignored outside respectively bridges and tunnels. By default is set to false.
+24. onlyPhysical: (optional) Defines if vehicle's weight (weight, weight per axle and trailers) and hazardous materials (hazardous materials and ADR) should be ignored except on bridges (weight) and in tunnels (hazardous materials). By default is set to false.
 See the available values below.
 
 Available values of hazardousMaterials:
@@ -458,7 +458,7 @@ Format:
 * URL complex example `&vf=334,249,660,38,19,NONE,TRUCK,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,2,0,0,0,0,0,0,EURO3,1,NONE`.
 * Possible exception is `NotValidVehicleProfileParameterException`.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 ##### __xyRadius__: Maximum search radius around GPS point.
 The value in meter.

@@ -599,7 +599,7 @@ You **always** want to know the **opposite side’s address**, even if it’s th
 ## 🛣️ `POLYLINE` – Get road segment geometry
 
 ✅ **Use case**
-You want to **draw the road segment** where the point belongs on a map.
+You want to **draw on a map the road segment** to which the point belongs.
 
 💡 **Description**
 Returns the **list of coordinates** that make up the road segment.
@@ -1714,7 +1714,7 @@ Skips results **without street names**, unless no better result is available.
 ## 🎯 `START_AT_RADIUS` – Start search exactly at the given radius
 
 ✅ **Use case**
-You want the search to **start directly at the radius** given in `radius` (BeMap: *Force to start research directly at radius passed in parameter*). Closer addresses are not left out: the nearest still come first, as the response shows (the same five results at 0 to 9.37 m with the option and without it, on production).
+You want the search to **start directly at the radius** given in `radius` (BeMap: *Starts the search directly at the full radius given in the request*). Closer addresses are not left out: the nearest still come first, as the response shows (the same five results at 0 to 9.37 m with the option and without it, on production).
 🔧 **How to enable**
 ```
 "options": ["START_AT_RADIUS"]
@@ -2794,7 +2794,3 @@ You want to know whether the returned point **belongs to an urban area**.
   "maximunResult": 5
 }
 ```
-
----
-
-_BeNomad MCP: a tutorial BeMap does not publish yet, served until it does (BEMAP-1938)._

@@ -2,12 +2,12 @@
 
 
 ## Traffic service
-To get the traffic information by country or an restricted area.
+Returns the traffic events (jams, incidents, closed roads...) of a country or of an area, as data.
+To show the traffic on a map, use the map `traffic` style instead: see the [OpenLayers example](index.html#page-examples-mapping-display-ol4-traffic.md) or the [JS API traffic page](index.html#subpage-jsapi_2_0_0-js-mapping-display-traffic.md).
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples
@@ -36,7 +36,7 @@ POST data:
 All coordinates are defined by longitude and latitude, see the [coordinate system](index.html#page-glossary-coordinate_system.md) glossary for more details.
 
 #### __Parameters__
-The parameters `bbox` and `countryCode` can used alternately, but the presence of one of them in the request is mandatory.
+The parameters `bbox` and `countryCode` can be used alternately, but the presence of one of them in the request is mandatory.
 
 <a target="_blank" rel="noopener" href="scheme.html?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.traffic.TrafficRequest">Show the class diagram</a>
 

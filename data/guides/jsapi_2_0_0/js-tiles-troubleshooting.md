@@ -13,7 +13,7 @@
 <ul class="bemap-glance">
 <li><code>401</code> = missing or expired token &mdash; the SDK renews and retries on its own; raw integrations must handle it.</li>
 <li><code>403</code> has <strong>five</strong> distinct causes: no <code>Range</code>, <code>Range</code> &gt; 10 MB, multi-part <code>Range</code>, a bot-looking <code>User-Agent</code>, or a missing entitlement.</li>
-<li><code>204</code> is a legitimately empty tile (ocean, desert). Do not decode it, do not report it.</li>
+<li><code>204</code> means the archive holds no tile at this address — in practice a zoom beyond 14. An empty tile (ocean, desert) is a <code>200</code> with a tiny body. Neither is an error.</li>
 <li><code>429</code> means you crossed <strong>100 req/s</strong> per user &mdash; cap your concurrency.</li>
 <li><code>206</code> is the <code>Range</code> wire, <code>200</code> is the cacheable slice wire. Both return the same bytes.</li>
 <li>The SDK builds a typed <code>bemap.Error</code> for every failure &mdash; <strong>22 codes</strong> at v2.0.2, 11 concerning tiles. Service calls hand it to you via promise rejection; map-level failures currently surface in the console only.</li>
@@ -70,7 +70,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -H "User-Agent: Mozilla/5.0" \
 curl -s -o /dev/null -w '%{http_code}\n' -H "User-Agent: Mozilla/5.0" \
   -H "X-Session-Token: $TOKEN" "https://mptiles-api.benomad.net/default?r=0-16383"
 
-# 5. A z/x/y MVT tile — expect 200, or 204 if the tile is legitimately empty
+# 5. A z/x/y MVT tile — expect 200 (a few dozen bytes if empty), or 204 above zoom 14
 curl -s -o /dev/null -w '%{http_code}\n' -H "User-Agent: Mozilla/5.0" \
   -H "X-Session-Token: $TOKEN" "https://mptiles-api.benomad.net/default/12/2074/1409.pbf"
 ```
@@ -84,7 +84,7 @@ Swap the host for `mptiles-api-preprod.benomad.net` or `mptiles-api-beta.benomad
 | Status | Meaning | Cause | Fix |
 | --- | --- | --- | --- |
 | `200` | OK | Slice wire (`GET /default?r=A-B`), style, glyph or z/x/y tile | Nothing. `Cache-Control: public, max-age=2592000, immutable` plus `ETag` on the slice wire. |
-| `204` | Empty tile | The z/x/y tile contains no feature (ocean, desert, out of coverage) | **Not an error.** Skip decoding and render nothing. Reporting `204` as a failure is the single most common false alarm. |
+| `204` | No tile | The archive holds no tile at this address — in practice `z` beyond 14. An empty tile in range (ocean, desert) is a `200` with a small body. | **Not an error.** Render nothing, or overzoom z14 (`maxzoom: 14` on the source). |
 | `206` | Partial content | Range wire (`GET /default.pmtiles` + `Range: bytes=A-B`), issued by `pmtiles.js` | Nothing. Same bytes as the `200` slice; only the transport differs. |
 | `401` | Unauthorized | Token missing, expired (~1 h TTL), or not attached on the configured wire | The SDK renews proactively ~5 min before `exp` and retries once reactively on `401`. Raw integrations must re-`POST /api/login` and replay the request. |
 | `403` | Forbidden — no `Range` | `GET /default.pmtiles` sent without a `Range` header | Always send `Range: bytes=A-B`. `pmtiles.js` does this for you; a naive `fetch()` of the archive never will. |
@@ -137,7 +137,7 @@ The tiles worker returns `403` for malformed requests rather than `400`. This is
 
 ### Gotchas
 
-- **`204` is not a failure.** Treat it as "no features here" and render nothing. Retrying an empty tile burns quota toward the `429` threshold.
+- **`204` is not a failure.** It means "no tile here" (zoom beyond 14): render nothing or overzoom. Retrying it burns quota toward the `429` threshold.
 - **A `403` on `.pmtiles` is almost never entitlement.** Check the `Range` header first — its absence, its size, and its multi-part form are three separate rejections.
 - **`curl` reproduces a browser `403` only with a real `User-Agent`.** Without one you are testing the gateway's bot filter, not your integration.
 - **Never log `getToken()`.** Use `isTokenValid()` for diagnostics; the token is a bearer credential for a full hour.
@@ -152,7 +152,7 @@ The tiles worker returns `403` for malformed requests rather than `400`. This is
 - [Overview & access](index.html#subpage-jsapi_2_0_0-js-tiles-overview.md) — environments, entitlements, integration paths
 - [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — the login contract, wire modes, renewal
 - [Web — PMTiles](index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md) — the `pmtiles.js` dependency and the Range wire
-- [Mobile & fleet z/x/y](index.html#subpage-jsapi_2_0_0-js-tiles-mobile-zxy.md) — `204`, gzip and the `?token=` query wire
+- [Mobile & fleet z/x/y](index.html#subpage-jsapi_2_0_0-js-tiles-mobile-zxy.md) — `204` above zoom 14, gzip and the `?token=` query wire
 - [Cache & slices](index.html#subpage-jsapi_2_0_0-js-tiles-cache.md) — Service Worker preconditions, `CACHE_HOST_CONFLICT`, cache stats
 - [Styles](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) — placeholders, glyphs, `name_fr` localized labels
 - [Error handling](index.html#subpage-jsapi_2_0_0-error-handling.md) — the typed-rejection pattern for service calls

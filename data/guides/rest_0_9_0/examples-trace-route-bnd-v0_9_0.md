@@ -1,5 +1,5 @@
 # Trace Route service
-Performs a road-matching of GPS coordinates and routing process for a specified type of vehicle. Road-matching consists in correcting uncertainties related to GPS measurements by repositioning a vehicle on the most accurate segment of neighboring roads. This service assumes that an input position corresponds to a chronological sequence of positions of a given vehicle driving on the road network.
+Performs a road-matching of GPS coordinates and routing process for a specified type of vehicle. Road-matching consists of correcting uncertainties related to GPS measurements by repositioning a vehicle on the most accurate segment of neighboring roads. This service assumes that the input positions form a chronological sequence of positions of a single vehicle driving on the road network.
 
 ## Sample
 For more details see the documentation API of [Trace Route](index.html#subpage-rest_0_9_0-traceroute-bnd.md).

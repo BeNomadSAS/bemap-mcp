@@ -3,19 +3,19 @@
   "id": "authentication.md",
   "family": "general",
   "title": "REST API, BeMap Authentication process",
-  "bytes": 3323
+  "bytes": 3383
  },
  {
   "id": "chargingstation-filter-v1.md",
   "family": "general",
   "title": "Charging station filter v1",
-  "bytes": 6646
+  "bytes": 6516
  },
  {
   "id": "chargingstation-filter-v2.md",
   "family": "general",
   "title": "Charging station filter v2",
-  "bytes": 8259
+  "bytes": 8158
  },
  {
   "id": "contact.md",
@@ -26,8 +26,8 @@
  {
   "id": "credits.md",
   "family": "general",
-  "title": "Credits.",
-  "bytes": 2800
+  "title": "Credits",
+  "bytes": 2805
  },
  {
   "id": "examples-mapping-display-bemap-api.md",
@@ -45,7 +45,7 @@
   "id": "examples-mapping-display-maplibre.md",
   "family": "general",
   "title": "3D map with MapLibre + BeNomad vector tiles",
-  "bytes": 11882
+  "bytes": 11881
  },
  {
   "id": "examples-mapping-display-ol4-styles.md",
@@ -57,7 +57,7 @@
   "id": "examples-mapping-display-ol4-traffic.md",
   "family": "general",
   "title": "Traffic graphic styles with OpenLayers 4",
-  "bytes": 2052
+  "bytes": 2115
  },
  {
   "id": "examples-mapping-display-ol4.md",
@@ -135,55 +135,55 @@
   "id": "glossary-coordinate_system.md",
   "family": "general",
   "title": "Glossary",
-  "bytes": 2116
+  "bytes": 2106
  },
  {
   "id": "glossary-google_encoded_polyline_algorithm_format.md",
   "family": "general",
   "title": "Glossary",
-  "bytes": 3296
+  "bytes": 3299
  },
  {
   "id": "index-electric-mobility-charging-cost.md",
   "family": "general",
-  "title": "Electric Mobility - Charging time",
-  "bytes": 331
+  "title": "Electric Mobility - Charging cost",
+  "bytes": 311
  },
  {
   "id": "index-electric-mobility-charging-stations-search.md",
   "family": "general",
   "title": "Charging Station Search",
-  "bytes": 503
+  "bytes": 1296
  },
  {
   "id": "index-electric-mobility-charging-stations.md",
   "family": "general",
   "title": "Electric Mobility - Charging stations",
-  "bytes": 2713
+  "bytes": 3522
  },
  {
   "id": "index-electric-mobility-charging-time.md",
   "family": "general",
   "title": "Electric Mobility - Charging time",
-  "bytes": 334
+  "bytes": 314
  },
  {
   "id": "index-electric-mobility-evsmartrouting.md",
   "family": "general",
   "title": "EV Smart Routing",
-  "bytes": 2806
+  "bytes": 3284
  },
  {
   "id": "index-electric-mobility-vehicles.md",
   "family": "general",
   "title": "Electric Mobility - Vehicles",
-  "bytes": 1765
+  "bytes": 1764
  },
  {
   "id": "index-electric-mobility.md",
   "family": "general",
   "title": "Electric Mobility",
-  "bytes": 2754
+  "bytes": 3771
  },
  {
   "id": "index-mapping.md",
@@ -195,37 +195,37 @@
   "id": "index-routing.md",
   "family": "general",
   "title": "Routing",
-  "bytes": 2747
+  "bytes": 3598
  },
  {
   "id": "index-search-geocoding.md",
   "family": "general",
   "title": "Geocoding",
-  "bytes": 348
+  "bytes": 967
  },
  {
   "id": "index-search-near-poi.md",
   "family": "general",
   "title": "Near POI",
-  "bytes": 661
+  "bytes": 660
  },
  {
   "id": "index-search-reverse-geocoding.md",
   "family": "general",
   "title": "Reverse geocoding",
-  "bytes": 632
+  "bytes": 954
  },
  {
   "id": "index-search.md",
   "family": "general",
   "title": "Search",
-  "bytes": 2231
+  "bytes": 3026
  },
  {
   "id": "index.md",
   "family": "general",
   "title": "Documentation",
-  "bytes": 4287
+  "bytes": 6291
  },
  {
   "id": "jsapi_1_0_0/index.md",
@@ -249,13 +249,13 @@
   "id": "jsapi_1_0_0/js-geoautocomplete.md",
   "family": "jsapi_1_0_0",
   "title": "BeMap JS API",
-  "bytes": 8202
+  "bytes": 8203
  },
  {
   "id": "jsapi_1_0_0/js-geocoding.md",
   "family": "jsapi_1_0_0",
   "title": "BeMap JS API",
-  "bytes": 16693
+  "bytes": 16694
  },
  {
   "id": "jsapi_1_0_0/js-mapping-display-layers.md",
@@ -303,25 +303,25 @@
   "id": "jsapi_1_0_0/js-reversegeocoding.md",
   "family": "jsapi_1_0_0",
   "title": "BeMap JS API",
-  "bytes": 10847
+  "bytes": 10839
  },
  {
   "id": "jsapi_1_0_0/js-routing-response.md",
   "family": "jsapi_1_0_0",
   "title": "BeMap JS API",
-  "bytes": 10462
+  "bytes": 10442
  },
  {
   "id": "jsapi_1_0_0/js-routing.md",
   "family": "jsapi_1_0_0",
   "title": "BeMap JS API",
-  "bytes": 38732
+  "bytes": 38703
  },
  {
   "id": "jsapi_2_0_0/authentication.md",
   "family": "jsapi_2_0_0",
   "title": "Authentication",
-  "bytes": 3114
+  "bytes": 3378
  },
  {
   "id": "jsapi_2_0_0/cancellation.md",
@@ -351,7 +351,7 @@
   "id": "jsapi_2_0_0/error-handling.md",
   "family": "jsapi_2_0_0",
   "title": "Error handling — bemap.Error",
-  "bytes": 5031
+  "bytes": 5168
  },
  {
   "id": "jsapi_2_0_0/glossary-chargingstation-connectors.md",
@@ -369,13 +369,13 @@
   "id": "jsapi_2_0_0/glossary-enums.md",
   "family": "jsapi_2_0_0",
   "title": "Enums reference",
-  "bytes": 11064
+  "bytes": 11146
  },
  {
   "id": "jsapi_2_0_0/glossary-error-codes.md",
   "family": "jsapi_2_0_0",
   "title": "Error codes",
-  "bytes": 3777
+  "bytes": 3841
  },
  {
   "id": "jsapi_2_0_0/glossary-google_encoded_polyline_algorithm_format.md",
@@ -435,7 +435,7 @@
   "id": "jsapi_2_0_0/js-ev-vehicles.md",
   "family": "jsapi_2_0_0",
   "title": "EV Vehicles — bemap.EvVehicles",
-  "bytes": 6471
+  "bytes": 6521
  },
  {
   "id": "jsapi_2_0_0/js-geoautocomplete.md",
@@ -597,7 +597,7 @@
   "id": "jsapi_2_0_0/js-near-poi.md",
   "family": "jsapi_2_0_0",
   "title": "Near POI Search — bemap.NearPoiSearch",
-  "bytes": 4826
+  "bytes": 4836
  },
  {
   "id": "jsapi_2_0_0/js-reversegeocoding.md",
@@ -633,49 +633,49 @@
   "id": "jsapi_2_0_0/js-tiles-auth.md",
   "family": "jsapi_2_0_0",
   "title": "Sessions & tokens",
-  "bytes": 14620
+  "bytes": 14716
  },
  {
   "id": "jsapi_2_0_0/js-tiles-cache.md",
   "family": "jsapi_2_0_0",
   "title": "Cache, slices & resilience",
-  "bytes": 14798
+  "bytes": 14796
  },
  {
   "id": "jsapi_2_0_0/js-tiles-mobile-zxy.md",
   "family": "jsapi_2_0_0",
   "title": "Mobile & fleet — z/x/y tiles",
-  "bytes": 9559
+  "bytes": 9859
  },
  {
   "id": "jsapi_2_0_0/js-tiles-overview.md",
   "family": "jsapi_2_0_0",
   "title": "Overview & access",
-  "bytes": 9764
+  "bytes": 9882
  },
  {
   "id": "jsapi_2_0_0/js-tiles-styles.md",
   "family": "jsapi_2_0_0",
   "title": "Styles & BeMaputnik",
-  "bytes": 14873
+  "bytes": 14878
  },
  {
   "id": "jsapi_2_0_0/js-tiles-troubleshooting.md",
   "family": "jsapi_2_0_0",
   "title": "Troubleshooting",
-  "bytes": 15592
+  "bytes": 15746
  },
  {
   "id": "jsapi_2_0_0/js-tiles-web-pmtiles.md",
   "family": "jsapi_2_0_0",
   "title": "Web — PMTiles",
-  "bytes": 12324
+  "bytes": 12378
  },
  {
   "id": "jsapi_2_0_0/js-traceroute.md",
   "family": "jsapi_2_0_0",
   "title": "TraceRoute — bemap.TraceRoute",
-  "bytes": 6646
+  "bytes": 6733
  },
  {
   "id": "jsapi_2_0_0/migration-evrouting.md",
@@ -711,7 +711,7 @@
   "id": "jsapi_2_0_0/migration-wms-to-tiles.md",
   "family": "jsapi_2_0_0",
   "title": "WMS → BeNomad Tiles",
-  "bytes": 8983
+  "bytes": 8979
  },
  {
   "id": "jsapi_2_0_0/quick-start.md",
@@ -723,7 +723,7 @@
   "id": "jsapi_2_0_0/security-proxy.md",
   "family": "jsapi_2_0_0",
   "title": "Credential-less setup — the proxy option",
-  "bytes": 11243
+  "bytes": 11244
  },
  {
   "id": "jsapi_2_0_0/snippet-helpers.md",
@@ -740,74 +740,74 @@
  {
   "id": "mapping-bnd.md",
   "family": "general",
-  "title": "REST API, BND version 0.9 (Deprecate see WMS API)",
-  "bytes": 7532
+  "title": "REST API, BND version 0.9 (deprecated; see WMS API)",
+  "bytes": 7386
  },
  {
   "id": "mapping-display-map.md",
   "family": "general",
-  "title": "Add a map browser in your web page",
+  "title": "Add a map browser to your web page",
   "bytes": 1078
  },
  {
   "id": "mapping-wms-1-1-1-getcapabilities.md",
   "family": "general",
   "title": "WMS version 1.1.1",
-  "bytes": 5108
+  "bytes": 5157
  },
  {
   "id": "mapping-wms-1-1-1-getfeatureInfo.md",
   "family": "general",
   "title": "WMS version 1.1.1",
-  "bytes": 16118
+  "bytes": 16102
  },
  {
   "id": "mapping-wms-1-1-1-getmap.md",
   "family": "general",
   "title": "WMS version 1.1.1",
-  "bytes": 13189
+  "bytes": 13175
  },
  {
   "id": "mapping-wms-1-3-0-getcapabilities.md",
   "family": "general",
   "title": "WMS version 1.3.0",
-  "bytes": 5745
+  "bytes": 5794
  },
  {
   "id": "mapping-wms-1-3-0-getfeatureInfo.md",
   "family": "general",
   "title": "WMS version 1.3.0",
-  "bytes": 16090
+  "bytes": 16228
  },
  {
   "id": "mapping-wms-1-3-0-getmap.md",
   "family": "general",
   "title": "WMS version 1.3.0",
-  "bytes": 13260
+  "bytes": 13204
  },
  {
   "id": "release_notes.md",
   "family": "general",
   "title": "BeNomad BeMap Release Notes",
-  "bytes": 124880
+  "bytes": 124885
  },
  {
   "id": "rest_0_9_0/chargingstation-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 22459
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 22430
  },
  {
   "id": "rest_0_9_0/chargingtime-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 5254
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 5270
  },
  {
   "id": "rest_0_9_0/examples-charging-time-bnd-v0_9_0.md",
   "family": "rest_0_9_0",
   "title": "Charging Time service",
-  "bytes": 8273
+  "bytes": 8288
  },
  {
   "id": "rest_0_9_0/examples-feature-land-bnd-v0_9_0.md",
@@ -825,13 +825,13 @@
   "id": "rest_0_9_0/examples-geofencing-bnd-v0_9_0.md",
   "family": "rest_0_9_0",
   "title": "Geo-fencing",
-  "bytes": 1815
+  "bytes": 1813
  },
  {
   "id": "rest_0_9_0/examples-reversegeocoding-bnd-v0_9_0.md",
   "family": "rest_0_9_0",
   "title": "Reverse geocoding",
-  "bytes": 2941
+  "bytes": 2933
  },
  {
   "id": "rest_0_9_0/examples-routing-bnd-v0_9_0.md",
@@ -843,54 +843,54 @@
   "id": "rest_0_9_0/examples-trace-route-bnd-v0_9_0.md",
   "family": "rest_0_9_0",
   "title": "Trace Route service",
-  "bytes": 2264
+  "bytes": 2257
  },
  {
   "id": "rest_0_9_0/feature-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 16911
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 16869
  },
  {
   "id": "rest_0_9_0/geocoding-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 9255
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 9187
  },
  {
   "id": "rest_0_9_0/geocodingbatch-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 10581
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 10529
  },
  {
   "id": "rest_0_9_0/geofencing-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 6773
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 6801
  },
  {
   "id": "rest_0_9_0/geoserverinfo-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 20490
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 20468
  },
  {
   "id": "rest_0_9_0/natgeocoding-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 7512
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 7477
  },
  {
   "id": "rest_0_9_0/reversegeocoding-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 15175
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 15189
  },
  {
   "id": "rest_0_9_0/reversegeocodingbatch-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
   "bytes": 7241
  },
  {
@@ -902,20 +902,20 @@
  {
   "id": "rest_0_9_0/routing-bnd-response.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 41005
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 41032
  },
  {
   "id": "rest_0_9_0/routing-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 42264
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 42235
  },
  {
   "id": "rest_0_9_0/traceroute-bnd.md",
   "family": "rest_0_9_0",
-  "title": "REST API, BND version 0.9 (Deprecate see API v1.x)",
-  "bytes": 33321
+  "title": "REST API, BND version 0.9 (deprecated; see API v1.x)",
+  "bytes": 33336
  },
  {
   "id": "rest_0_9_0/traffic-bnd-response-binac10.md",
@@ -945,31 +945,31 @@
   "id": "rest_0_9_0/traffic-bnd.md",
   "family": "rest_0_9_0",
   "title": "REST API, BND version 0.9",
-  "bytes": 20008
+  "bytes": 20220
  },
  {
   "id": "rest_1_0_0/autocompletegeocoding-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 3034
+  "bytes": 3055
  },
  {
   "id": "rest_1_0_0/chargingcost-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 3036
+  "bytes": 3034
  },
  {
   "id": "rest_1_0_0/chargingstation-chargepass-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 2265
+  "bytes": 2282
  },
  {
   "id": "rest_1_0_0/chargingstation-connector-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 9427
+  "bytes": 9429
  },
  {
   "id": "rest_1_0_0/chargingstation-download-evpoi-service.md",
@@ -981,37 +981,37 @@
   "id": "rest_1_0_0/chargingstation-search-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 10070
+  "bytes": 10102
  },
  {
   "id": "rest_1_0_0/chargingstation-tariffs-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 4111
+  "bytes": 4101
  },
  {
   "id": "rest_1_0_0/chargingtime-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 1695
+  "bytes": 1664
  },
  {
   "id": "rest_1_0_0/currency-codes-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 17120
+  "bytes": 17122
  },
  {
   "id": "rest_1_0_0/currency-convert-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 1294
+  "bytes": 1304
  },
  {
   "id": "rest_1_0_0/currency-rate-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 1118
+  "bytes": 1143
  },
  {
   "id": "rest_1_0_0/currency-rates-service.md",
@@ -1029,43 +1029,43 @@
   "id": "rest_1_0_0/evreachablearea-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 4082
+  "bytes": 4095
  },
  {
   "id": "rest_1_0_0/evsmartrouting-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 9869
+  "bytes": 9911
  },
  {
   "id": "rest_1_0_0/evsmartrouting-vehiclebrands-list-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 5220
+  "bytes": 5219
  },
  {
   "id": "rest_1_0_0/evsmartrouting-vehiclemodels-list-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 2301
+  "bytes": 2300
  },
  {
   "id": "rest_1_0_0/examples-charging-chargepass-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Charge Pass service",
-  "bytes": 1403
+  "bytes": 1427
  },
  {
   "id": "rest_1_0_0/examples-charging-cost-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Charging Cost service",
-  "bytes": 873
+  "bytes": 872
  },
  {
   "id": "rest_1_0_0/examples-charging-station-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Charging Station service",
-  "bytes": 6738
+  "bytes": 6782
  },
  {
   "id": "rest_1_0_0/examples-charging-tariffs-service-v1_0_0.md",
@@ -1077,25 +1077,25 @@
   "id": "rest_1_0_0/examples-charging-time-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Charging Time service",
-  "bytes": 8960
+  "bytes": 9006
  },
  {
   "id": "rest_1_0_0/examples-currency-convert-service-v1_0_0.md",
   "family": "rest_1_0_0",
-  "title": "Currency convert",
-  "bytes": 2035
+  "title": "Currency conversion",
+  "bytes": 2041
  },
  {
   "id": "rest_1_0_0/examples-evreachablearea-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "EV Reachable Area",
-  "bytes": 4659
+  "bytes": 4646
  },
  {
   "id": "rest_1_0_0/examples-evsmartrouting-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "EV Smart Routing",
-  "bytes": 18440
+  "bytes": 18442
  },
  {
   "id": "rest_1_0_0/examples-feature-land-service-v1_0_0.md",
@@ -1113,25 +1113,25 @@
   "id": "rest_1_0_0/examples-geofencing-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Geo-fencing",
-  "bytes": 1901
+  "bytes": 1899
  },
  {
   "id": "rest_1_0_0/examples-near-poi-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Near POI",
-  "bytes": 5106
+  "bytes": 5109
  },
  {
   "id": "rest_1_0_0/examples-reversegeocoding-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Reverse geocoding",
-  "bytes": 3023
+  "bytes": 3015
  },
  {
   "id": "rest_1_0_0/examples-roadsextractor-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Roads extractor",
-  "bytes": 4230
+  "bytes": 4235
  },
  {
   "id": "rest_1_0_0/examples-routing-service-v1_0_0.md",
@@ -1143,7 +1143,7 @@
   "id": "rest_1_0_0/examples-trace-route-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "Trace Route service",
-  "bytes": 2901
+  "bytes": 2894
  },
  {
   "id": "rest_1_0_0/examples-weather-service-v1_0_0.md",
@@ -1155,43 +1155,43 @@
   "id": "rest_1_0_0/feature-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 3369
+  "bytes": 3335
  },
  {
   "id": "rest_1_0_0/geocoding-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 3134
+  "bytes": 3111
  },
  {
   "id": "rest_1_0_0/geocodingbatch-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 4324
+  "bytes": 4281
  },
  {
   "id": "rest_1_0_0/geofencing-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 3402
+  "bytes": 3378
  },
  {
   "id": "rest_1_0_0/geoserverinfo-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 14688
+  "bytes": 14654
  },
  {
   "id": "rest_1_0_0/natgeocoding-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 2988
+  "bytes": 2954
  },
  {
   "id": "rest_1_0_0/nearpoi-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 2401
+  "bytes": 2404
  },
  {
   "id": "rest_1_0_0/openlrparser-service.md",
@@ -1209,31 +1209,31 @@
   "id": "rest_1_0_0/reversegeocoding-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 8777
+  "bytes": 8735
  },
  {
   "id": "rest_1_0_0/reversegeocodingbatch-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 9484
+  "bytes": 9478
  },
  {
   "id": "rest_1_0_0/roadsextractor-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 2842
+  "bytes": 2813
  },
  {
   "id": "rest_1_0_0/routehorizon-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 2040
+  "bytes": 2006
  },
  {
   "id": "rest_1_0_0/routing-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 4755
+  "bytes": 4721
  },
  {
   "id": "rest_1_0_0/serverversion-service.md",
@@ -1245,151 +1245,151 @@
   "id": "rest_1_0_0/traceroute-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 9979
+  "bytes": 9938
  },
  {
   "id": "rest_1_0_0/traffic-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 1729
+  "bytes": 1977
  },
  {
   "id": "rest_1_0_0/tutorials-autocompletegeocoding-service-v1_0_0-parameters.md",
   "family": "rest_1_0_0",
   "title": "📖 Autocomplete Geocoding API – Parameters Overview",
-  "bytes": 17324
+  "bytes": 17257
  },
  {
   "id": "rest_1_0_0/tutorials-chargingcost_from_charging_station_tariffs-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "💶 Step-by-Step – Compute a Charging Cost from Charging Station and Tariffs data",
-  "bytes": 23934
+  "bytes": 23844
  },
  {
   "id": "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-first_request.md",
   "family": "rest_1_0_0",
   "title": "🚧 Step-by-Step – Build Your First Charging Station Request",
-  "bytes": 11304
+  "bytes": 11193
  },
  {
   "id": "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-options.md",
   "family": "rest_1_0_0",
   "title": "⚙️ Charging Station Options – Usage Guide",
-  "bytes": 29966
+  "bytes": 30029
  },
  {
   "id": "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-parameters.md",
   "family": "rest_1_0_0",
   "title": "⚡ Charging Station Parameters – Detailed Usage Guide",
-  "bytes": 89519
+  "bytes": 89369
  },
  {
   "id": "rest_1_0_0/tutorials-evtrip-service-v1_0_0-first_trip.md",
   "family": "rest_1_0_0",
-  "title": "Tutorial for the first trip in electrical vehicle",
-  "bytes": 25596
+  "title": "Tutorial for the first trip in an electric vehicle",
+  "bytes": 25471
  },
  {
   "id": "rest_1_0_0/tutorials-geocoding-service-v1_0_0-parameters.md",
   "family": "rest_1_0_0",
   "title": "📖 Geocoding API – Parameters Overview",
-  "bytes": 21067
+  "bytes": 20971
  },
  {
   "id": "rest_1_0_0/tutorials-reversegeocoding-service-v1_0_0-options.md",
   "family": "rest_1_0_0",
   "title": "⚙️ Reverse Geocoding Options",
-  "bytes": 69532
+  "bytes": 69443
  },
  {
   "id": "rest_1_0_0/tutorials-reversegeocoding-service-v1_0_0-parameters.md",
   "family": "rest_1_0_0",
   "title": "⚙️ Reverse Geocoding Parameters",
-  "bytes": 34727
+  "bytes": 34624
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-co2.md",
   "family": "rest_1_0_0",
   "title": "🌱 How to estimate CO₂ emissions for ICE vehicles",
-  "bytes": 3642
+  "bytes": 3549
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-criteria.md",
   "family": "rest_1_0_0",
-  "title": "📍 Routing Criterias Tutorial",
-  "bytes": 25689
+  "title": "📍 Routing Criteria Tutorial",
+  "bytes": 25602
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-events.md",
   "family": "rest_1_0_0",
   "title": "🛰️ Routing Event Tutorial",
-  "bytes": 80268
+  "bytes": 80167
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-how_to_send_a_routing_request.md",
   "family": "rest_1_0_0",
   "title": "📬 How to Send a Routing Request",
-  "bytes": 2795
+  "bytes": 2682
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-introduction.md",
   "family": "rest_1_0_0",
   "title": "🚧 Building a Routing Request",
-  "bytes": 2606
+  "bytes": 2494
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-modes.md",
   "family": "rest_1_0_0",
   "title": "🧪 Routing Mode Tutorial",
-  "bytes": 19226
+  "bytes": 19078
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-optimized.md",
   "family": "rest_1_0_0",
   "title": "🧠 Routing Optimization Tutorial",
-  "bytes": 20151
+  "bytes": 20028
  },
  {
   "id": "rest_1_0_0/tutorials-routing-service-v1_0_0-vehicleprofile.md",
   "family": "rest_1_0_0",
   "title": "🚗 Routing Vehicle Profile Tutorial",
-  "bytes": 18272
+  "bytes": 18160
  },
  {
   "id": "rest_1_0_0/tutorials-traceroute-service-v1_0_0-first_request_with_csv.md",
   "family": "rest_1_0_0",
   "title": "📄 TraceRoute – Beginner Tutorial with a CSV Route",
-  "bytes": 3466
+  "bytes": 3354
  },
  {
   "id": "rest_1_0_0/tutorials-traceroute-service-v1_0_0-first_request.md",
   "family": "rest_1_0_0",
   "title": "🚗 TraceRoute – Step-by-Step Beginner Tutorial",
-  "bytes": 3477
+  "bytes": 3407
  },
  {
   "id": "rest_1_0_0/tutorials-traceroute-service-v1_0_0-gps_destinations.md",
   "family": "rest_1_0_0",
-  "title": "🎯 TraceRoute - destinations List of GPS Coordinates",
-  "bytes": 6569
+  "title": "🎯 TraceRoute: destinations as a list of GPS coordinates",
+  "bytes": 6449
  },
  {
   "id": "rest_1_0_0/tutorials-traceroute-service-v1_0_0-options.md",
   "family": "rest_1_0_0",
   "title": "🛠️ TraceRoute – options Parameter",
-  "bytes": 167700
+  "bytes": 167578
  },
  {
   "id": "rest_1_0_0/tutorials-traceroute-service-v1_0_0-parameters.md",
   "family": "rest_1_0_0",
   "title": "📘 TraceRoute Parameters – Detailed Usage Guide",
-  "bytes": 82113
+  "bytes": 81986
  },
  {
   "id": "rest_1_0_0/tutorials-traceroute-service-v1_0_0-vehicleprofile.md",
   "family": "rest_1_0_0",
   "title": "📦 TraceRoute - routingVehicleProfile Detailed Usage",
-  "bytes": 66175
+  "bytes": 66112
  },
  {
   "id": "rest_1_0_0/vehicle-findvehicles-service-v1_0_0.md",
@@ -1407,7 +1407,7 @@
   "id": "rest_1_0_0/vehicle-getlevelvehicleinfo-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 2711
+  "bytes": 2691
  },
  {
   "id": "rest_1_0_0/vehicle-getmotortypes-service-v1_0_0.md",
@@ -1425,7 +1425,7 @@
   "id": "rest_1_0_0/vehiclepicture-getone-service-v1_0_0.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 724
+  "bytes": 723
  },
  {
   "id": "rest_1_0_0/vehiclepicture-getviews-service-v1_0_0.md",
@@ -1437,7 +1437,7 @@
   "id": "rest_1_0_0/weather-service.md",
   "family": "rest_1_0_0",
   "title": "REST API, Service version 1.0.0",
-  "bytes": 49206
+  "bytes": 49211
  },
  {
   "id": "rest_1_1_0/vehicle-findvehicles-service-v1_1_0.md",
@@ -1455,7 +1455,7 @@
   "id": "rest_1_1_0/vehicle-getlevelvehicleinfo-service-v1_1_0.md",
   "family": "rest_1_1_0",
   "title": "REST API, Service version 1.1.0",
-  "bytes": 3629
+  "bytes": 3631
  },
  {
   "id": "rest_1_1_0/vehicle-getmotortypes-service-v1_1_0.md",
@@ -1467,61 +1467,61 @@
   "id": "rest_1_1_0/vehiclepicture-getbrandlogo-service-v1_1_0.md",
   "family": "rest_1_1_0",
   "title": "REST API, Service version 1.1.0",
-  "bytes": 612
+  "bytes": 629
  },
  {
   "id": "rest_1_1_0/vehiclepicture-getbrandlogolite-service-v1_1_0.md",
   "family": "rest_1_1_0",
   "title": "REST API, Service version 1.1.0",
-  "bytes": 405
+  "bytes": 410
  },
  {
   "id": "rest_2_0_0/evsmartrouting-service-v2_0_0.md",
   "family": "rest_2_0_0",
   "title": "REST API, Service version 2.0.0",
-  "bytes": 10297
+  "bytes": 10328
  },
  {
   "id": "rest_2_0_0/examples-evsmartrouting-service-v2_0_0.md",
   "family": "rest_2_0_0",
   "title": "EV Smart Routing",
-  "bytes": 33885
+  "bytes": 33916
  },
  {
   "id": "rest_2_0_0/tutorials-evtrip-conditions-service-v2_0_0.md",
   "family": "rest_2_0_0",
   "title": "📦 Condition – Detailed Usage Tutorial",
-  "bytes": 156986
+  "bytes": 157133
  },
  {
   "id": "rest_2_0_0/tutorials-evtrip-csfs-service-v2_0_0.md",
   "family": "rest_2_0_0",
   "title": "🚧 Building an EV Smart Routing Request with Charging Station Filters (csfs)",
-  "bytes": 7456
+  "bytes": 7451
  },
  {
   "id": "rest_2_0_0/tutorials-evtrip-first_trip-service-v2_0_0.md",
   "family": "rest_2_0_0",
-  "title": "⚡ Tutorial for the first trip in electrical vehicle",
-  "bytes": 25060
+  "title": "⚡ Tutorial for the first trip in an electric vehicle",
+  "bytes": 24974
  },
  {
   "id": "rest_2_0_0/tutorials-evtrip-truck-service-v2_0_0.md",
   "family": "rest_2_0_0",
   "title": "🚚 Tutorial: Truck Routing with EV Smart Routing v2.0.0",
-  "bytes": 5650
+  "bytes": 5575
  },
  {
   "id": "samples.md",
   "family": "general",
   "title": "URL samples",
-  "bytes": 40935
+  "bytes": 40937
  },
  {
   "id": "sdk-jsiv-classids.md",
   "family": "general",
   "title": "Class ID list",
-  "bytes": 19124
+  "bytes": 19115
  },
  {
   "id": "soap_2_0_0/jsonrpc.md",
@@ -1539,6 +1539,6 @@
   "id": "tutorials-mapping-wms-1_3_0-satellite.md",
   "family": "general",
   "title": "🛰️ Get a satellite image with WMS 1.3.0",
-  "bytes": 13881
+  "bytes": 13747
  }
 ]

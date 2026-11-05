@@ -2,7 +2,7 @@
 
 This tutorial shows how to obtain a **satellite raster image** from BeMap with the **WMS 1.3.0** protocol, using the `herehlp` geo-server.
 
-The request used all along this tutorial is the following one — a single 256 × 256 satellite tile of the French Riviera, north of Antibes:
+The request used throughout this tutorial (a single 256 × 256 satellite tile of the French Riviera, north of Antibes) is:
 
 ```
 {"bemap":{"language":"request"}}
@@ -11,7 +11,7 @@ GET ${HOST_URL}/bgis/wms?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&FORMAT=image%2
 
 Everything that makes this request work — and that makes a hand-written one fail — is explained below.
 
-## Summary
+## Contents
 
 1. Prerequisites
 2. Anatomy of the request
@@ -28,7 +28,7 @@ Everything that makes this request work — and that makes a hand-written one fa
 
 | Item | Value |
 |------|-------|
-| End point | `https://[environment]/bgis/wms` |
+| Endpoint | `https://[environment]/bgis/wms` |
 | Environments | `bemap.benomad.com` (production) or `bemap-preprod.benomad.com` (preproduction) |
 | Protocol | WMS `1.3.0` |
 | Geo-server | `herehlp` |
@@ -52,9 +52,9 @@ Authentication is the standard BeMap one (HTTP `Authorization: Basic`, `X-Auth-I
 | `CRS` | `EPSG:3857` | Mandatory. Coordinate reference system of the `BBOX`. |
 | `BBOX` | `minx,miny,maxx,maxy` | Mandatory. Area to render, expressed in the `CRS` units. |
 | `WIDTH` / `HEIGHT` | `256` / `256` | Mandatory. Size of the returned image, in pixels. |
-| `LAYERS` | `here-satellite.day` | The satellite layer, see chapter 3. |
+| `LAYERS` | `here-satellite.day` | The satellite layer, see section 3. |
 | `STYLES` | *(empty)* | Rendering style. Empty means "use the layer default". |
-| `FORMAT` | `image/png` | Output format: `image/png`, `image/png24` or `image/jpeg` — the satellite tile is JPEG in every case, see chapter 6. `image/gif` answers an error on `herehlp`. Defaults to `image/png`. |
+| `FORMAT` | `image/png` | Output format: `image/png`, `image/png24` or `image/jpeg`. The satellite tile is JPEG in every case (see section 6). `image/gif` answers an error on `herehlp`. Defaults to `image/png`. |
 | `TRANSPARENT` | `false` | Keep it `false` for a satellite basemap. |
 | `geoserver` | `herehlp` | BeMap extra parameter. Selects the data provider. |
 | `TILED` | `true` | Not a WMS parameter: it is emitted by OpenLayers / Leaflet and simply ignored by BeMap. Harmless. |
@@ -194,7 +194,7 @@ On success the server returns the raw image bytes with:
 
 Sending an `If-Modified-Since` header on the next call for the same tile makes the server answer `304 Not Modified` with no payload — use it to spare bandwidth in a tile-heavy client.
 
-On failure the response is a WMS service exception, formatted according to `EXCEPTIONS` (XML by default) — **with status `200`**: an XML exception comes as `text/xml`, an `INIMAGE` or `BLANK` one as a PNG. Check the `Content-Type`, not the status. The exception code is `FrontendException` for each exception listed in chapter 8; the message says what went wrong.
+On failure the response is a WMS service exception, formatted according to `EXCEPTIONS` (XML by default) — **with status `200`**: an XML exception comes as `text/xml`, an `INIMAGE` or `BLANK` one as a PNG. Check the `Content-Type`, not the status. The exception code is `FrontendException` for each exception listed in section 8; the message says what went wrong.
 
 
 
@@ -233,7 +233,7 @@ var map = new ol.Map({
 });
 ```
 
-`ol.source.TileWMS` emits tile-aligned bounding boxes by construction, so the grid constraint of chapter 4 is satisfied automatically.
+`ol.source.TileWMS` emits tile-aligned bounding boxes by construction, so the grid constraint of section 4 is satisfied automatically.
 
 ### Leaflet
 
@@ -264,7 +264,7 @@ L.tileLayer.wms('/bgis/wms', {
 | `Request contains a CRS not offered by the server…` | `CRS` missing, misspelled or not supported | Use `EPSG:3857` (or `EPSG:4326`, `EPSG:4979`, `EPSG:3785`, `EPSG:900913`) |
 | `Request does not include a sample dimension value…` / `Request contains an invalid sample dimension value.` | `BBOX`, `WIDTH` or `HEIGHT` missing or malformed | The four `BBOX` values are required, comma-separated and URL-encoded |
 | `Invalid Format` | Unsupported `FORMAT` | `image/png`, `image/png24`, `image/jpeg` |
-| `Unable to perform mapping with provider HereHlp` | The `BBOX` does not match a tile of the grid (`Current x value is too far from tile corner…`), or its resolution does not match a zoom level (`Resolution not found`); or `FORMAT=image/gif` (`HereHlp returned an HTTP error with code 400`) | Recompute the `BBOX` with the formulas of chapter 4; use `image/png` or `image/jpeg` |
+| `Unable to perform mapping with provider HereHlp` | The `BBOX` does not match a tile of the grid (`Current x value is too far from tile corner…`), or its resolution does not match a zoom level (`Resolution not found`); or `FORMAT=image/gif` (`HereHlp returned an HTTP error with code 400`) | Recompute the `BBOX` with the formulas of section 4; use `image/png` or `image/jpeg` |
 | `Request not valided by Validator` | `WIDTH` or `HEIGHT` greater than `256` — the message names neither | Request 256 × 256 tiles and assemble them client-side |
 | The returned image is a standard map, not satellite | Layer name not recognised, or `STYLES` overriding `LAYERS` | Send `LAYERS=here-satellite.day` with an empty `STYLES` |
 | `401` or a login page is returned | Missing or invalid credentials | See [authentication](index.html#page-authentication.md) |
@@ -280,7 +280,3 @@ L.tileLayer.wms('/bgis/wms', {
 * [Coordinate system](index.html#page-glossary-coordinate_system.md) — projections and axis orders.
 * [Map display with OpenLayers](index.html#page-examples-mapping-display-ol4.md) · [Map display with Leaflet](index.html#page-examples-mapping-display-leaflet-raw.md) — ready-to-run basemap templates.
 * [Authentication](index.html#page-authentication.md) — credentials and request signing.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

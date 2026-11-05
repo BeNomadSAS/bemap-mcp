@@ -96,7 +96,7 @@ This version includes the following updates:
 
 **Charging time:**
 
-- JSIV-28 The Charging Time service now factors in each vehicle's specific charging curve. By using the vehicle's own charging profile, the service provides more accurate charging time estimates that are fully aligned with those produced by the EV route calculation service, EVSmartRouting.
+- JSIV-28 The Charging Time service now factors in each vehicle's specific charging curve. By using the vehicle's own charging profile, the service provides more accurate charging time estimates that are fully aligned with those produced by the EV route calculation service, EV Smart Routing.
 
 **Charging cost:**
 
@@ -127,13 +127,13 @@ This version includes the following updates:
 ## 2026-05-07 3.51.1
 
 **Routing:**
-- CORESDK-1246: Fixed missing detour between 2 points with sames coordinates but with opposite angle in Routing API (useStartAngle property was ignored).
+- CORESDK-1246: Fixed missing detour between 2 points with the same coordinates but opposite angles in Routing API (useStartAngle property was ignored).
 - CORESDK-1253: Fixed possible data race in route calculations (multi-threading).
 - CORESDK-1261: Routing mode Matrix fails to calculate all coefficients when some points are matched on a same road element.
 
 **Traceroute:**
-- CORESDK-1223: Fixed an issue in TraceRoute API with minimal waypoints (when 2 points with same coordinates and the first one is a U-turn waypoint).
-- CORESDK-1235: Fixed an issue in TraceRoute API when removing a small U-turn near the start can cause the minimal waypoint to fail.
+- CORESDK-1223: Fixed an issue in TraceRoute API with minimal waypoints (when two points have the same coordinates and the first one is a U-turn waypoint).
+- CORESDK-1235: Fixed an issue in the TraceRoute API where removing a small U-turn near the start could cause the minimal waypoint calculation to fail.
 
 
 
@@ -144,17 +144,17 @@ This version includes the following updates:
 
 **EV Smart Routing:**
 - BEMAP-1784 Fixed the search for truck charging stations (see `filters` array for filter system version 2).
-- BEMAP-1788 Fixed unused `csfsVersion` parameter in EV SmartRouting API v2.0.0.
+- BEMAP-1788 Fixed unused `csfsVersion` parameter in EV Smart Routing API v2.0.0.
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - BEMAP-1789 Added new `THROUGH_POINT_ADDRESS` option to search for the nearest Point Address.
 
 **Roads Extractor:**
 - BEMAP-1769 Added a new `Roads Extractor` service which performs a map-matching on all road segments inside a given polygon.
 
 **Routing:**
-- BEMAP-1782 Added support of `arrivalTime` option to Routing API version 1.0.0.
-- BEMAP-1800 Permit the start and stop coordinates on blocked roads when real-time traffic (option `TRAFFIC`) is enabled.
+- BEMAP-1782 Added support for the `arrivalTime` option in Routing API version 1.0.0.
+- BEMAP-1800 Allowed start and stop coordinates on blocked roads when real-time traffic (option `TRAFFIC`) is enabled.
 
 **Documentation**:
 - BEMAP-1786 Added a tutorial demonstrating trip planning with a truck transport type in EV Smart Routing API v2.0.0.
@@ -175,14 +175,14 @@ This version includes the following updates:
 ## 2026-02-27 3.50.0
 
 **Charging stations:**
-- BEMAP-1619 Added support of heavy vehicle profiles to factor in limited parking restrictions (Charging Station Search API only).
+- BEMAP-1619 Added support for heavy vehicle profiles to factor in limited parking restrictions (Charging Station Search API only).
 - BEMAP-1215 Added new APIs for retrieving:
   - List of charge passes.
   - AD/HOC, MSP and Sub-CPO charge pass tariffs.  
-  - Added new `filterVersion` parameter to Charging StationSearch API to improve charging station searches.
+  - Added new `filterVersion` parameter to Charging Station Search API to improve charging station searches.
 
 **EV Smart Routing:**
-- BEMAP-1215 Added charge cost computation to the EV Smart Routing service, based on selected charge passes and AD/HOC tariffs. The service returns the lowest computed cost and charge pass used (or AD/HOC) information.
+- BEMAP-1215 Added charge cost computation to the EV Smart Routing service, based on selected charge passes and AD/HOC tariffs. The service returns the lowest computed cost and the charge pass used (or the ad hoc tariff when no pass applies).
 
 
 
@@ -192,24 +192,24 @@ This version includes the following updates:
 - BEMAP-1688 Fixed the null pointer exception error on RFID Auth filter test.
 
 **Geofencing:**
-- BEMAP-1649 Updated API to support polygons and circle fences.
+- BEMAP-1649 Updated the API to support polygon and circle fences.
 
-**LandFeature**:
+**LandFeature:**
 - BEMAP-1722 Updated interactive example page to display the geometry.
 
 **NearPOI:**
-- BEMAP-1690 Replaced the "internal error"message by the original error message.
+- BEMAP-1690 Replaced the "internal error" message by the original error message.
 
 **Routing:**
 - BEMAP-1693 Added `stopDuration` and `totalDuration` fields in response of Routing API.
-- BEMAP-1699 Added localisation of the routesheet in Dutch (NL) and Polish (PL) languages (see `RoutingInstruc.text` field  in Routesheet response of Routing API.
+- BEMAP-1699 Added localisation of the routesheet in Dutch (NL) and Polish (PL) languages (see the `RoutingInstruc.text` field in the route sheet response).
 
 **Traceroute:**
 - BEMAP-1693 Added `totalDuration` field in response of Traceroute API.
-- BEMAP-1699 Added localisation of the routesheet in Dutch (NL) and Polish (PL) languages (see `RoutingInstruc.text` field in Routesheet response of Routing API.
+- BEMAP-1699 Added localisation of the routesheet in Dutch (NL) and Polish (PL) languages (see the `RoutingInstruc.text` field in the route sheet response).
 
 **Traffic:**
-- BEMAP-1715 Fixed to avoid unexpected line returns and double quotes in CSV traffic export file.
+- BEMAP-1715 Fixed unexpected line breaks and double quotes in the CSV traffic export file.
 
 
 
@@ -238,8 +238,8 @@ This version includes the following updates:
 - CORESDK-1145 Fixed possible multithreading issue when running mixed geoserver/geocoding APIs concurrently.
 
 **Traceroute:**
-- CORESDK-1162 Fixed incorrect map-matching of points in offroad sections.
-- CORESDK-1146 Fixed incorrect map-matching of points in offroad sections (backward).
+- CORESDK-1162 Fixed incorrect map matching of points in off-road sections.
+- CORESDK-1146 Fixed incorrect map matching of points in off-road sections (backward).
 
 
 
@@ -1303,7 +1303,7 @@ This version includes the following updates:
 - Updated BeNomad Light graphical chart.
 - Updated mapping sample page to display the previous default chart.
 
-**LandFeature**:
+**LandFeature:**
 - Added support of default layers for land feature and WMS GetFeatureInfo.
 
 **Charging Station**:
@@ -1449,7 +1449,7 @@ This version includes the following updates:
 - Add new field battery name and set battery capacity field as deprecated for vehicle search API.
 - Fix bug #3412: Fix group config filtering.
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Fixed bug #3417: The returned value of street number field is now support alpha-numeric with BenomadReverseGeocodingService.
 - Fixed: Opposite street number value of postal address object of service version 1.0.0.
 
@@ -1459,7 +1459,7 @@ This version includes the following updates:
 **Core:**
 - Fixed test on enable field of ClearFolderByDayAction class used in `backend-scheduler.cfg.xml` configuration file.
 - Added server name to maintenance section of administration part.
-- Added support of connect.ncf file. If the file cannot exist it will be created at first start. Disable by default.
+- Added support of connect.ncf file. If the file cannot exist it will be created at first start. Disabled by default.
 - Updated maintenance e-mail template.
 - Updated Docker entry point script to prevent from 0 environment variables.
 - Updated Docker updater script to perform a copy of configuration files keeping owner for files that do not exist in the destination.
@@ -1484,7 +1484,7 @@ This version includes the following updates:
 - Added Redis support without CONFIG initialization, for more details see documentation https://github.com/spring-projects/spring-session/issues/124.
 - Updated Spring Data Redis version from 2.4.2 to 2.4.4.
 - Updated configuration properties documentation.
-- Added experimental error logger by mail. Disable by default.
+- Added experimental error logger by mail. Disabled by default.
 
 
 
@@ -2059,7 +2059,7 @@ This version includes the following updates:
 ## 2019-06-10 2.10.0
 
 **EVReachableArea:**
-- Added new service to perform a calculation of reachable area dedicated to electrical vehicle. This service return a geometry of are.
+- Added new service to compute the reachable area of an electric vehicle. The service returns the geometry of the area.
 
 **EVSmartRouting:**
 - Added new service to perform a routing calculation dedicated to the electrical vehicle. Returns the rout with all needed step points charger.
@@ -2071,7 +2071,7 @@ This version includes the following updates:
 - Added new service autocomplete geocoding to suggest some textual postal address (free text).
 
 **EV Smart Routing:**
-- Added new service to perform a calculation of travel dedicated to electrical vehicle. This service return the trip planner with all charging stops will be need to reach the trip.
+- Added new service to compute a trip for an electric vehicle. The service returns the trip plan with all the charging stops needed to reach the destination.
 
 **Routing:**
 - Added support of toll cost and tax cost in event structure.
@@ -2306,10 +2306,10 @@ This version includes the following updates:
 
 ## 2016-10-20 2.7.0 (37178.37178.37178) ![Build passed](images/badge-build-released.svg)
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Added support of new conditional speed limit type, SCHOOL and ADVISORY.
 
-**Batch Reverse-Geocoding:**
+**Batch reverse geocoding:**
 - Added support of new conditional speed limit type, SCHOOL and ADVISORY.
 
 **Geocoding:**
@@ -2365,7 +2365,7 @@ This version includes the following updates:
 
 ## 2016-07-04 2.6.0 (36041.36039.36039) ![Build passed](images/badge-build-released.svg)
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Added classId to the reverse-geocoding response.
 
 **Geocoding:**
@@ -2416,11 +2416,11 @@ This version includes the following updates:
 
 ## 2016-02-11 2.5.0 (34481.33928.33928) ![Build passed](images/badge-build-released.svg)
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Bug fix #1710: The transportType parameter value is not propagated to the back-end.
 - Added support of traffic and traffic historical options.
 
-**Batch Reverse-Geocoding:**
+**Batch reverse geocoding:**
 - Bug fix #1711: The transportType parameter value is not propagated to the back-end.
 - Added support of traffic and traffic historical options.
 
@@ -2476,8 +2476,8 @@ This version includes the following updates:
 **Geocoding:**
 - Added support of search type, like fuzzy, contains, word beginning, etc.
 
-**Reverse-Geocoding:**
-- Added new DualCarriageway field. A flag that indicates if road is part of a dual carriageway (e.g. with physical separation between opposite traffic sides).
+**Reverse geocoding:**
+- Added new DualCarriageway field. A flag that indicates if road is part of a dual carriageway (i.e. with physical separation between opposite traffic directions).
 
 **Routing:**
 - Added new options `ISOCHRONE_FORWARD` and `ISOCHRONE_BACKWARD`.
@@ -2519,12 +2519,12 @@ This version includes the following updates:
 
 ## 2015-06-25 2.2.0 (32490.32288.32288) ![Build passed](images/badge-build-released.svg)
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Added support of road levels hierarchy and types.
 - Added built up area information.
 - Added support of matching direction (matchdir field) of road feature element.
 
-**Batch Reverse-Geocoding:**
+**Batch reverse geocoding:**
 - Added support of road levels hierarchy and types.
 - Added built up area information.
 - Added support of matching direction (matchdir field) of road feature element.
@@ -2547,7 +2547,7 @@ This version includes the following updates:
 - Added country names for coverage list.
 
 **Geofencing:**
-- Added new Geo-fencing service ("geofencing") to check list of positions and list of fences.
+- Added new Geofencing service ("geofencing") to check list of positions and list of fences.
 
 **Protocol BND:**
 - Mapping:
@@ -2574,11 +2574,11 @@ This version includes the following updates:
 
 ## 2015-03-24 2.1.0 (31693.31677.31677) ![Build passed](images/badge-build-released.svg)
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Added support of extended postal codes. The research of extended postal codes was only enable for country with the right class id in map data.
 - Added new field, distance from the request coordinate.
 
-**Batch Reverse-Geocoding:**
+**Batch reverse geocoding:**
 - Added support of extended postal codes. The research of extended postal codes was only enable for country with the right class id in map data.
 - Added new field, distance from the request coordinate.
 
@@ -2637,13 +2637,13 @@ This version includes the following updates:
 - Bugfix #1456: The accepted value of BGCOLOR parameter does't respect the standard WMS 1.1.1 or 1.3.0. Now the it's OK. Examples of possible values: FEFFFF, 0xFEFFFF, 0XFEFFFF, #FEFFFF, #0xFEFFFF, #0XFEFFFF.
 - Added MappingSwitchService to select the mapping renderer by the layers name.
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Disable the test of longitude and latitude with zero values. The native SDK will not returns any exception when the longitude and latitude are set to zero.
 - Added limitation of maximum radius value.
 - New algorithm for radius increment step-by-step when no item are found.
 - Change the behavior of maxResult parameter: If not defined the parameter maxResult is equals to 1. If maxResult is inferior to 1 no limits will be used.
 
-**Batch Reverse-Geocoding:**
+**Batch reverse geocoding:**
 - Disable the test of longitude and latitude with zero values. The native SDK will not returns any exception when the longitude and latitude are set to zero.
 - Added limitation of maximum radius value.
 - New algorithm for radius increment step-by-step when no item are found.
@@ -2743,10 +2743,10 @@ This version includes the following updates:
 - Update the default graphical chart.
 - Added Here (HLP/NLP) mapping proxy. 
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Added support of satellites number for gps coordinates.
 
-**Batch Reverse-Geocoding:**
+**Batch reverse geocoding:**
 - Added support of satellites number for gps coordinates.
 
 **Routing:**
@@ -2809,7 +2809,7 @@ This version includes the following updates:
 - Added Extent bounding box in outputs.
 - Added for each fields of address, a trim filter and set to null if the string is empty.
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Added country code in XML output in postalAddress field area.
 - Added Extent bounding box in outputs.
 - Added support for multi conditional speed limit.
@@ -2822,7 +2822,7 @@ This version includes the following updates:
 - Word fixing for options in reverse geocoding documentation.
 - Replace ConditionalMaxSpeed1 and ConditionalMaxSpeed2 by the new array ConditionalMaxSpeeds in XML and JSON outputs.
 
-**Batch Reverse-Geocoding:**
+**Batch reverse geocoding:**
 - Added Extent bounding box in outputs.
 - Bug fix: Wrong construction of the table containing the "Elements" tags. Add a new tag called "BatchResults" to encapsulate all "Elements" sub-tags.
 
@@ -2886,10 +2886,10 @@ This version includes the following updates:
 
 **Trace route (New service):**
 - Performs a road-matching and routing process for a specified type of vehicle.
-- Road-matching consists in correcting uncertainties related to GPS measurements by repositioning a vehicle on the most accurate segment of neighboring roads. 
-- This service assumes that an input position corresponds to a chronological sequence of positions of a given vehicle driving on the road network.
+- Road-matching consists of correcting uncertainties related to GPS measurements by repositioning a vehicle on the most accurate segment of neighboring roads. 
+- This service assumes that the input positions form a chronological sequence of positions of a single vehicle driving on the road network.
 
-**Reverse-Geocoding:**
+**Reverse geocoding:**
 - Added support of Road feature (Network data).
 - Added support of right side of road when the left side is empty in particular case.
 

@@ -2,10 +2,10 @@
 
 # Styles &amp; BeMaputnik
 
-<p class="bemap-tagline">A BeNomad Tiles map paints a tiny bundled fallback instantly, then swaps in the live cartographic charte published on the worker — so the map you author in BeMaputnik reaches every application without a single redeploy.</p>
+<p class="bemap-tagline">A BeNomad Tiles map paints a tiny bundled fallback instantly, then swaps in the live cartographic style published on the worker — so the map you author in BeMaputnik reaches every application without a single redeploy.</p>
 
 <div class="bemap-callout">
-<strong>The bundled style is not the source of truth.</strong> <code>bemap.fallbackStyle</code> exists only to fill the canvas during the first few hundred milliseconds and to survive an offline start. The real style is fetched from the worker after login (<code>/api/default-style</code> &rarr; <code>/styles/&lt;name&gt;</code>). Change the charte server-side and every app picks it up on its next load — no library rebuild, no client release.
+<strong>The bundled style is not the source of truth.</strong> <code>bemap.fallbackStyle</code> exists only to fill the canvas during the first few hundred milliseconds and to survive an offline start. The real style is fetched from the worker after login (<code>/api/default-style</code> &rarr; <code>/styles/&lt;name&gt;</code>). Change the style server-side and every app picks it up on its next load — no library rebuild, no client release.
 </div>
 
 ## At a glance
@@ -135,15 +135,15 @@ Pure functions, unit-testable without instantiating MapLibre. You rarely call th
 | What it is | A MapLibre/Maputnik-based visual style editor, hosted by BeNomad, previewing live against BeNomad Tiles |
 | Auth | The same tiles session — it logs in and carries the JWT on the style, glyph and PMTiles requests |
 | Style markers | BeNomad styles carry `"maputnik:renderer": "mlgljs"` and `metadata.source_placeholder` (plus `place_label_placeholder` on label-bearing styles) |
-| No service worker | Every reload re-fetches, so an edit is visible immediately |
+| No Service Worker | Every reload re-fetches, so an edit is visible immediately |
 
 **Workflow.** Open a style in BeMaputnik and edit it against a live preview &rarr; the reviewed style is published server-side into the worker's allow-list &rarr; applications pick it up automatically through `/api/default-style`, or explicitly with `map.setStyle('<name>')`. Keep the placeholders intact when saving: strip `TILES_SOURCE` and the style stops routing through the worker; strip `__BILINGUAL_PLACE__` and labels fall back to the raw local name.
 
 ## Notes
 
-**Why the fallback-then-live dance matters.** It is the single most important idea on this page. Shipping the charte inside the bundle would mean a library rebuild and a customer redeploy for every cartographic change. Instead the bundle carries only a ~10-layer fill/line style for the first frame, and the authoritative charte lives on the worker — versioned, cached at the edge, and swapped in a few hundred milliseconds later. The swap is skipped if you call `setStyle()` yourself during that async gap, so an explicit choice always wins.
+**Why the fallback-then-live dance matters.** It is the single most important idea on this page. Shipping the full style inside the bundle would mean a library rebuild and a customer redeploy for every cartographic change. Instead the bundle carries only a ~10-layer fill/line style for the first frame, and the authoritative style lives on the worker — versioned, cached at the edge, and swapped in a few hundred milliseconds later. The swap is skipped if you call `setStyle()` yourself during that async gap, so an explicit choice always wins.
 
-**`bemap.fallbackStyle`.** Frozen object, name *"BeMap Fallback (charte 2026, no fonts)"*: background, `earth`, `landcover`, `water`, river lines and major roads / highways, with colours lifted from the charte so the transition is barely visible. No symbol layers and no `glyphs` key at all — it can never trigger a font request or a font 404. `bemap.defaultStyle` is a deprecated back-compat alias of the same object.
+**`bemap.fallbackStyle`.** Frozen object, name *"BeMap Fallback (charte 2026, no fonts)"*: background, `earth`, `landcover`, `water`, river lines and major roads / highways, with colours lifted from the live style so the transition is barely visible. No symbol layers and no `glyphs` key at all — it can never trigger a font request or a font 404. `bemap.defaultStyle` is a deprecated back-compat alias of the same object.
 
 **Glyphs.** The library ships no fonts and there is no `dist/fonts/` to deploy. Server styles declare their own `glyphs`; a **root-relative** one such as `/fonts/{fontstack}/{range}.pbf` is absolutised against the tiles host, because MapLibre resolves a relative `glyphs` in an *object* style against the page origin — which 404s and blanks every label. An absolute (`https://…`) or protocol-relative (`//host/…`) value is left alone. `ctx.glyphsUrl` overrides all of them.
 

@@ -74,7 +74,7 @@ POST data:
 See the [Currency Codes](index.html#subpage-rest_1_0_0-currency-codes-service.md) service to get the available codes.
 
 ### Response
-List of calculated charging cost and time for an electrical vehicle. The list is in order of inputs.
+List of calculated charging cost and time for an electric vehicle. The list is in order of inputs.
 
 #### Details of fields
 

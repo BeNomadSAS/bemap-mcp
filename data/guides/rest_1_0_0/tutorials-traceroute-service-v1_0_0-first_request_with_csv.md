@@ -37,7 +37,7 @@ Each row becomes a **destination** in the request. For example:
   }
 }
 ```
-> 🕒 The `time` must be converted into **Unix timestamp in milliseconds**. For example, `Date.parse("2020-10-23T09:43:35Z")` gives `1603446215000`: the first row, read as UTC.
+> 🕒 The `time` must be converted into a **Unix timestamp in milliseconds**. For example, `Date.parse("2020-10-23T09:43:35Z")` gives `1603446215000`: the first row, read as UTC.
 
 ---
 ### ⚙️ Step 3: Build the Full Request
@@ -150,7 +150,3 @@ Here’s a complete JSON built from the first 10 rows of your CSV:
   ]
 }
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

@@ -54,7 +54,7 @@ Search modes:
 POI search:
 * [POI search](/bgis/bnd?geoserver=default&version=1.0.0&action=geocoding&country=France&city=paris&street=metro-chatelet&language=xx&maxresult=2&format=json)
 
-### Geocoding for batch job
+### Geocoding for batch jobs
 For more details see the [documentation of geocoding for batch](index.html#subpage-rest_0_9_0-geocodingbatch-bnd.md).
 
 Supported output format:
@@ -79,7 +79,7 @@ Traffic information:
 * [Traffic](/bgis/bnd?geoserver=default&version=1.0.0&action=revgeocoding&transportType=CAR&language=fr&options=TRAFFIC&format=json&radius=50&xy=2.29555,48.87384)
 * [Historical traffic](/bgis/bnd?geoserver=default&version=1.0.0&action=revgeocoding&transportType=CAR&language=fr&options=TRAFFIC_HISTORICAL&format=json&radius=50&xy=2.29555,48.87384,0,0,0,1456234994000)
 
-### Reverse geocoding for batch job
+### Reverse geocoding for batch jobs
 For more details see the [documentation of reverse-geocoding for batch](index.html#subpage-rest_0_9_0-reversegeocodingbatch-bnd.md).
 
 Supported output format:

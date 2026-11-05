@@ -10,7 +10,7 @@
 <li>Auth lives on <code>bemap.Context</code> — set once, reused everywhere.</li>
 <li>No per-call setup; every v2 service inherits the auth from the Context.</li>
 <li>Account grants (services, geoservers, CSPs) are provisioned server-side — discover at runtime via <a href="index.html#subpage-jsapi_2_0_0-js-acl-service.md"><code>bemap.AclService</code></a>.</li>
-<li>Failure modes: <code>bemap.Error.UNAUTHORIZED</code> (bad credentials) or <code>FORBIDDEN</code> (missing role).</li>
+<li>Failure modes: <code>bemap.Error.UNAUTHORIZED</code> (bad credentials, HTTP 401). A missing right is HTTP 400, not 403 (<code>bemap.Error.NETWORK</code>, <code>status</code> 400): the message is "Access Denied" or names the missing option or provider.</li>
 </ul>
 
 ## Usage
@@ -45,7 +45,7 @@ Your BeMap account is provisioned by your administrator with:
 - **A list of geoservers you can query** (`osm`, `here`, `addok`, `nominatim`, …) — the geographic backends available to you.
 - **A list of charging-station providers you can query** (`ecoMovement`, …) — the CSP datasets available to you.
 
-If a service you expect to use is missing — or a call fails with `bemap.Error.FORBIDDEN` — contact your administrator.
+If a service you expect to use is missing — or a call fails with HTTP 400 "Access Denied" — contact your administrator.
 
 ### Inspect your account at runtime
 
@@ -67,7 +67,7 @@ new bemap.AclService(ctx).getCurrentUserDetails().then(function(details) {
 | Error code | Meaning |
 | --- | --- |
 | `bemap.Error.UNAUTHORIZED` | HTTP 401 — bad credentials. Force re-login. |
-| `bemap.Error.FORBIDDEN` | HTTP 403 — account doesn't have access to this service. Contact your administrator. |
+| `bemap.Error.NETWORK`, `status` 400 | Missing right: the account doesn't have this service, geoserver, option or provider. BeMap answers 400, not 403; the message is "Access Denied" or names what is missing. Contact your administrator. |
 
 See [Error handling](index.html#subpage-jsapi_2_0_0-error-handling.md).
 

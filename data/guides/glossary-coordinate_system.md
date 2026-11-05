@@ -13,6 +13,6 @@ The "longitude" of a point on Earth's surface is the angle east or west of a ref
 
 _Source: [Wikipedia](https://en.wikipedia.org/wiki/Geographic_coordinate_system)_
 
-BeMap server uses the WGS84 format to define the coordinates. The range allowed by the WGS84 is -180 to +180 for the longitude and -90 to +90 for the latitude.
+The BeMap server uses the WGS84 coordinate system. The range allowed by the WGS84 is -180 to +180 for the longitude and -90 to +90 for the latitude.
 
-Coordinate parameters are defined as follow: `longitude,latitude`. Example: `2.29494,48.85853`.
+Coordinate parameters are defined as follows: `longitude,latitude`. Example: `2.29494,48.85853`.

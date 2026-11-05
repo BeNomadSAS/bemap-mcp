@@ -6,7 +6,7 @@ Returns the list of tariffs of charging stations.
 
 ### Summary
 1. Request
- 1. Mandatory parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples

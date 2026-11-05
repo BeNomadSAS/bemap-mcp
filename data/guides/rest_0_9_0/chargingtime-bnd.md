@@ -1,4 +1,4 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Charging Time service
@@ -26,12 +26,12 @@ Sample:
 ##### __evf__: Energy vehicle feature used for energy consumption estimation.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1.  scx: Product of vehicle's front area and aerodynamic coefficient (in m²).
-2.  crr: Vehicle's tire rolling resistance coefficient (dimension-less, in interval ]0, 1[).
-3.  engineEfficiency: Vehicle's efficiency coefficient between engine and gear (dimension-less, in interval ]0, 1[).
-4.  batCapacity: Vehicle's capacity of the battery (in kWh, only if electric vehicle or hybrid re-chargeable, 0 otherwise).
+2.  crr: Vehicle's tire rolling resistance coefficient (dimensionless, in interval ]0, 1[).
+3.  engineEfficiency: Vehicle's efficiency coefficient between engine and gear (dimensionless, in interval ]0, 1[).
+4.  batCapacity: Vehicle's capacity of the battery (in kWh, only for an electric vehicle or a plug-in hybrid vehicle (PHEV), 0 otherwise).
 5.  dryWeight: Vehicle's weight without any consumables or passengers (in kg).
 6.  payload: Vehicle's extra load (consumables and passengers weight) (in kg).
-7.  auxConsumption: Vehicle's instantaneous auxiliary equipments consumption (in W).
+7.  auxConsumption: Vehicle's instantaneous auxiliary equipment consumption (in W).
 8.  maxAccel: Maximum acceleration (> 0.1, in m/s², based on vehicle's acceleration capacity and expected driving behavior).
 9.  maxDecel: Maximum deceleration (< -0.1, in m/s², based on vehicle's braking capacity and expected driving behavior).
 10. extTemp: Outside temperature (in °C).
@@ -45,7 +45,7 @@ This parameter is comma-separated list, see below the details of parameter forma
 * Possible exception is `NotValidEnergyVehicleFeatureParameterException`.
 
 ##### __chargingPointPower__: Nominal power of connector of the charging station (in kW).
-For a charging station can deliver 50 kW, set the value to `50`.
+For a charging station that can deliver 50 kW, set the value to `50`.
 
 ##### __chargingCurrentType__: Define the current type of charging point power.
 * Default value is `NA`.
@@ -70,18 +70,18 @@ For a full charge, set the value to `100`. For a charge to 80% of battery capaci
 * Available values are `XML`, `JSON` and `JSONP`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
 ##### __options__: Comma-separated list of one or more options.
 * Available values:
- * `OPTIMUM_BATTERY_CHARGE`: Calculate the optimum charge level (in %) of the vehicle battery at the given charge point; Above this level, the power delivered by the charge point decreases, and the charge takes more time.
+ * `OPTIMUM_BATTERY_CHARGE`: Calculate the optimum charge level (in %) of the vehicle battery at the given charge point. Above this level, the power delivered by the charge point decreases, and the charge takes more time.
 * Possible exception is `NotValidOptionsParameterException`.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 
 ### Response
-The calculated charging time for an electrical vehicle.
+The calculated charging time for an electric vehicle.
 
 #### Details of fields
 
@@ -91,7 +91,7 @@ The calculated charging time for an electrical vehicle.
 
 ##### __ChargingTime__: Estimated charging time (in second).
 
-##### __OptimumBatteryChargeLevel__: The optimal charge level (in %) of the vehicle at the given charge point; Above this level, the power delivered by the charge point decreases, and the charge takes more time.
+##### __OptimumBatteryChargeLevel__: The optimal charge level (in %) of the vehicle at the given charge point. Above this level, the power delivered by the charge point decreases, and the charge takes more time.
 
 
 #### Response samples

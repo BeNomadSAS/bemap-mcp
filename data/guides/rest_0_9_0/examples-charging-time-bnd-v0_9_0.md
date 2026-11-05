@@ -61,7 +61,7 @@ For more details see the documentation API of [Charging Time service](index.html
           </div>
           <div class="col-md-6">
             <label class="control-label">Battery capacity in kWh</label>
-            <input type="text" class="form-control checkOption" id="batCapacity" value="22" placeholder="Vehicle's capacity of the battery (in kWh, only if electric vehicle or hybrid re-chargeable, 0 otherwise)." />
+            <input type="text" class="form-control checkOption" id="batCapacity" value="22" placeholder="Vehicle's capacity of the battery (in kWh, only for an electric vehicle or a plug-in hybrid vehicle (PHEV), 0 otherwise)." />
           </div>
         </div>
         <div class="row">

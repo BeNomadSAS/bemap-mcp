@@ -1,7 +1,7 @@
 # REST API, Service version 1.0.0
 
 ## Connector of charging Station 
-Returns the list of connector type used by charging station (EVSE).
+Returns the list of connector types used by charging stations (EVSE).
 
 ### Summary
 1. Request

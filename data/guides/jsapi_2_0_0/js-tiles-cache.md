@@ -125,7 +125,7 @@ In the **live** broadcast, `entries` and `bytesEstimated` are sentinel `-1` — 
 
 ### Archive versioning and stale-cache self-heal
 
-Slices are cached as immutable 200s for up to 30 days. If BeNomad rebuilds an archive under the same name every internal offset moves, so a browser mixing month-old slices with fresh bytes would render a blank map. Three layers, all automatic since 2.0.1:
+Slices are cached as immutable 200s for up to 30 days. If BeNomad rebuilds an archive under the same name, every internal offset moves, so a browser mixing month-old slices with fresh bytes would render a blank map. Three layers, all automatic since 2.0.1:
 
 1. **Version token.** After login the SDK asks `GET /api/maps` for the map's token and appends it: `/osm?v=3f9a1c2d`. A rebuild changes the token, so the URL changes and every old cached slice is simply never asked for again. The lookup is best-effort and time-capped — a slow or token-less worker can never delay the style swap. Pin one yourself with `ctx.setTilesVersion('osm', '<token>')`.
 2. **Header revalidation.** With no token available, only the archive header (offset 0) is fetched `cache: 'no-cache'` once per load, so a rebuild is still noticed. If that revalidation fails for any reason other than a real caller cancel — offline, a blip, the gate's timeout — it falls back to `cache: 'force-cache'` and serves the cached header. Data slices stay immutable-cached either way.
@@ -148,15 +148,15 @@ The cache is a strictly technical one — map chunks only, no personal data, no 
 - **A successful registration prints nothing.** Silence means it worked. Every failure is loud: not supported (plain HTTP), file unreachable, scope not covering the page, registered but not controlling, or `bemap.BrowserCache` missing from a stale bundle.
 - **The worker must be same-origin, and its scope must cover your page.** A worker at `/app/bemap-sw-tiles.js` controls `/app/*` only. Serving it from a CDN cannot work.
 - **200-slice mode needs a worker that serves the `?r=` route.** BeNomad Tiles does on every environment. Against a third-party PMTiles origin that does not, set `tilesSliceMode: 'range'` — a slice read there fails with a clear `HTTP <status>` error rather than corrupting tiles.
-- **Switching an existing app from `'range'` to the `'200'` default leaves a stale worker behind.** The SDK calls `bemap.BrowserCache.unregisterStale()` for you, removing any `bemap-sw-tiles` registration and every `bemap-tiles-*` bucket on the origin — otherwise it would keep intercepting and replaying 206 data.
-- **A first-visit worker activates after the page loaded**, so it does not control that load. The SDK posts a `CLAIM` message to recover without a refresh; the whole `INIT` / `CLAIM` handshake is non-blocking and can never delay first paint.
+- **Switching an existing app from `'range'` to the `'200'` default leaves a stale worker behind.** The SDK calls `bemap.BrowserCache.unregisterStale()` for you, removing any `bemap-sw-tiles` registration and every `bemap-tiles-*` bucket on the origin; otherwise it would keep intercepting and replaying 206 data.
+- **A first-visit worker activates after the page has loaded**, so it does not control that load. The SDK posts a `CLAIM` message to recover without a refresh; the whole `INIT` / `CLAIM` handshake is non-blocking and can never delay first paint.
 - **`tilesSliceMode` and the gate are page-level**, not per-map. `map.setTilesSliceMode()` applies to archives wired *after* the call — reload the style for a clean A/B.
 
 ## See also
 
 - [Overview & access](index.html#subpage-jsapi_2_0_0-js-tiles-overview.md) — what BeNomad Tiles is, environments, integration paths
 - [Web — PMTiles](index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md) — script order, raw MapLibre setup, the `pmtiles://` protocol
-- [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — login, TTL, and the wire mode the cache key strips
+- [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — login, TTL, and the token the cache key strips
 - [Styles & BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) — style, glyph and sprite loading
 - [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md) — blank map, grey tiles, 401 / 403 / CORS
 - [Error handling](index.html#subpage-jsapi_2_0_0-error-handling.md) — the map error channel and its filtered variants

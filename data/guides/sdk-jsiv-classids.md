@@ -14,20 +14,20 @@
 | `ORDRE_8_AREA`              | 1119     | City                                                         |
 | `ORDRE_9_AREA`              | 1120     | District                                                     |
 | `POSTAL_DISTRICT`           | 1150     | Postal district                                              |
-| `EXT_POSTAL_CODE`           | 1151     | Extended Digit Postal Code (ie 7-Digit PC on UK).            |
+| `EXT_POSTAL_CODE`           | 1151     | Extended postal code (e.g. 7-digit postcode in the UK).      |
 | `ISLAND`                    | 1200     | Island                                                       |
-| `BORDER`                    | 1250     | Country Borders                                              |
+| `BORDER`                    | 1250     | Country borders                                              |
 | `BUILT_UP_AREA`             | 1300     | Main urban areas (not an administrative area)                |
 | `BUILT_UP_AREA_2`           | 1310     | Secondary urban areas (not an administrative area)           |
 | `BUILT_UP_AREA_3`           | 1320     | Other urban areas (not an administrative area)               |
 | `LOW_EM_ZONE`               | 1500     | Low Emission Zone (LEZ)                                      |
-| `LAND_USAGE`                | 2000     | Parc/garden, industrial area, industrial harbour area        |
+| `LAND_USAGE`                | 2000     | Park/garden, industrial area, industrial harbour area        |
 | `LAND_COVERAGE`             | 3000     | Woodland, moor/heathland, beach/dune/sand                    |
 | `WATER_ELEMENT`             | 3700     | Ocean, sea                                                   |
 | `WATER_ELEMENT_2`           | 3710     | Lake, river, etc. Main                                       |
 | `WATER_ELEMENT_3`           | 3720     | Lake, river, etc. Secondary                                  |
 | `WATER_ELEMENT_4`           | 3730     | Lake, river, etc. Third                                      |
-| `OTHER_AREAS`               | 3800     | Military base, native American reserve, etc                  |
+| `OTHER_AREAS`               | 3800     | Military base, Native American reservation, etc              |
 | `AIRPORT_AREA`              | 3850     | Airport contour, ports                                       |
 | `AIRCRAFT_ROAD`             | 3851     | Aircraft roads                                               |
 | `STRUCTURE`                 | 3870     | Structures (Civil Engineering Structures - IGN)              |
@@ -71,7 +71,7 @@
 | `THEATRE`                   | 7318     | Theatre                                                      |
 | `CULTURAL_CENTRE`           | 7319     | Cultural centre                                              |
 | `SPORTS_ACTIVITY`           | 7320     | Sports activity                                              |
-| `HOSPITAL`                  | 7321     | Hospital polyclinic                                          |
+| `HOSPITAL`                  | 7321     | Hospital or polyclinic                                       |
 | `POLICE_STATION`            | 7322     | Police station                                               |
 | `CITY_HALL`                 | 7323     | City hall                                                    |
 | `POST_OFFICE`               | 7324     | Post office                                                  |
@@ -102,7 +102,7 @@
 | `HAMLET`                    | 7381     | Hamlet                                                       |
 | `AIRPORT`                   | 7383     | Airport                                                      |
 | `BUS_STATION`               | 7384     | Bus station                                                  |
-| `EXHIBITION_CENTER`         | 7385     | Exhibition centre                                            |
+| `EXHIBITION_CENTER`         | 7385     | Exhibition center                                            |
 | `PARK_AND_RIDE`             | 7387     | Park & ride                                                  |
 | `FIRE_BRIGADE`              | 7392     | Fire brigade                                                 |
 | `REST_AREA`                 | 7395     | Rest area                                                    |
@@ -142,18 +142,18 @@
 | `LEISURE_CENTRE`            | 9378     | Leisure centre                                               |
 | `YACHT_BASIN`               | 9380     | Yacht basin (deprecated)                                     |
 | `CEMETERY`                  | 9390     | Cemetery                                                     |
-| `BAR_PUB`                   | 9532     | Bar Café or pub                                              |
+| `BAR_PUB`                   | 9532     | Bar, café or pub                                             |
 | `EV_CHARGING_STATION`       | 9598     | Electric vehicle charging pool (deprecated)                  |
 | `EV_CHARGING_POOL`          | 9598     | Electric vehicle charging pool                               |
-| `EXTERNAL_EV_CHARGING_POOL` | 9599     | Electric vehicle charging pool provided by an third-party provider |
+| `EXTERNAL_EV_CHARGING_POOL` | 9599     | Electric vehicle charging pool provided by a third-party provider |
 | `INDUSTRIAL_AREA`           | 9715     | Industrial area                                              |
 | `TOLLBOOTH`                 | 9717     | Tollbooth                                                    |
-| `NAMED_INTERSECTION`        | 9730     | Named Intersection                                           |
+| `NAMED_INTERSECTION`        | 9730     | Named intersection                                           |
 | `ENTERTAINMENT`             | 9900     | Entertainment                                                |
 | `ABBEY`                     | 9901     | Abbey                                                        |
 | `AMUSEMENT_PARK`            | 9902     | Amusement park                                               |
 | `ARTS_CENTER`               | 9903     | Arts center                                                  |
-| `BUILDING_FOOTPRINT`        | 9904     | Building footprint TO RENAMED BUILDING_POINT (see TA specs), vs 3900 |
+| `BUILDING_FOOTPRINT`        | 9904     | Building footprint (see also `BUILDING`, 3900)               |
 | `CASTLE`                    | 9905     | Castle                                                       |
 | `CHURCH`                    | 9906     | Church                                                       |
 | `FORTRESS`                  | 9909     | Fortress                                                     |
@@ -173,11 +173,11 @@
 | `RENT_A_CAR_PARKING`        | 9930     | Rent-a-Car parking                                           |
 | `MOUNTAIN_PASS`             | 9935     | Mountain pass                                                |
 | `PUBLIC_TRANSPORT_STOP`     | 9942     | Public transportation stop (Bus stop, Light rail, Taxi rank) |
-| `TRUCK_STOPS`               | 9950     | Truck Stops                                                  |
-| `TRUCK_PETROL_STATION`      | 9951     | Petrol Station                                               |
+| `TRUCK_STOPS`               | 9950     | Truck stops                                                  |
+| `TRUCK_PETROL_STATION`      | 9951     | Petrol station                                               |
 | `TRUCK_RESTAURANT`          | 9952     | Restaurant                                                   |
-| `TRUCK_WEIGHT_STATION`      | 9953     | Weight Station                                               |
-| `TRUCK_PARKING`             | 9954     | Truck Parking                                                |
-| `TRUCK_DEALERSHIP`          | 9955     | Truck Dealership                                             |
-| `TRUCK_REST_AREA`           | 9956     | Truck Rest Area                                              |
-| `TRAFFIC_SIGN`              | 9970     | Traffic Signs                                                |
+| `TRUCK_WEIGHT_STATION`      | 9953     | Weight station                                               |
+| `TRUCK_PARKING`             | 9954     | Truck parking                                                |
+| `TRUCK_DEALERSHIP`          | 9955     | Truck dealership                                             |
+| `TRUCK_REST_AREA`           | 9956     | Truck rest area                                              |
+| `TRAFFIC_SIGN`              | 9970     | Traffic signs                                                |

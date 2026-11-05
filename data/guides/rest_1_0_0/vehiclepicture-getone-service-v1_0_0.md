@@ -17,7 +17,7 @@ Mandatory parameters:
 * `vehicleUuidKey`: Unique uuid of the vehicle.
 
 Optional parameters:
-* `pictureView`: Requested view of the vehicle. Possible values : `FRONT`, `REAR`, `SIDE`, `PERSPECTIVE`, `UP`. If not provided, the API will return the `SIDE` image (or the first one available if not applicable).
+* `pictureView`: Requested view of the vehicle. Possible values: `FRONT`, `REAR`, `SIDE`, `PERSPECTIVE`, `UP`. If not provided, the API will return the `SIDE` image (or the first one available if not applicable).
 
 
 ## Response

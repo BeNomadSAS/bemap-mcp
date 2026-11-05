@@ -1,11 +1,11 @@
 <a name="traceroute_parameters_tutorial"></a>
 # 📘 TraceRoute Parameters – Detailed Usage Guide
 This document provides an in-depth explanation of the main parameters of the TraceRoute API request. Each field is described with its purpose, usage guidance, and real-world JSON examples. Whether you're building a vehicle tracking application, analyzing driving behavior, or computing travel times, this guide will help you understand how to use each parameter correctly and effectively.
-The request's other fields — `allowOffRoad`, `fenceShapes`, `options` (which has its own tutorial), the per-point `keptByMinimalWp` and the root-level `customData` — are not covered here.
+The request's other fields (`allowOffRoad`, `fenceShapes`, `options`, which has its own tutorial, the per-point `keptByMinimalWp` and the root-level `customData`) are not covered here.
 
 We recommend reading each section individually to understand how it affects route matching and ETA estimation.
 
-> ℹ️ In the examples' `routingVehicleFeature`, `height`, `width` and `length` are in centimetres and `weight` in tenths of a tonne: `35` = 3.5 t.<br>
+> ℹ️ In the examples' `routingVehicleFeature`, `height`, `width` and `length` are in centimeters and `weight` in tenths of a tonne: `35` = 3.5 t.<br>
 > ℹ️ The sample responses were measured on production on 29 September 2026. A response marked *truncated* shows only the first entries of its long arrays (`polyline`, `corridor` coordinates).
 
 ---
@@ -575,7 +575,7 @@ Add the `adjustEta` field to the root of your request payload and set it to `tru
   ]
 }
 ```
-> ⏱️ Note: ETA values in the response will reflect actual travel time between GPS points, rather than being estimated from speed limits or routing heuristics — measured with the example above: a duration of 322 s, the span between the first and the last GPS `time`, against 245 s without `adjustEta`.
+> ⏱️ Note: ETA values in the response will reflect actual travel time between GPS points, rather than being estimated from speed limits or routing heuristics. Measured with the example above: a duration of 322 s, the span between the first and the last GPS `time`, against 245 s without `adjustEta`.
 ---
 <a name="traceroute_corridorRadius_tutorial"></a>
 ## 🛣️ corridorRadius – Define a Route Corridor Radius
@@ -1344,7 +1344,7 @@ Make the ETA of each step relative to a real-world clock.
 
 Sync results with external planning systems.
 
-> ⚠️ Measured on production (29 September 2026): the TraceRoute service reads `departureTime` but does not apply it — the response is identical with or without it. The route's `departureTime` and `arrivalTime` come from the GPS `time` of the points (in seconds: `1396241966` for the example below) and stay `0` when the points carry no `time`; the duration does not change. To place a trace on a real-world clock, send the GPS `time` of each point (see `adjustEta`).
+> ⚠️ Measured on production (29 September 2026): the TraceRoute service reads `departureTime` but does not apply it; the response is identical with or without it. The route's `departureTime` and `arrivalTime` come from the GPS `time` of the points (in seconds: `1396241966` for the example below) and stay `0` when the points carry no `time`; the duration does not change. To place a trace on a real-world clock, send the GPS `time` of each point (see `adjustEta`).
 
 It accepts two formats:
 
@@ -3045,7 +3045,3 @@ Add the language field to your request with the desired ISO code.
 }
 ```
 > ✅ Useful for applications targeting international users, multilingual UIs, or localized route guidance.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

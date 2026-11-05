@@ -2,14 +2,13 @@
 
 
 ## Reverse-Geocoding service
-Reverse geocoding is the process of back (reverse) coding of a point location (latitude, longitude) to a readable address or place name. This permits the identification of nearby street addresses, places, and/or areal subdivisions such as neighbourhoods, county, state, or country. Combined with geocoding and routing services, reverse geocoding is a critical component of mobile location-based services and Enhanced 911 to convert a coordinate obtained by GPS to a readable street address which is easier to understand by the end user.
+Reverse geocoding is the process of converting a point location (latitude, longitude) to a readable address or place name. This permits the identification of nearby street addresses, places, and/or areal subdivisions such as neighbourhoods, counties, states, or countries. Combined with geocoding and routing services, reverse geocoding is a critical component of mobile location-based services and Enhanced 911 to convert a coordinate obtained by GPS to a readable street address which is easier for the end user to understand.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Reverse_geocoding)_
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples

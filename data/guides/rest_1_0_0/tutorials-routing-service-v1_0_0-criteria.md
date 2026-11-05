@@ -1,6 +1,6 @@
 <a name="routing_criteria_tutorial"></a>
 
-# 📍 Routing Criterias Tutorial
+# 📍 Routing Criteria Tutorial
 
 This tutorial explains how to use routing criteria to customize the way routes are calculated: fastest, shortest, eco-friendly, toll-free, etc.
 
@@ -147,7 +147,7 @@ Add `AVOID_FERRIES` to your criteria list in the routing request:
 ```
 📍 **Practical example**
 
-Routing from canton du Valais, Suisse to Domodossola, Italie will normally include a ferry.
+Routing from the canton of Valais, Switzerland, to Domodossola, Italy, will normally include a ferry.
 With `AVOID_FERRIES`, the system will instead suggest a land-only route.
 
 📦**Example**
@@ -255,11 +255,11 @@ Avoid **motorways** when computing a route.
 
 💡 **What it does**
 
-When this criteria is enabled, the routing engine **prefers secondary roads** even if the travel time is longer.
+When this criterion is enabled, the routing engine **prefers secondary roads** even if the travel time is longer.
 
 🔧 **How to enable**
 
-Add `AVOID_MOTORWAYS` to the `routingCriterias` :
+Add `AVOID_MOTORWAYS` to the `routingCriterias` array:
 ```
 "routingCriterias": ["AVOID_MOTORWAYS"]
 ```
@@ -836,7 +836,7 @@ Simply omit `routingCriterias`, or explicitly add `FASTEST` to it.
   "options": [ "POLYLINE" ]
 }
 ```
-📘 **Note**: If multiple criteria are provided, "FASTEST" is combined with others to influence prioritization.
+📘 **Note**: If multiple criteria are provided, `FASTEST` is combined with the other criteria to influence prioritization.
 <br><br>📨**Response**
 ```
 {
@@ -1011,7 +1011,3 @@ Add "SHORTEST" to the routingCriterias array in your request.
           "lat": 48.86551
         },
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

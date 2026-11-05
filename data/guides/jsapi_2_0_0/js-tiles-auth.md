@@ -74,7 +74,7 @@ curl -s -H "X-Session-Token: $TOKEN" \
 `{tilesBase}` is `https://<tilesHost>` — `ctx.getTilesBaseUrl()`, plus `getTilesLoginUrl()` / `getTilesStatusUrl()` / `getTilesLogoutUrl()`.
 
 <div class="bemap-callout">
-<strong>Logout does not revoke the token.</strong> Verified against the deployed beta worker: <code>/api/logout</code> accepts <strong>both</strong> <code>GET</code> and <code>POST</code> (both return <code>200</code>), but the JWT stays usable afterwards — <code>/api/status</code> still returns <code>200</code> and tile requests still succeed until the token reaches its own <code>exp</code>. Logout clears the <code>HttpOnly</code> cookie session; it is not a bearer-token revocation. Treat a JWT as valid for its full lifetime once issued, and keep it out of logs and URLs you persist. The SDK sends <code>POST</code> (<code>bemap.TilesAuth.logout({ serverSide: true })</code>); a raw client may use either method.
+<strong>Logout does not revoke the token.</strong> Verified against the deployed beta worker: <code>/api/logout</code> accepts <strong>both</strong> <code>GET</code> and <code>POST</code> (both return <code>200</code>), but the JWT stays usable afterwards: <code>/api/status</code> still returns <code>200</code> and tile requests still succeed until the token reaches its own <code>exp</code>. Logout clears the <code>HttpOnly</code> cookie session; it is not a bearer-token revocation. Treat a JWT as valid for its full lifetime once issued, and keep it out of logs and URLs you persist. The SDK sends <code>POST</code> (<code>bemap.TilesAuth.logout({ serverSide: true })</code>); a raw client may use either method.
 </div>
 
 ### Limits
@@ -159,9 +159,9 @@ console. See [Map errors](index.html#subpage-jsapi_2_0_0-js-map-events.md).
 
 ## Notes
 
-**Renewal timeline.** After every successful login the SDK parses the JWT `exp` claim and schedules a refresh at `exp − 5 minutes` (clamped to `[0, 24 h]`); when `exp` cannot be parsed it falls back to a fixed **55 minutes**. A `401` on a tile or style triggers `handle401()` — refresh, then a `setStyle()` reload so pending requests retry with the new token. On `document.visibilitychange` to `visible` the SDK re-logs in if the token has already expired, refreshes if it expires within 5 minutes, and does nothing otherwise. When `navigator.onLine` is `false` the renewal is queued and replayed on the next `online` event.
+**Renewal timeline.** After every successful login the SDK parses the JWT `exp` claim and schedules a refresh at `exp − 5 minutes` (clamped to `[0, 24 h]`); when `exp` cannot be parsed it falls back to a fixed **55 minutes**. A `401` on a tile or style triggers `handle401()` — refresh, then a `setStyle()` reload so pending requests retry with the new token. On `document.visibilitychange` to `visible` the SDK logs in again if the token has already expired, refreshes if it expires within 5 minutes, and does nothing otherwise. When `navigator.onLine` is `false` the renewal is queued and replayed on the next `online` event.
 
-**Credential-less: backend token provider.** Your server holds the credentials, exposes one authenticated endpoint that forwards `POST /api/login` with the Basic header, and returns the JSON body unchanged; the browser receives only the short-lived JWT and fetches tiles directly from BeNomad. Only the tiles credentials move server-side — see [The Context](index.html#subpage-jsapi_2_0_0-the-context.md).
+**Credential-less: backend token provider.** Your server holds the credentials, exposes one authenticated endpoint that forwards `POST /api/login` with the Basic header, and returns the JSON body unchanged; the browser receives only the short-lived JWT and fetches tiles directly from BeNomad. Only the tiles credentials move server-side; for the other credentials, see [The Context](index.html#subpage-jsapi_2_0_0-the-context.md).
 
 **Credential-less: `proxy` (v2.0.2).** `new bemap.Context({ proxy: 'your-proxy.example.com', tilesHost: '…' })` routes the REST/WMS calls **and** the tiles login through your server, which injects the credentials; no `Authorization` ever leaves the browser. Tile bytes still go direct to `tilesHost`. Because the login response then comes from the proxy origin, the session cookie could never be sent to `tilesHost` — so the SDK forces the `header` wire, overriding an explicit `tilesAuth: 'cookie'` with a one-shot console warning (`'query'` is honoured). See [The Context](index.html#subpage-jsapi_2_0_0-the-context.md).
 
@@ -173,7 +173,7 @@ console. See [Map errors](index.html#subpage-jsapi_2_0_0-js-map-events.md).
 - **`getHistory()` is diagnostic only.** It deliberately keeps just the `exp` claim, so logging it cannot exfiltrate a still-valid token. Never log `getToken()`.
 - **A missing `login` / `password` produces a one-shot console warning, then `UNAUTHORIZED`** — not a silent blank map. Check the console before debugging CORS.
 - **`isValid()` returns `true` when `exp` is unparseable.** A non-JWT token is assumed good until the server answers `401`; the fixed 55-minute renewal covers the rest.
-- **`logout()` without `{ serverSide: true }` only clears the client.** The session stays valid on the worker until it expires.
+- **`logout()` without `{ serverSide: true }` only clears the client.** The cookie session stays open on the worker; note that even with `serverSide: true` the JWT itself stays valid until its `exp`.
 - **A `403` on a `.pmtiles` request is usually not auth.** No `Range` header, a `Range` over 10 MB, or a multi-part `Range` are all rejected with `403` — see [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).
 
 ## See also

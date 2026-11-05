@@ -10,12 +10,12 @@ Returns parameters about the WMS (such as map image format and WMS version compa
 1. Request
  1. Mandatory parameters
  2. Optional parameters
- 3. Extra parameters of WMS standard
+ 3. Extra parameters (not part of the WMS standard)
 2. Response
 
 
 ### Request
-Sample of WMS Getmap request:
+Sample of WMS GetCapabilities request:
 ```
 /bgis/wms?REQUEST=GetCapabilities&VERSION=1.1.1&SERVICE=WMS
 ```
@@ -30,16 +30,16 @@ Sample of WMS Getmap request:
 
 #### __Optional parameters__
 
-##### __FORMAT__: The optional FORMAT parameter states the desired format of the service metadata. Supported values for a GetCapabilities request on a WMS server are listed in one or more elements of its service metadata. Every server shall support the default `text/xml` format. Support for other formats is optional. The entire MIME type string in is used as the value of the FORMAT parameter. In an HTTP environment, the MIME type shall be set on the returned object using the HTTP Content-type entity header. If the request specifies a format not supported by the server, the server shall respond with the default `text/xml` format.
+##### __FORMAT__: The optional FORMAT parameter states the desired format of the service metadata. Supported values for a GetCapabilities request on a WMS server are listed in one or more `<Format>` elements of its service metadata. Every server shall support the default `text/xml` format. Support for other formats is optional. The entire MIME type string in `<Format>` is used as the value of the FORMAT parameter. In an HTTP environment, the MIME type shall be set on the returned object using the HTTP Content-type entity header. If the request specifies a format not supported by the server, the server shall respond with the default `text/xml` format.
 * Default value: `text/xml`.
-* Possible exceptions is `InvalidFormatException`.   
+* On error: `FrontendException` (the message gives the reason).
 
-#### __Extra parameters of WMS standard__
+#### __Extra parameters (not part of the WMS standard)__
 
-##### __GEOSERVER__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __GEOSERVER__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
-##### __LANGUAGE__: Define the language that will be used. Objects for which defined language code is not available, default language will be used. Values language Code - An US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (or "ic") language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
-* Example for French : `&LANGUAGE=FR`.
+##### __LANGUAGE__: Define the language that will be used. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (or "ic") language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
+* Example for French: `&LANGUAGE=FR`.
 
 
 ### Response

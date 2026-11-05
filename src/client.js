@@ -133,6 +133,18 @@ export function unencrypted(url) {
 }
 
 /**
+ * An address from the settings as it may be shown: a `user:key@` written in
+ * it is dropped. The client never sends that part, but the address was
+ * repeated as typed in answers the model reads.
+ *
+ * @param {string} url
+ * @returns {string}
+ */
+export function shownAddress(url) {
+  return String(url).replace(/^([a-z][a-z0-9+.-]*:[\\/]+)?[^\s/\\?#@]*@/i, '$1');
+}
+
+/**
  * Whether a host, or the host of a URL, is one of BeNomad's Tiles Workers.
  *
  * @param {string} hostOrUrl - `mptiles-api.benomad.net`, or a URL on it.
@@ -192,7 +204,7 @@ export function resolveBaseUrl(env) {
     }
     if (!/^https?:\/\//.test(origin(own))) {
       throw new Error(
-        `BEMAP_BASE_URL, in this server's settings, is "${own.slice(0, 120)}", which is not a web address: ` +
+        `BEMAP_BASE_URL, in this server's settings, is "${shownAddress(own).slice(0, 120)}", which is not a web address: ` +
           'give its address before /bgis, such as https://bemap.example.com.'
       );
     }
@@ -303,7 +315,7 @@ export async function discoverTiles(target, options = {}) {
   /* The account goes to BeNomad's Tiles hosts, and to a stand-in on this machine, and nowhere else — whoever calls this. */
   if (!Object.values(TILES).includes(host) && !isLoopback(host)) throw new Error(`${host} is not a BeNomad Tiles host: the account is not sent there.`);
   const { user = setting('BEMAP_USER'), key = setting('BEMAP_KEY'), timeoutMs = 30000, signal } = options;
-  /* One signal for the timeout and the caller's cancel: AbortSignal.any is not in Node 18. */
+  /* One signal for the timeout and the caller's cancel, kept by hand: the timer and the listener are dropped in `finally`, and `signal.aborted` tells a cancel from a timeout in the error. */
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const cancel = () => controller.abort();

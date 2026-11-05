@@ -10,13 +10,12 @@ Whether you're building a **charging map**, planning **long-distance electric tr
 > ℹ️ We recommend exploring each parameter individually, especially `bbox`, `corridor`, `filters`, and `options`, as they can significantly affect result accuracy, performance, and depth of information returned.
 
 <a name="chargingstation_bbox_tutorial"></a>
-## 🗺️ bbox – Define a geographic corridor using a bounding box
+## 🗺️ bbox – Define a rectangular search area using a bounding box
 
 ✅ **Use case**
 
-You want to **search for charging stations along a defined corridor or area**, like a route or a rectangular zone 
+You want to **search for charging stations within a rectangular area** instead of around a single coordinate with a radius.
 
-— instead of using a single coordinate with a radius.
 
 💡 **What it does**
 
@@ -142,9 +141,9 @@ Add a `bbox` object to the root of your request:
 
 - The bounding box must be defined in **decimal degrees (WGS84).**
 
-- It is often used as an **alternative to** `coordinate` + `radius`, especially for large routes or custom-shaped areas.
+- It is often used as an **alternative to** `coordinate` + `radius`, especially for large rectangular areas.
 
-- If both `bbox` and `coordinate` are provided, behavior may depend on implementation — prefer using **only one spatial filter** per request for clarity.
+- If both `bbox` and `coordinate` are provided, the behavior is not guaranteed: send **only one spatial filter** per request.
 
 - The field is named `bbox`. The specification's descriptions call it `boundingBox`, a name this service does not read: measured on production, a request whose only area is a `boundingBox` answers `400 CHARGING_STATION_FAILED` "Missing coordinate(s)", and the same box as `bbox` answers `200`.
 ---
@@ -647,7 +646,7 @@ Add a `coordinate` object to your request with `lat` and `lon` values:
 
 - The field is typically used with the `radius` parameter to limit the distance.
 
-- If you use both `coordinate` and `bbox` or `corridor`, only one will usually be applied — check the server behavior if combining.
+- If you use both `coordinate` and `bbox` or `corridor`, only one is usually applied: send a single spatial filter per request.
 
 ---
 <a name="chargingstation_corridor_tutorial"></a>
@@ -732,7 +731,7 @@ Add a `corridor` field with an array of `Coordinate` objects (each containing `l
 
 - Ideal for **route-based charging plans** or **logistics optimization**.
 
-- Do not combine with `coordinate` or `bbox` unless the API specifically supports it.
+- Do not combine with `coordinate` or `bbox`: `coordinate`, `corridor` and `bbox` are mutually exclusive.
 ---
 <a name="chargingstation_filters_tutorial"></a>
 ## 🧲 filters – Apply advanced filtering to returned charging points
@@ -742,7 +741,7 @@ You want to **precisely control which charging stations are returned**, based on
 
 💡 **What it does**
 
-The `filters` parameter allows you to apply **define one or more filter patterns**.
+The `filters` parameter allows you to define **one or more filter patterns**.
 Each pattern **keeps only** the charging stations that match specific criteria: the others are **excluded**. A pattern that ends with an **action** (`-> prefCoeff=…;`) excludes nothing under `filtersVersion` 1, the default; under `filtersVersion` 2 it excludes too.
 You can also **combine filters**, use **OR logic**, and apply **actions** like `prefCoeff`.
 
@@ -1053,7 +1052,7 @@ The specification shows this field as a base64 string (`format: byte`); the serv
 
 - The same request without `filtersVersion` returns all 11 pools: under version 1, the action does not exclude.
 
-- Leave the field out unless you need version 2: under version 2, a misspelt field filters nothing, in silence.
+- Leave the field out unless you need version 2: under version 2, a misspelled field is silently ignored and filters nothing.
 ---
 
 <a name="chargingstation_geoserver_tutorial"></a>
@@ -1291,7 +1290,7 @@ Add the `geoserver` field to your request with the desired string value:
 ## 🌐 language – Define the language used for address formatting
 ✅ **Use case**
 
-You want the **station addresses or location names** in the API response to be returned in a specific **language**, such as French, English, or German — depending on the user’s locale or app language.
+You want the **station addresses or location names** in the API response to be returned in a specific **language**, such as French, English, or German, depending on the user’s locale or app language.
 
 💡 **What it does**
 
@@ -1736,7 +1735,7 @@ Add the `maxPoolResult` field to your request with an integer value:
 
 - Use in combination with `filters`, `radius`, or `corridor` to better target the most relevant pools.
 
-- If more pools are available than the limit, **only the top N (unordered)** will be returned.
+- If more pools are available than the limit, **only N of them (in no particular order)** will be returned.
 
 - The limit applies **per provider**, not to the whole response: measured on production, `"maxPoolResult": 5` within 1 000 m of this coordinate returns 5 pools with `["ecoMovement"]`, 10 with `["ecoMovement", "gireve"]` and 15 with `["ecoMovement", "gireve", "here"]`.
 ---
@@ -1981,7 +1980,7 @@ The mode parameter defines the **source strategy** for the charging station sear
 
 - **Remote mode** delegates the query to external data providers (e.g. ecoMovement).
 
-- **Hybrid modes** try one first and fallback to the other if needed.
+- **Hybrid modes** try one first and fall back to the other if needed.
 
 This allows developers to **balance between speed, completeness, and offline capabilities.**
 
@@ -1998,9 +1997,9 @@ Set the `mode` field to one of the following string values (recommended default:
 | `LOCAL`                 | Query only local database/cache. Fast, but might miss latest data.       |
 | `REMOTE`                | Query only the remote provider. Most up-to-date, but slower.             |
 | `LOCAL_AND_REMOTE`      | Query both local and remote, and merge results. Most complete.           |
-| `LOCAL_OR_REMOTE`       | Use local if available, otherwise fallback to remote. (⚠️ Preferred mode) |
+| `LOCAL_OR_REMOTE`       | Use local if available, otherwise fall back to remote. (⚠️ Preferred mode) |
 | `LOCAL_IFNOPOOLS_REMOTE`| Try local first. If no stations are found, then try remote.              |
-| `REMOTE_OR_LOCAL`       | Use remote if available, otherwise fallback to local.                    |
+| `REMOTE_OR_LOCAL`       | Use remote if available, otherwise fall back to local.                   |
 | `REMOTE_IFNOPOOLS_LOCAL`| Try remote first. If no stations are found, then try local.              |
 📦 **Example**
 ```
@@ -2199,7 +2198,7 @@ Set the `mode` field to one of the following string values (recommended default:
 
 📝 **Notes**
 
-- Default mode is often set to `"LOCAL_OR_REMOTE"` for **balanced behavior**.
+- `"LOCAL_OR_REMOTE"` is the recommended mode for **balanced behavior**.
 
 - If your app runs **offline** or has a **local cache**, use `"LOCAL"` to avoid remote calls.
 
@@ -2704,7 +2703,7 @@ Values are case-sensitive and must match the exact provider keys configured in t
 
 The providers your account may use are the keys of `chargingStationProviders` in `GET /bgis/service/acl/1.0/user/details`; they differ per account and per environment. `"ecoMovement"` is recommended, and it is the only provider that carries charge passes and tariffs.
 
-A provider your account does not hold is refused with `400` and the code `INTERNAL_ERROR` — an access refusal, not a server fault: measured on production, `["ocm", "bemap"]` answers "Not allowed charging station provider for input 'ocm'!".
+A provider your account does not hold is refused with `400` and the code `INTERNAL_ERROR` (an access refusal, not a server fault). Measured on production, `["ocm", "bemap"]` answers "Not allowed charging station provider for input 'ocm'!".
 
 Combine with `mode: "LOCAL_OR_REMOTE"` to ensure compatibility with both local cache and remote API access.
 
@@ -2929,11 +2928,7 @@ Like `pointIdFilter`, it narrows the pools found around `coordinate`, `bbox` or 
 
 - Only a provider that gives its stations an ID can be filtered this way. Measured on production around Paris: `ecoMovement`'s stations carry no `id` (none of 2 977 within 3 000 m), so the filter finds nothing with it; `gireve` and `here` give one to every station.
 
-- Measured with `"providers": ["gireve"]`, station `123428` and the Paris coordinate of the examples above, `PATH_STATION`: its pool only, holding that station. Around a coordinate in Lyon: `200` with `{"pools": []}`.
+- Measured with `"providers": ["gireve"]`, station `123428`, the Paris coordinate of the examples above and `PATH_STATION`, the response contains only the pool holding that station. Around a coordinate in Lyon: `200` with `{"pools": []}`.
 
 - Use `options` to choose the depth, as with `poolIdFilter`.
 ---
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

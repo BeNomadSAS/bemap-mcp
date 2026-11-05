@@ -2,7 +2,7 @@
 
 
 ## EV Models list service
-List of electrical vehicle model.
+List of electric vehicle models.
 
 __DEPRECATED API__: please use the [Find vehicle API of Vehicle Service](index.html#subpage-rest_1_1_0-vehicle-findvehicles-service-v1_1_0.md).
 

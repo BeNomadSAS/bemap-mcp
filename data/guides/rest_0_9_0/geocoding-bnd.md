@@ -1,8 +1,8 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Geocoding service
-Geocoding is the process of converting textual postal address to a geographical longitude and latitude coordinates.
+Geocoding is the process of converting a textual postal address into geographic longitude and latitude coordinates.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 
@@ -24,8 +24,8 @@ Sample:
 All coordinates are defined by longitude and latitude, see the [coordinate system](index.html#page-glossary-coordinate_system.md) glossary for more details.
 
 #### __Mandatory parameters__
-The parameters `country`/`countryCode` or `bbox` can used alternately, but the presence of one of them in the request is mandatory.
-To define a restriction area by a bounding box, use the `bbox` parameter.
+The parameters `country`/`countryCode` or `bbox` can be used alternately, but the presence of one of them in the request is mandatory.
+To restrict the search area with a bounding box, use the `bbox` parameter.
 
 See below for more details of parameters.
 
@@ -53,10 +53,10 @@ See below for more details of parameters.
 
 #### __Optional parameters__
 
-##### __bbox__: Define a bounding box (in WGS84 format) to restrict the geocoding research.
+##### __bbox__: Define a bounding box (in WGS84 format) to restrict the geocoding search.
 The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn.
-First couple of coordinates is composed by minimal values of longitude (X axis) and latitude (Y axis).
-Second couple of coordinates is composed by maximal values of longitude (X axis) and latitude (Y axis).
+First couple of coordinates is composed of minimal values of longitude (X axis) and latitude (Y axis).
+Second couple of coordinates is composed of maximal values of longitude (X axis) and latitude (Y axis).
 * URL Format: `&bbox=minimal X,minimal Y,maximal X,maximal Y`.
 * Example: `&bbox=1.13342,40.75561,6.51123,46.13342`.
 * Possible exceptions are `MissingBBoxParameterException` and `NotValidBBoxParameterException`.
@@ -68,25 +68,25 @@ Second couple of coordinates is composed by maximal values of longitude (X axis)
 * Available values are `XML`, `JSON` and `JSONP`.   
 * Possible exception is `FormatNotSupportedException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
-##### __language__: Define the language that will be used to perform the address lookup. Objects for which defined language code is not available, default language will be used. Values language Code - An US-ASCII string that defines an ISO 639-1 (2-letter) language code. The specials "IC" (no sensitive case) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
-* Example for French : `&LANGUAGE=FR`.
+##### __language__: Define the language that will be used to perform the address lookup. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (case-insensitive) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
+* Example for French: `&LANGUAGE=FR`.
 
-##### __maxResult__: The maximum number of items used to perform the research and returned items by the server.
+##### __maxResult__: The maximum number of items used to perform the search and returned by the server.
 * Default value: `1`.
 
-##### __searchType__: Defines all the possible types of research that can be applied to a textual pattern.
+##### __searchType__: Type of text matching applied to the searched pattern.
 * Available values:
  * `CONTAINS`: Means that the pattern must be contained in the required strings.
  * `FUZZY`: Means that the pattern will be used to perform a fuzzy search based on the pattern. (Fuzzy searching can be useful when you are searching text that may contain misspelled words).
- * `KEY_SEARCH`: Specifies a search on key ids. This criteria can be used for retrieving an item by its numerical key.
+ * `KEY_SEARCH`: Specifies a search on key ids. This criterion can be used for retrieving an item by its numerical key.
  * `STRICT`: Means that the required string must be strictly equal to the pattern.
  * `STRICT_BEGINNING`: Means that the required strings must begin with the pattern.
  * `WORD_BEGINNING`: Means that one word of required strings must begin with the pattern (characters ' ', '-' and '/' are considered as word separators).
 * Possible exception is `NotValidSearchTypeParameterException`.
 
-##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.i. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 
 ### Response
@@ -116,7 +116,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * x: matched longitude [WGS84](index.html#page-glossary-coordinate_system.md).
 * y: matched latitude [WGS84](index.html#page-glossary-coordinate_system.md).
 
-##### __ExactCoordinate__: Exact coordinate is a non map-matched coordinate on road, like the coordinate of a POI in a pack.
+##### __ExactCoordinate__: Exact coordinate, not map-matched to the road, like the coordinate of a POI in a pack.
 * x: matched longitude [WGS84](index.html#page-glossary-coordinate_system.md).
 * y: matched latitude [WGS84](index.html#page-glossary-coordinate_system.md).
 

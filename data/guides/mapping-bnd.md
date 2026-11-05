@@ -1,4 +1,4 @@
-# REST API, BND version 0.9 (Deprecate see WMS API)
+# REST API, BND version 0.9 (deprecated; see WMS API)
 
 
 ## Mapping service
@@ -21,7 +21,7 @@ Sample:
 All coordinates are defined by longitude and latitude, see the [coordinate system](index.html#page-glossary-coordinate_system.md) glossary for more details.
 
 #### __Mandatory parameters__
-The parameters `bbox`, `center`/`radius` or `tiles(X, Y, Z)` can used alternately, but the presence of one of them in the request is mandatory.
+The parameters `bbox`, `center`/`radius` or `tiles(X, Y, Z)` can be used alternately, but the presence of one of them in the request is mandatory.
 To perform a map rendering of a specific area, three options are available:
 * To define the area by a bounding box use the `bbox` parameter.
  * Example: `/bgis/bnd?geoserver=default&version=1.0.0&action=mapping&projection=epsg:900913&bbox=1.077978,40.979898,22.500000,55.776573&width=256&height=256&format=png`
@@ -35,24 +35,24 @@ See below for more details of parameters.
 ##### __action__: Name of service (action), here is `mapping`.
 
 ##### __bbox__: Define the bounding box in WGS84 format. Performs a zoom operation inside the specified screen rectangular area.
-The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn of renderer map.
-First couple of coordinates is composed by minimal values of longitude (X axis) and latitude (Y axis).
-Second couple of coordinates is composed by maximal values of longitude (X axis) and latitude (Y axis).
+The bounding box parameter contains a pair of coordinates representing the bottom-left and top-right corners of the rendered map.
+First couple of coordinates is composed of minimal values of longitude (X axis) and latitude (Y axis).
+Second couple of coordinates is composed of maximal values of longitude (X axis) and latitude (Y axis).
 * URL Format: `&bbox=minimal X,minimal Y,maximal X,maximal Y`.
 * Example: `&bbox=1.13342,40.75561,6.51123,46.13342`.
 * Possible exceptions are `MissingBBoxParameterException` and `NotValidBBoxParameterException`.
 
-##### __center__: Define the center of area, also use the radius parameter.
+##### __center__: Define the center of the area; use it together with the radius parameter.
 * URL Format: `&center=longitude,latitude`.
 * Possible exceptions are `MissingCoordinateParameterException` and `NotValidCoordinateParameterException`.
 
-##### __radius__: Define the radius of area in meters, also work with center parameter.
+##### __radius__: Define the radius of area in meters, used together with the center parameter.
 * Possible exceptions are `MissingRadiusParameterException` and `NotValidRadiusParameterException`.
 
-##### __tileX__: Define the column (X axis) of tile. This coordinate can be revert by using the `reverseTileX` parameter.
+##### __tileX__: Define the column (X axis) of tile. This coordinate can be reversed by using the `reverseTileX` parameter.
 * Possible exceptions are `MissingCoordinateParameterException` and `NotValidCoordinateParameterException`.
 
-##### __tileY__: Define the row (Y axis) of tile. This coordinate can be revert by using the `reverseTileY` parameter.
+##### __tileY__: Define the row (Y axis) of tile. This coordinate can be reversed by using the `reverseTileY` parameter.
 * Possible exceptions are `MissingCoordinateParameterException` and `NotValidCoordinateParameterException`.
 
 ##### __tileZ__: Define the zoom level (Z axis) of tile.
@@ -72,13 +72,13 @@ Second couple of coordinates is composed by maximal values of longitude (X axis)
 
 ##### __format__: Define the file format of image.
 * Default value is `PNG`.
-* Possible exceptions are `FormatNotSupportedException` and `FormatNotSupportedException`.
+* Possible exception is `FormatNotSupportedException`.
 
 ##### __layers__: Comma-separated list of one or more map layer names.
-* Possible exceptions are `NotValidLayersParameterException` and `NotValidLayersParameterException`.
+* Possible exception is `NotValidLayersParameterException`.
 
-##### __styles__: Comma-separated list of one rendering style names. Set the style name (defined in geoserver.cfg.xml file).
-* Possible exceptions are `NotValidStylesParameterException` and `NotValidStylesParameterException`.
+##### __styles__: Comma-separated list of one or more rendering style names. Set the style name (defined in geoserver.cfg.xml file).
+* Possible exception is `NotValidStylesParameterException`.
 
 ##### __transparent__: The optional `transparent` parameter specifies whether the map background is to be made transparent or not. `TRANSPARENT` can take on two values, "TRUE" or "FALSE". The default value is `FALSE` if this parameter is absent from the request.
 * Available values are `TRUE` or `FALSE`.
@@ -88,13 +88,13 @@ Second couple of coordinates is composed by maximal values of longitude (X axis)
 * Example `0xFFFFFF` for a white background or `0x0000FF` for a blue background.
 
 ##### __icon__: Comma-separated list of one or more icon names or codes.
-* Example: `&icon=2.2,43.8,ffffff00`. You can repeat this parameter to draw more icon.
-* Possible exceptions are `NotValidIconParameterException` and `NotValidIconParameterException`.
+* Example: `&icon=2.2,43.8,ffffff00`. You can repeat this parameter to draw more icons.
+* Possible exception is `NotValidIconParameterException`.
 
-##### __geoserver__: Geo server name. Set the name of the server configuration that will be used to perform the request.
+##### __geoserver__: Geoserver name. Set the name of the server configuration that will be used to perform the request.
 
-##### __language__: Define the language that will be used to perform the map rendering. Objects for which defined language code is not available, default language will be used. Values language Code - An US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (or "ic") language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
-* Example for French : `&LANGUAGE=FR`.
+##### __language__: Define the language that will be used to perform the map rendering. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (or "ic") language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
+* Example for French: `&LANGUAGE=FR`.
 
 ##### __projection__: Defines the projection of map.
 * Available values:
@@ -104,9 +104,9 @@ Second couple of coordinates is composed by maximal values of longitude (X axis)
  * `EPSG:4979` is a WGS84 projection (ISO).
 * Example: `&projection=EPSG:900913`.
 
-##### __reverseTileX__; Reverse value of column (X axis) of tile. Used with the `tileX` parameter.
+##### __reverseTileX__: Reverse value of column (X axis) of tile. Used with the `tileX` parameter.
 
-##### __reverseTileY__; Reverse value of row (Y axis) of tile. Used with the `tileY` parameter.
+##### __reverseTileY__: Reverse value of row (Y axis) of tile. Used with the `tileY` parameter.
 
 
 ### Response

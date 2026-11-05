@@ -225,7 +225,7 @@ Also copy `dist/bemap-sw-tiles.js` to the **root of the page that serves your ma
 | `tilesHost` (on `Context`) | — | Required for BeNomad PMTiles. Sets the host for tile range requests. |
 | `tokenStorage` (on `Context`) | `'sessionStorage'` | JWT cache backend: `'sessionStorage'` / `'localStorage'` / `'memory'`. |
 | `tiles` / `tilesStyle` | — | Custom PMTiles URL + paired style. See [Web — PMTiles](index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md). |
-| `style` | (server default — tiny fallback first, then the live charte from the Worker) | Pass a custom style spec or URL to replace the default. |
+| `style` | (server default — tiny fallback first, then the live style from the Worker) | Pass a custom style spec or URL to replace the default. |
 
 ## See also
 

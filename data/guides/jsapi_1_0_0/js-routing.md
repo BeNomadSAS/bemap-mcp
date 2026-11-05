@@ -524,9 +524,9 @@ For more details see the documentation API of [Routing](index.html#subpage-rest_
    * `ECO_ENERGY`: Optimization on energy consumption.
 
 
-* __``departureTime``__: This parameter is an EPOCH time stamp in milliseconds (UTC) or can take an string with ISO date time format like '2011-12-03T10:15:30', '2011-12-03T10:15:30+01:00' or '2011-12-03T10:15:30+01:00[Europe/Paris]'. It is used to define the date and time of routing departure. (For traffic support, this method does not have any effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases).
+* __``departureTime``__: This parameter is an EPOCH time stamp in milliseconds (UTC) or a string in ISO date-time format like '2011-12-03T10:15:30', '2011-12-03T10:15:30+01:00' or '2011-12-03T10:15:30+01:00[Europe/Paris]'. It is used to define the date and time of routing departure. (For traffic support, this parameter has no effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases).
 
-* __``maxAlter``__: Define the maximum number of alternative routes (in range between 0 to 2). If not 0, routing calculation will try to compute several routes. Routes are ordered by decreasing relevance.
+* __``maxAlter``__: Define the maximum number of alternative routes (from 0 to 2). If not 0, routing calculation will try to compute several routes. Routes are ordered by decreasing relevance.
 
 
 * __``options``__: List (array) of one or more options.
@@ -536,7 +536,7 @@ For more details see the documentation API of [Routing](index.html#subpage-rest_
   * `ROUTESHEET_VERBOSE_MEDIUM`: Medium level of verbose for the route sheet.
   * `ROUTESHEET_VERBOSE_HIGH`: High level of verbose for the route sheet.
   * `POLYLINE`: Return the polyline (geometry) of itinerary (By default).
-  * `DETAILED_POLYLINE`: Return the polyline (geometry) of itinerary with more information for each sub-segments.
+  * `DETAILED_POLYLINE`: Return the polyline (geometry) of itinerary with more information for each sub-segment.
   * `POLYLINE_INDEX`: Enable the index calculation of used destination on the polyline.
   * `TRAFFIC`: Use the traffic info for routing.
   * `TRAFFIC_PREDICTIVE`: Use the predictive traffic info for routing.
@@ -577,8 +577,8 @@ This parameter is comma-separated list, see below the details of parameter forma
 * ``height``: height of vehicle in centimeters.
 * ``width``: width of vehicle in centimeters.
 * ``length``: length of vehicle in centimeters.
-* ``weight``: weight of vehicle in tens of metric tons, e.i: 3.5t = 35.
-* ``axleWeight``: axle weight in tens of metric tons, e.i: 1.2t = 12.
+* ``weight``: weight of vehicle in tenths of metric tons, e.i: 3.5t = 35.
+* ``axleWeight``: axle weight in tenths of metric tons, e.i: 1.2t = 12.
 
 
 ##### __success__ : callback function to get response from server

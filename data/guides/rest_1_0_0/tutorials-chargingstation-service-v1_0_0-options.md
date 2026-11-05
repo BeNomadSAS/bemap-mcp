@@ -878,13 +878,13 @@ This allows **fast loading on maps**, especially for wide areas or zoomed-out vi
     },
     ...
 ```
-📝 Notes
+📝 **Notes**
 
-Optimized for **map rendering performance**: this example answers 242 pools in 47 KB.
+- Optimized for **map rendering performance**: this example answers 242 pools in 47 KB.
 
-Best used when showing **many stations** at once (e.g., in large-scale overviews).
+- Best used when showing **many stations** at once (e.g., in large-scale overviews).
 
-**Filtering is limited.** `connectorIdFilters` and `filters` on the pool (e.g. `pool.brand`) apply. A `filters` pattern on a **station or a charging point** does not: measured on production, `"station.available == true"` or `"chargingPoint.nominalPower >= 20"` within 500 m of this coordinate answer `200` with `{"pools": []}`, where `PATH_POINT_MAP` returns 11 and 4 pools. Use `PATH_POINT_MAP` for those filters.
+- **Filtering is limited.** `connectorIdFilters` and `filters` on these pool fields apply: `pool.brand`, `pool.open24x7`, `pool.availabilityStatus`, `pool.maxNominalPower`, `pool.numberOfChargingPoint`. A `filters` pattern on **another pool field** (e.g. `pool.countryCode`), a **station** or a **charging point** does not: measured on production, `"station.available == true"` or `"chargingPoint.nominalPower >= 20"` within 500 m of this coordinate answer `200` with `{"pools": []}`, where `PATH_POINT_MAP` returns 11 and 4 pools. Use `PATH_POINT_MAP` for those filters.
 ---
 <a name="chargingstation_options_path_station_tutorial"></a>
 
@@ -998,8 +998,4 @@ Perfect for **station-level** analytics or **summary views**.
 
 Use when you're **not interested** in charging points.
 
-Lighter than `PATH_POINT`; when the goal is **listing** or **geolocation only**, `PATH_POOL` or `PATH_POOL_MAP` is lighter still (this example: 1.5 KB, against 0.6 KB and 0.2 KB).
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._
+Lighter than `PATH_POINT`; when the goal is **listing** or **geolocation only**, `PATH_POOL` or `PATH_POOL_MAP` is lighter still (this example: 1.5 KB, versus 0.6 KB and 0.2 KB respectively).

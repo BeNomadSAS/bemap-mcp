@@ -1,11 +1,11 @@
-<span class="float-right shadow">![Illustration of near POI service](images/evsmartrouting-service-map.jpg)</span>
+<span class="float-right shadow">![Illustration of the EV smart routing service](images/evsmartrouting-service-map.jpg)</span>
 
 # REST API, Service version 2.0.0
 
 
 
 ## EV Smart Routing service
-Performs a route calculation dedicated to electric vehicles. If the autonomy of the vehicle is not sufficient to reach final destination, this service returns a route which includes deviations through charging stations (aka step points). If the optimization criteria is fastest the calculated route optimizes the overall time (driving + charging) to reach the final destination.
+Performs a route calculation dedicated to electric vehicles. If the vehicle's range is not sufficient to reach the final destination, this service returns a route which includes detours via charging stations (also called step points). If the optimization mode is FASTEST, the calculated route optimizes the overall time (driving + charging) to reach the final destination.
 
 
 
@@ -78,7 +78,7 @@ See the [Currency Codes](index.html#subpage-rest_1_0_0-currency-codes-service.md
 ```
 {"bemap":{"language":"!include","url":"/bgis/service/documentation/1.0/buildclass.md?className=com.benomad.bgis.fe.protocol.service.v2_0_0.model.evSmartRouting.response.EvSmartRoutingResponse"}}
 ```
-See chapter [Google Encoded Polyline Algorithm Format](index.html#page-glossary-google_encoded_polyline_algorithm_format.md) of full description of encoding format.
+See chapter [Google Encoded Polyline Algorithm Format](index.html#page-glossary-google_encoded_polyline_algorithm_format.md) for a full description of the encoding format.
 
 
 #### Response samples
@@ -239,12 +239,12 @@ JSON Sample:
 
 
 #### ErrorResponse object
-If an error occurs during the process on server side, only an error object will be returned in the response. See `Error example` chapter.
-* `code`: error code. See the Error list chapter.
+If an error occurs during the process on server side, only an error object will be returned in the response. See the Error example section below.
+* `code`: error code. See the Error codes section below.
 * `message`: error message.
 * `coordinate`: coordinate of error (optional).
-* `lon`: longitude of coordinate in decimal degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
-* `lat`: latitude of coordinate in decimal degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
+   * `lon`: longitude of coordinate in decimal degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
+   * `lat`: latitude of coordinate in decimal degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
 
 
 
@@ -257,18 +257,18 @@ List of all possible error codes:
 | CANNOT\_PERFORM\_CHARGINGTIME     | The charging time estimation cannot be performed.            |
 | CANNOT\_PERFORM\_ROUTING          | The routing calculation cannot be performed with the input coordinates. |
 | CHARGING\_STATION\_NOT\_FOUND     | Cannot find any charging station.                            |
-| CANNOT\_GET\_CONNECTOR\_TYPES     | Issue to get the list of connector types.                    |
+| CANNOT\_GET\_CONNECTOR\_TYPES     | Unable to get the list of connector types.                   |
 | COORDINATE\_NOT\_MATCH            | One of the input coordinates cannot be matched on a road.    |
 | INTERNAL\_ERROR                   | The server cannot perform the routing calculation for internal service reason. |
 | NO\_REACHABLE\_STEP\_POINT        | No charging stations found are reachable.                    |
 | OVER\_ALLOWED\_DISTANCE           | Too many charges required (maximum charges = 16)             |
 | RouteNotFoundException            | The initial route cannot be found.                           |
-| TooMuchViaException               | Too much via coordinates in request.                         |
-| ViaNotMatchException              | One of via coordinate of request cannot be map matched.      |
-| NotEnoughViaException             | The via coordinates cannot be map matched. A minimal of 2 coordinates must be map matched to perform a route. |
+| TooMuchViaException               | Too many via coordinates in the request.                    |
+| ViaNotMatchException              | One of the via coordinates in the request cannot be map-matched.      |
+| NotEnoughViaException             | The via coordinates cannot be map matched. A minimum of 2 coordinates must be map matched to perform a route. |
 | VehicleFeatureIsRequiredException | The vehicle feature is required. The vehicle must be checked. |
 | VehicleProfileIsRequiredException | The vehicle profile is required. The vehicle must be checked. |
-| RequestsQuotasExceededException   | When a "hard" quotas limit is reached. See the quotas service API to check the quotas limits "soft" and "hard". |
+| RequestsQuotasExceededException   | A hard quota limit has been reached. See the Quotas service to check the soft and hard quota limits. |
 
 
 ##### Error example

@@ -66,7 +66,7 @@ identical.
 
 On WMS, `defaultLayers()` creates the background raster layer. On MapLibre the basemap
 *is* the vector style, so there is no background layer to create — `defaultLayers()`
-still makes the overlay layers, but the background half has nothing to do.
+still makes the overlay layers, but it no longer creates a background layer.
 
 `backgroundLayers()` and `switchBackgroundLayer()` likewise have no WMS to switch. The
 equivalent is swapping the style:
@@ -90,7 +90,7 @@ This is the part that catches people out. The BeMap services and the tiles worke
 You do not usually write any of this — setting `tilesHost` is enough. But it means an
 account can be entitled for WMS and not for tiles, and the failure shows up as a `403`
 on the tiles login while every service call keeps working. See
-[Tiles authentication](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md).
+[Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md).
 
 **Pair the hosts.** A BeMap host on beta with a tiles host on production yields a `403`
 that looks like bad credentials and is not.
@@ -213,7 +213,7 @@ applications. Migrate because you want what vector tiles offer, not because you 
 
 - [BeNomad Tiles — overview](index.html#subpage-jsapi_2_0_0-js-tiles-overview.md)
 - [Web — PMTiles](index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md) — the browser path in detail
-- [Tiles authentication](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md)
+- [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md)
 - [Styles &amp; BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md)
 - [Backgrounds &amp; basemaps](index.html#subpage-jsapi_2_0_0-js-map-backgrounds.md) — the WMS side
 - [Choosing an engine](index.html#subpage-jsapi_2_0_0-js-map-engines.md)

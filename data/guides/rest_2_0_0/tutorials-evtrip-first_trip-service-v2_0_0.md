@@ -1,4 +1,4 @@
-# ⚡ Tutorial for the first trip in electrical vehicle
+# ⚡ Tutorial for the first trip in an electric vehicle
 <span class="float-right shadow">![Illustration of an EV smart routing trip](images/evsmartrouting-service-map.jpg)</span>
 
 This tutorial explains **how to perform a simple electric vehicle route calculation** using the EV Smart Routing API.
@@ -59,15 +59,15 @@ GET ${HOST_URL}/bgis/service/vehicle/1.1/getbrands
 }
 ```
 
-See more details on [API reference](index.html#subpage-rest_1_1_0-vehicle-getbrands-service-v1_1_0.md).
+See more details in the [API reference](index.html#subpage-rest_1_1_0-vehicle-getbrands-service-v1_1_0.md).
 
 In the response you obtain a `JSON` object with a `brands` field. This field is an array of `brand` objects.
 
-The `brand` object contains two important fields, `id` and `label`. The `label` represents the constructor name. The `id` is the unique identifier of the entry. 
+The `brand` object contains two important fields, `id` and `label`. The `label` is the manufacturer name. The `id` is the unique identifier of the entry. 
 
 For example the `label` can be used to fill a drop-down list or to perform a search based on the brand name.
 
-After the brand name is selected, store the `id`. This `id` will be used in the next step to get the vehicle key id.
+After the brand name is selected, store the `id`. This `id` will be used in the next step to get the vehicle key ID.
 
 For example the `id` of brand `Audi` is `5e903acb9548987051674099` on production.
 
@@ -77,9 +77,9 @@ For example the `id` of brand `Audi` is `5e903acb9548987051674099` on production
 
 ### 🚙 Select the Vehicle (Get Vehicle Key ID)
 
-To compute the trip, the EV Smart Routing API needs to know which vehicle to use. The vehicle is represented by an identifier, the `vehicle key id`. This identifier is a simple string like `eb72114c-1f74-4854-b4ce-c2b3f06405d5` for an `Audi e-tron 50 quattro` (2019-2022). 
+To compute the trip, the EV Smart Routing API needs to know which vehicle to use. The vehicle is represented by an identifier, the `vehicle key ID`. This identifier is a simple string like `eb72114c-1f74-4854-b4ce-c2b3f06405d5` for an `Audi e-tron 50 quattro` (2019-2022). 
 
-> NOTE: The  ` vehicle key id` is the same on all environments (production and preproduction).
+> NOTE: The `vehicle key ID` is the same on all environments (production and preproduction).
 
 
 
@@ -109,7 +109,7 @@ The response is a JSON array.
 ```
 
 You can use it to fill a drop-down list in your user interface.
-Get the searched vehicle name to fill the next step request url and the final `find vehicle` request.
+Use the selected vehicle name to fill the next step's request URL and the final `find vehicle` request.
 
 #### 🏷️ 2. Get the variants for the vehicle name.
 
@@ -128,11 +128,11 @@ The response is a JSON array.
 ```
 
 You can use it to fill a drop-down list in your user interface.
-Get the searched variant to fill the next step request url and the final `find vehicle` request.
+Use the selected variant to fill the next step's request URL and the final `find vehicle` request.
 
 #### 🔋 3. Get the available battery names for the vehicle name and variant.
 
-The battery name is the public or commercial name of battery like "50". This information should not be confused with the actual battery capacity (kWh). For example, a battery with 52 kWh of capacity is called "50".
+The battery name is the public or commercial name of the battery, such as "50". This information should not be confused with the actual battery capacity (kWh). For example, a battery with 52 kWh of capacity is called "50".
 
 ```
 {"bemap":{"language":"request"}}
@@ -147,7 +147,7 @@ The response is a JSON array.
 ```
 
 You can use it to fill a drop-down list in your user interface. 
-Get the searched battery name to fill the next step request url and the final `find vehicle` request.
+Use the selected battery name to fill the next step's request URL and the final `find vehicle` request.
 
 #### ⚡ 4. Get available chargers for the vehicle name, variant and battery name.
 
@@ -166,7 +166,7 @@ The response is a JSON array.
 ```
 
 You can use it to fill a drop-down list in your user interface.
-Get the searched DC charge to fill the next step request url and the final `find vehicle` request.
+Use the selected DC charger to fill the next step's request URL and the final `find vehicle` request.
 
 **b.** List of AC chargers
 
@@ -183,9 +183,9 @@ The response is a JSON array.
 ```
 
 You can use it to fill a drop-down list in your user interface.
-Get the searched AC charge to fill the final `find vehicle` request.
+Use the selected AC charger to fill the final `find vehicle` request.
 
-#### 🆔 5. Get the `vehicle key id`.
+#### 🆔 5. Get the `vehicle key ID`.
 
 Now, we have all the elements to perform a request with the find vehicle API. See the next chapter.
 
@@ -195,7 +195,7 @@ Now, we have all the elements to perform a request with the find vehicle API. Se
 
 ## 🔎 Find vehicle
 
-This API lets you retrieve the `vehicle key id` (needed for trip computation) and detailed vehicle information.
+This API lets you retrieve the `vehicle key ID` (needed for trip computation) and detailed vehicle information.
 
 You can:
 - 🧩 Get a **single vehicle** if all required details are known.
@@ -254,7 +254,7 @@ Without `year`, this request returns two vehicles: the 2019-2022 and 2021-2022 m
 }
 ```
 
-The `vehicle key id` is represented by the `key` field. The value `eb72114c-1f74-4854-b4ce-c2b3f06405d5` will be used to run the trip computation in the next chapter.
+The `vehicle key ID` is represented by the `key` field. The value `eb72114c-1f74-4854-b4ce-c2b3f06405d5` will be used to run the trip computation in the next chapter.
 
 #### 📚 Get All Vehicles for a Brand
 Here is another example to get all the vehicles for a brand.
@@ -284,7 +284,7 @@ The EV Smart Routing API runs with coordinates (longitude and latitude): if you 
 To do this, 2 APIs are available:
 
 - Geocoding
-- Auto-complete
+- Autocomplete
 
 ### Get the coordinate via the Geocoding API
 
@@ -375,7 +375,7 @@ For more details, see the [API reference](index.html#subpage-rest_1_0_0-geocodin
 
 
 
-### ✨ Get the coordinate via Auto-complete API
+### ✨ Get the coordinate via Autocomplete API
 
 This API can take the postal address, place or POI name as free text and returns the place name and the coordinate.
 
@@ -443,10 +443,10 @@ See more details in the [API reference](index.html#subpage-rest_1_0_0-autocomple
 
 ## How to run the trip computation
 
-The API EV Smart Routing v2 is used to perform the trip computation. Its URL is `/bgis/service/2.0/evsmartrouting`: the version comes before the name.
+The EV Smart Routing API v2 is used to perform the trip computation. Its URL is `/bgis/service/2.0/evsmartrouting`: the version comes before the name.
 The example trip is from Paris to Lyon. To make this trip computation with the API, some fields are required:
 
-- `vehicle`: an object whose `key` field can be set with the value of `vehicle key id` retrieved above in this tutorial in the chapter `How to get the vehicle key`.
+- `vehicle`: an object whose `key` field can be set with the value of `vehicle key ID` retrieved above in this tutorial in the chapter `How to get the vehicle key`.
 - `start`: an object with the `lon` and `lat` fields of the departure. These fields can be set with GPS-like coordinates. If you have a postal address, see the chapter `How to convert a postal address to coordinates` available above in this tutorial.
 - `stop`: an object with the `lon` and `lat` fields of the destination, set in the same way.
 - `csps`: the charging station providers to be used during the trip. The specification shows it as optional, but a trip that needs a charge fails without it: `400 NO_REACHABLE_STEP_POINT`, "All charging stations found cannot be reachable". The values are your account's providers, the keys of `chargingStationProviders` in `GET /bgis/service/acl/1.0/user/details`. This tutorial uses `ecoMovement`.
@@ -487,11 +487,11 @@ The options and settings of the trip go inside the `condition` object.
 - `vehicle.payload`: the payload in kg (passengers, luggage and consumables), 75 by default.
 - `condition.temperature`: the outside temperature in degrees Celsius, 20 by default.
 - `condition.minBatLvl`: the minimal battery level in percent. Defines the value below which the battery should be charged during the trip.
-- `condition.minArrivalBatLvl`: the minimal arrival battery level in percent. Defines the value below which the battery should be charged at arrival of trip.
+- `condition.minArrivalBatLvl`: the minimal arrival battery level in percent. Defines the value below which the battery should be charged at the end of the trip.
 - `condition.currency`: the currency of the charging costs, as a 3-letter ISO 4217 code such as `EUR`.
-- `condition.departureTime`: the departure time as EPOCH in milliseconds. The field also takes an ISO date, but measured on prod its offset is dropped (`08:00+02:00` departs at 08:00 UTC), so send EPOCH milliseconds.
+- `condition.departureTime`: the departure time as EPOCH in milliseconds. The field also takes an ISO date, but measured on production its offset is dropped (`08:00+02:00` departs at 08:00 UTC), so send EPOCH milliseconds.
 - `condition.chargePluggingTime`: the time in seconds to take the cable, plug and unplug the connector at each charging stop, 300 by default.
-- `condition.geometry` and `condition.encodedGeometry`: if `geometry` is set to `true`, the geometry of the route is returned as an array of objects composed by longitude and latitude fields. This is very verbose. To reduce this information, you can set `geometry` to `false` and `encodedGeometry` to `true`. Then, the returned geometry will be a Google Encoded Polyline. Measured on prod, a request that sets neither gets no geometry, although the specification says `geometry` is true by default.
+- `condition.geometry` and `condition.encodedGeometry`: if `geometry` is set to `true`, the geometry of the route is returned as an array of objects composed of longitude and latitude fields. This is very verbose. To reduce this information, you can set `geometry` to `false` and `encodedGeometry` to `true`. Then, the returned geometry will be a Google Encoded Polyline. Measured on production, a request that sets neither gets no geometry, although the specification says `geometry` is true by default.
 
 See more details in the [API reference](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md).
 
@@ -711,14 +711,10 @@ See more details in the [API reference](index.html#subpage-rest_2_0_0-evsmartrou
 
 The API returns a `JSON` object with a `journeys` array. Each journey has two main fields: `summary` and `events`. The `summary` contains the summary information of the trip. The `events` describe the trip in order: a `START`, a `ROUTE` for each leg of driving, a `CHARGE` for each charging stop, and a `STOP`.
 
-The `summary` object can be used to display the summary of trip in your application: the distance (`distance`, in meters), duration (`duration`, in seconds), time spent in charge (`chargingTime`, in seconds), arrival date and time (`arrivalTime`, EPOCH in milliseconds), consumption (`consumed`, in kWh), battery level at arrival (`batteryLevel`, in percent) and charging cost (`chargingCost`). See the [API reference](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md) for more details about these fields.
+The `summary` object can be used to display the summary of trip in your application: the distance (`distance`, in meters), duration (`duration`, in seconds), time spent charging (`chargingTime`, in seconds), arrival date and time (`arrivalTime`, EPOCH in milliseconds), consumption (`consumed`, in kWh), battery level at arrival (`batteryLevel`, in percent) and charging cost (`chargingCost`). See the [API reference](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md) for more details about these fields.
 
 Each `CHARGE` event describes a charging stop: the charging station pool (`pool`), the battery levels at arrival and departure (`arrivalBatteryLevel`, `departureBatteryLevel`), the charging time (`chargingTime`), the charging power (`chargingPower`) and the cost (`chargingCost`).
 
 The trip geometry can be used to display the trip on a map in your application. It is given leg by leg, in the `ROUTE` events. Two fields are available for the geometry. One is `geometry`, returned when `condition.geometry` is `true`, which contains an array of coordinate objects with `lon` (longitude) and `lat` (latitude) fields. The second is `encodedGeometry`, returned when `condition.encodedGeometry` is `true`, which represents the geometry as a Google Encoded Polyline.
 
 You can use the [interactive example](index.html#subpage-rest_2_0_0-examples-evsmartrouting-service-v2_0_0.md).
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

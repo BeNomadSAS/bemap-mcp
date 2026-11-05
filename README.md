@@ -26,8 +26,7 @@ Documentation, and the small program that serves it:
   declares about it: what most values mean, and the role a service needs
   where its endpoint declares one;
 - BeNomad Tiles' API reference, from its own specification;
-- BeMap's guides and SDK pages, with its tutorials in corrected copies checked
-  against production;
+- BeMap's guides, tutorials and SDK pages;
 - the service limits of BeMap's production (points per request, radii…);
 - a skill: plain-text advice on choosing a service and avoiding BeMap's traps,
   with example requests and responses — for every assistant but Claude Desktop,
@@ -61,7 +60,7 @@ Step by step: **[INSTALL.md](INSTALL.md)**. Then ask your assistant:
 | `bemap_search` | Ranked search over operations, schemas, fields, enum values and guides | no |
 | `bemap_get_operation` | One endpoint in full: method, URL, request body, response | no |
 | `bemap_get_schema` | One type: its fields, and what every enum value means | no |
-| `bemap_read_guide` | BeMap's guides and SDK pages; its tutorials in BeNomad's corrected copies | no |
+| `bemap_read_guide` | BeMap's guides, tutorials and SDK pages | no |
 | `bemap_map_setup` | For any platform: asks which BeMap, which map and with or without an account; then the hosts, the sign-in and every guide using that map | no (live defaults: yes) |
 | `bemap_try_request` | Check a body against the specification, then send it | **yes** (`validateOnly`: no) |
 <!-- END TOOL TABLE -->
@@ -74,6 +73,23 @@ Step by step: **[INSTALL.md](INSTALL.md)**. Then ask your assistant:
 | `preprod` | `bemap-preprod.benomad.com` |
 | `prod` (default) | `bemap.benomad.com` |
 | `own` | your own BeMap installation, set with `BEMAP_BASE_URL` — its address, such as `https://bemap.example.com` |
+
+## MCP protocol
+
+The server speaks MCP 2026-07-28 and the 2025 revisions over stdio: the
+client's first message picks the revision. It needs Node.js 20 or later.
+
+Limitations:
+
+- stdio only: no HTTP transport.
+- No optional MCP features such as Tasks, resources or prompts: only tools.
+- The tool list never changes while the server runs; a 2026-07-28 client may
+  keep it for one hour.
+- `bemap_map_setup` asks its questions in a form. A client that cannot show a
+  form gets them as text; a 2025 client's form waits up to 10 minutes, and a
+  2026-07-28 client's answers between two forms are kept for one hour.
+- A "no" to testing with the account holds until the server restarts; it is
+  not saved.
 
 ## Support
 

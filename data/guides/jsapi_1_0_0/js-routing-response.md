@@ -60,7 +60,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 ##### __criterias__: List of ``criterias`` used in request.
 
-##### __departureTime__: This parameter is an EPOCH time stamp in milliseconds (UTC) or can take an string with ISO local date time format like '2011-12-03T10:15:30', '2011-12-03T10:15:30+01:00' or '2011-12-03T10:15:30+01:00[Europe/Paris]'. It is used to define the date and time of routing departure. (For traffic support, this method does not have any effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases).
+##### __departureTime__: This parameter is an EPOCH time stamp in milliseconds (UTC) or a string in ISO local date-time format like '2011-12-03T10:15:30', '2011-12-03T10:15:30+01:00' or '2011-12-03T10:15:30+01:00[Europe/Paris]'. It is used to define the date and time of routing departure. (For traffic support, this parameter has no effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases).
 
 ##### __isoChroneLimit__: The limit of the isochrone.
 

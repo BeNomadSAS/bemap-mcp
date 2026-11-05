@@ -4,7 +4,7 @@
 
 Polyline/polygon encoding is a lossy compression algorithm that allows you to store a series of 
 coordinates as a single string. Point coordinates are encoded using signed values. If you only 
-have a few static points, you may also wish to use the interactive polyline encoding utility. 
+have a few static points, you may also wish to use Google's interactive polyline encoding utility. 
  
 The encoding process converts a binary value into a series of character codes for [ASCII](https://en.wikipedia.org/wiki/ASCII) 
 characters using the familiar base64 encoding scheme: to ensure proper display of these 
@@ -20,8 +20,8 @@ coordinates representing latitude and longitude to a reasonable precision. Given
 longitude of +/- 180 degrees to a precision of 5 decimal places (180.00000 to -180.00000), this 
 results in the need for a 32 bit signed binary integer value.
 
-Note that the backslash is interpreted as an escape character within string literals. Any output 
-of this utility should convert backslash characters to double-backslashes within string literals.
+Note that the backslash is interpreted as an escape character within string literals. Any encoded output 
+should convert backslash characters to double-backslashes within string literals.
 
 
 The steps for encoding such a signed value are specified below. 
@@ -49,7 +49,7 @@ two's complement by inverting the binary value and adding one to the result:
 10. Add 63 to each value: 
    * __96 126 111 105 97 64__
 11. Convert each value to its [ASCII](https://en.wikipedia.org/wiki/ASCII) equivalent: 
-   * __`~oia@__
+   * __`` `~oia@ ``__
 
 
 The table below shows some examples of encoded points, showing the encodings as a series of offsets from previous points.

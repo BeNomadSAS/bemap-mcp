@@ -2,7 +2,7 @@
 
 
 ## EV Reachable Area service
-Perform a calculation of reachable area dedicated to electrical vehicle. This service return a geometry of area.
+Computes the reachable area of an electric vehicle. The service returns the geometry of the area.
 
 ### Summary
 1. Request
@@ -62,7 +62,7 @@ See chapter [Google Encoded Polyline Algorithm Format](index.html#page-glossary-
 
 #### Response samples
 
-JSON Sample (trunked):
+JSON Sample (truncated):
 ```
 {"bemap":{"language":"javascript"}}
 {
@@ -88,8 +88,8 @@ JSON Sample (trunked):
 
 
 #### ErrorResponse object
-If an error occurs during the process on server side, only an error object will be returned in the response. See `Error example` chapter.
-* `code`: error code. See the Error list chapter. 
+If an error occurs during the process on server side, only an error object will be returned in the response. See the Error example section below.
+* `code`: error code. See the Error codes section below. 
 * `message`: error message. 
 * `coordinate`: coordinate of error (optional). 
    * `lon`: longitude of coordinate in decimal degrees ([WGS84](index.html#page-glossary-coordinate_system.md)). 
@@ -102,13 +102,13 @@ List of all possible error codes:
 | Code | Description |
 |------|-------------|
 | OK | No error. |
-| COORDINATE_NOT_MATCH | One of input point cannot be matched on a road. |
-| COUNTRY_NOT_AVAILABLE | Start and end addresses coordinates are not in the allowed area. |
+| COORDINATE_NOT_MATCH | One of the input points cannot be matched to a road. |
+| COUNTRY_NOT_AVAILABLE | The start and end coordinates are not in the allowed area. |
 | CHARGING_STATION_NOT_FOUND | Cannot find any charging station around the coordinate. |
-| NO_REACHABLE_STEP_POINT | No charging stations found can be reached. |
+| NO_REACHABLE_STEP_POINT | None of the charging stations found can be reached. |
 | CANNOT_PERFORM_ROUTING | The routing calculation cannot be performed. |
 | OVER_ALLOWED_DISTANCE | The requested travel is over the allowed distance limit. Max distance for journey is 2500 km. |
-| INTERNAL_ERROR | The server cannot perform the routing calculation due to internal BeNomad SDK error. |
+| INTERNAL_ERROR | The server cannot perform the routing calculation due to an internal BeNomad SDK error. |
 
 
 ##### Error example

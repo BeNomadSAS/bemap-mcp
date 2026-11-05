@@ -1,7 +1,7 @@
 # 🚧 Building an EV Smart Routing Request with Charging Station Filters (csfs)
 
 This tutorial explains how to construct a request for the **EV Smart Routing API** that includes **charging station filters (csfs)**.
-A filter without an action restricts which charging stations are considered during route planning: every station it does not match is left out. A filter with an action (`-> prefCoeff=…;`) keeps every station and weights the ones it matches — under `csfsVersion` 1, the default. Under `csfsVersion` 2 an action leaves out the stations it does not match, like a filter without one (see Actions below).
+A filter without an action restricts which charging stations are considered during route planning: every station it does not match is left out. Under `csfsVersion` 1 (the default), a filter with an action (`-> prefCoeff=…;`) keeps every station and weights the ones it matches. Under `csfsVersion` 2 an action leaves out the stations it does not match, like a filter without one (see Actions below).
 
 ## 🧱 Basic Structure with csfs
 
@@ -46,7 +46,7 @@ CLASS.FIELD OPERATOR VALUE
 - **OPERATOR** → `==`, `!=`, `>=`, `/=/` (regex), …
 - **VALUE** → the value to compare against
 👉 Multiple filters can be listed in the array: they are joined with AND, so a station must match every one of them.
-👉 Use `||` inside one string for OR conditions: `"pool.brand == IONITY || pool.brand == Allego"` keeps the stations of either brand, where `"pool.brand == IONITY", "pool.brand == Allego"` as two strings keeps only the stations that are both — none.
+👉 Use `||` inside one string for OR conditions: `"pool.brand == IONITY || pool.brand == Allego"` keeps the stations of either brand, where `"pool.brand == IONITY", "pool.brand == Allego"` as two strings keeps only the stations that belong to both brands at once, that is, none.
 ---
 ✅ Example: Keep only fast charging stations
 ```
@@ -62,7 +62,7 @@ CLASS.FIELD OPERATOR VALUE
   "pool.brand /= /.*(IONITY|Tesla).*/i"
 ]
 ```
-> ➡️ Keeps only stations whose brand holds IONITY or Tesla, in any case, and leaves out every other one. A `/= /…/` pattern is anchored (`/Tesla/` does not match `Tesla Supercharger`, `/.*Tesla.*/` does) and case-sensitive unless it ends with `/i`. To prefer these brands without leaving out the others, give the filter an action (under `csfsVersion` 1, the default): see `prefCoeff` below.
+> ➡️ Keeps only stations whose brand contains IONITY or Tesla, regardless of letter case, and leaves out every other one. A `/= /…/` pattern is anchored (`/Tesla/` does not match `Tesla Supercharger`, `/.*Tesla.*/` does) and case-sensitive unless it ends with `/i`. To prefer these brands without leaving out the others, give the filter an action (under `csfsVersion` 1, the default): see `prefCoeff` below.
 ---
 ✅ Example: Exclude a specific brand
 ```
@@ -72,7 +72,7 @@ CLASS.FIELD OPERATOR VALUE
 ```
 > ➡️ Excludes stations operated by Electra.
 ---
-✅ Example: Select stations based on the total number of charging points available in the pool.
+✅ Example: Select stations based on the total number of charging points in the pool.
 ```
 "csfs": [
   "pool.numberOfChargingPoint >= 4"
@@ -88,7 +88,7 @@ CLASS.FIELD OPERATOR VALUE
 ```
 ➡️ Excludes stations flagged as unavailable.
 ---
-## 🎯 2. Actions in CSFS
+## 🎯 2. Actions in csfs
 
 Besides simple filters, you can also define **actions** that are executed when a condition is matched. Under `csfsVersion` 1, the default, a filter with an action no longer excludes the stations it does not match; it applies the action to those it matches. Under `"csfsVersion": 2` an action excludes the stations it does not match, like a filter without one: `"pool.brand /= /.*(nosuchbrand).*/i -> prefCoeff=10.0;"` answers `200` by default and `400 NO_REACHABLE_STEP_POINT` with `"csfsVersion": 2`. `csfsVersion` is sent as a number, although the specification shows it as a base64 string, which the service refuses. The syntax is:
 
@@ -106,9 +106,9 @@ The `prefCoeff` (**preference coefficient**) is used to **prioritize** or **depr
 Under `csfsVersion` 1, the default, it does not exclude stations but adjusts their **weight** in the selection process.  
 
 - **Neutral value:** `1.0` → default, no preference.  
-- **Preferred:** `]1.0, 10.0]` → increases priority.  
+- **Preferred:** `(1.0, 10.0]` (greater than 1.0, up to 10.0) → increases priority.  
   - Example: `prefCoeff=5.0;` → a strong preference.  
-- **Avoided:** `[0.1, 1.0[` → decreases priority.  
+- **Avoided:** `[0.1, 1.0)` (from 0.1, less than 1.0) → decreases priority.  
   - Example: `prefCoeff=0.5;` → a mild avoidance.  
 - **Bounds:**  
   - Minimum: `0.1` (cannot be 0 or negative).  
@@ -248,6 +248,3 @@ Another combined example:
 }
 ```
 
----
-
-_BeNomad MCP: a tutorial BeMap does not publish yet, served until it does (BEMAP-1938)._

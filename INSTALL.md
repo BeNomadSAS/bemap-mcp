@@ -21,7 +21,7 @@ Desktop loads no skill from an extension: the tools work, the skill's advice
 
 ## Every other assistant
 
-You need Node.js 18 or later.
+You need Node.js 20 or later.
 
 ### 1. Install the package
 

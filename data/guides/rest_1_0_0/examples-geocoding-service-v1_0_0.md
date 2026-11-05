@@ -1,5 +1,5 @@
 # Geocoding
-Geocoding is the process of converting textual postal address to a geographical longitude and latitude coordinates.
+Geocoding is the process of converting a textual postal address into geographic longitude and latitude coordinates.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 

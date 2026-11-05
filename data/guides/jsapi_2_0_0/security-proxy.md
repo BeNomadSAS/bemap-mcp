@@ -203,7 +203,7 @@ only place a tiles credential is needed, which is why proxying just it is enough
 <ul>
 <li><a href="index.html#subpage-jsapi_2_0_0-the-context.md">The Context</a> — every configuration field</li>
 <li><a href="index.html#subpage-jsapi_2_0_0-authentication.md">Authentication</a> — how credentials are carried when you are not using a proxy</li>
-<li data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES"><a href="index.html#subpage-jsapi_2_0_0-js-tiles-auth.md">Tiles authentication</a> — the login contract your proxy forwards to</li>
+<li data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES"><a href="index.html#subpage-jsapi_2_0_0-js-tiles-auth.md">Sessions &amp; tokens</a> — the login contract your proxy forwards to</li>
 <li><a href="index.html#subpage-jsapi_2_0_0-install.md">Install &amp; setup</a> — getting the bundle onto the page</li>
 <li data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES"><a href="index.html#subpage-jsapi_2_0_0-js-tiles-overview.md">BeNomad Tiles — overview</a></li>
 </ul>

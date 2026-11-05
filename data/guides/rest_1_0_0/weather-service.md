@@ -3,7 +3,7 @@
 
 
 ## Weather service
-Get the weather forecast for a location (city and coordinates).
+Get the weather forecast for a location (city or coordinates).
 
 
 
@@ -36,7 +36,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 #### __Parameters__
 
-The parameters `coord`, `city`, `cp` and `id` is listed below at optional, but, one of it must be used in request.
+The parameters `coord`, `city`, `pc` and `id` are listed below as optional, but one of them must be used in the request.
 
 <a target="_blank" rel="noopener" href="scheme.html?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.weather.WeatherRequest">Show the class diagram</a>
 

@@ -2,7 +2,7 @@
 
 # Overview &amp; access
 
-<p class="bemap-tagline">BeNomad Tiles is BeNomad's hosted vector map data — MVT tiles served over HTTPS from a JWT-authenticated worker, consumed either as a PMTiles archive in the browser or as individual <code>{z}/{x}/{y}.pbf</code> tiles on mobile and fleet back-ends.</p>
+<p class="bemap-tagline">BeNomad Tiles is BeNomad's hosted vector map data — MVT tiles served over HTTPS from a JWT-authenticated worker, consumed either as a PMTiles archive in the browser or as individual <code>{z}/{x}/{y}.pbf</code> tiles on mobile and fleet backends.</p>
 
 <div class="bemap-callout">
 <strong>Current scope — cartographic data only.</strong> BeNomad Tiles delivers the map <em>data</em> (vector tiles, styles, glyphs) and the access mechanism described on this page. The BeMap map server comes later; until then, routing, geocoding and EV services keep running on the BeMap API host (<code>host</code>), while tiles come from the tiles host (<code>tilesHost</code>). Two backends, one BeMap account.
@@ -72,7 +72,7 @@ Never mix a BeMap host with the tiles host of another environment; credentials a
 | --- | --- |
 | Login | `POST https://<tilesHost>/api/login`, header `Authorization: Basic base64(login:password)` &rarr; `{ ok, username, token }` |
 | Token lifetime | ~1 hour; the SDK renews 5 minutes before expiry, and a `401` triggers a transparent re-login |
-| Token transport | Cookie (default, no preflight), `X-Session-Token` header, or `?token=` query — see [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) |
+| Token transport | `auto` (default: cookie on the same site, `X-Session-Token` header cross-site), cookie, header, or `?token=` query — see [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) |
 | Discovery | `GET /api/maps`, `/api/default-style`, `/api/styles` — authenticated, not rate-limited |
 | Rate limit | 100 req/s per user (`429` above it) |
 | Range reads | ≤ 10 MB per request; a `.pmtiles` request without a `Range` header is rejected with `403` |
@@ -84,7 +84,7 @@ Never mix a BeMap host with the tiles host of another environment; credentials a
 | --- | --- | --- |
 | GitHub repository | [BeNomadSAS/bemap-js-api](https://github.com/BeNomadSAS/bemap-js-api) | Source, `dist/` bundle, install guide, release tags |
 | Live demo dashboard | [benomadsas.github.io/bemap-js-api](https://benomadsas.github.io/bemap-js-api/) | Every feature runnable, with copy-paste code and an environment switcher |
-| BeMaputnik | [bemaputnik.benomad.net](https://bemaputnik.benomad.net) | Browser style editor for the BeNomad charte — see [Styles & BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) |
+| BeMaputnik | [bemaputnik.benomad.net](https://bemaputnik.benomad.net) | Browser style editor for the BeNomad map style guide — see [Styles & BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) |
 | JSDoc reference | [API reference](../dist/doc/index.html) | Generated documentation for every class and method |
 | AI integration skill | `benomad-tiles-integration/` in the repo | Path templates (web SDK, raw MapLibre, native mobile, backend proxy) for Claude / Cursor / Copilot |
 
@@ -110,18 +110,18 @@ Migration is opt-in and non-breaking — a v1 app that never sets `tilesHost` ke
 ### Gotchas
 
 - **Coordinates are longitude first.** `new bemap.Coordinate(lon, lat)` and `map.move(lon, lat, zoom)`. Reversing them is the classic "my marker is in the Atlantic" bug.
-- **`tilesHost` on a Leaflet or OpenLayers map is ignored** — silently. The map class is the switch, not the Context field.
+- **`tilesHost` on a Leaflet or OpenLayers map is silently ignored.** The map class is the switch, not the Context field.
 - **Never ship credentials in client code for production.** Inline `login` / `password` is for demos and evaluations; production keeps them server-side behind a token provider or the `proxy` option.
-- **Never patch `window.fetch` to inject the token.** The SDK uses MapLibre's `transformRequest`; raw integrations use `transformRequest` or `?token=`.
+- **Never patch `window.fetch` yourself to inject the token.** The SDK already installs its own scoped fetch interceptor alongside MapLibre's `transformRequest`; raw integrations use `transformRequest` or `?token=`.
 - **A `403` from a non-browser client is usually the User-Agent.** The gateway filters bot-like agents (`Python-urllib` and friends) — send an explicit, realistic `User-Agent`.
-- **Tiles are gzipped by content negotiation.** Browsers negotiate and decompress transparently — do not gunzip again. Native and server clients that do not send `Accept-Encoding: gzip` may receive raw gzip (`1f 8b`) and must decompress before parsing the MVT.
-- **A `400 "Access Denied"` on a service is an entitlement, not a bug.** Roles are provisioned per account; ask BeNomad rather than debugging your code.
+- **Tiles are gzipped by content negotiation.** Browsers negotiate and decompress transparently — do not gunzip again. Native and server clients that set `Accept-Encoding: gzip` themselves receive raw gzip (`1f 8b`) and must decompress it once before parsing the MVT.
+- **A `400 "Access Denied"` on a service is an entitlement issue, not a bug.** Roles are provisioned per account; ask BeNomad rather than debugging your code.
 
 ## See also
 
 - [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — login, TTL, the four token wire modes, renewal
 - [Web — PMTiles](index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md) — paths A and B in full, script order, raw MapLibre setup
-- [Mobile & fleet z/x/y](index.html#subpage-jsapi_2_0_0-js-tiles-mobile-zxy.md) — path C, MVT, `204` on empty tiles, gzip matrix
+- [Mobile & fleet z/x/y](index.html#subpage-jsapi_2_0_0-js-tiles-mobile-zxy.md) — path C, MVT, `204` above zoom 14, gzip matrix
 - [Styles & BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) — style precedence, placeholders, glyphs, the style editor
 - [Cache & slices](index.html#subpage-jsapi_2_0_0-js-tiles-cache.md) — 200-slice vs Range, browser cache, resilience knobs
 - [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md) — 401 / 403 / CORS / gzip / blank map, symptom to fix

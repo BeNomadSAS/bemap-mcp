@@ -6,7 +6,7 @@
 
 This API returns the list of available vehicle information for a specified brand (by ID) and level.
 It can be used to populate dropdown lists (combo-boxes).
-The determined parameter values will be sent to the "find vehicle" API.
+The selected values can then be passed as parameters to the Find vehicles API.
 
 URI of API: `/bgis/service/vehicle/1.1/getlevelvehicleinfo`
 
@@ -45,9 +45,9 @@ Optional parameters:
 
 
 
-#### Requests sample
+#### Request samples
 
-##### Vehicles model name
+##### Vehicle model names
 
 For `level` parameter set to `NAME` and `brandId` of `Audi`.
 
@@ -75,7 +75,7 @@ Response:
 
 ##### Variant list
 
-For `level` parameter set to `BATTERY_NAME`, `brandId` of `Audi` and `name` parameter set to `Q4 e-tron 4`.
+For `level` parameter set to `VARIANT`, `brandId` of `Audi` and `name` parameter set to `Q4 e-tron 4`.
 
 Request:
 ```

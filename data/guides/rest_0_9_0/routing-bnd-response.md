@@ -1,4 +1,4 @@
-# REST API, BND version 0.9 (Deprecate see API v1.x)
+# REST API, BND version 0.9 (deprecated; see API v1.x)
 
 
 ## Response of Routing or TraceRoute services
@@ -45,7 +45,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * ignoreRoadBlocks: set to true if road blocks should be ignored by route planner between this waypoint and next one.
 * ignoreRestrictions: set to true if forbidden maneuvers and blocked passages should be ignored by route planner between this waypoint and next one.
 * avoidUTurn: set to true if a UTurn should be avoided (if possible) by route planner at this location.
-* useStartAngle: set to true if true and location is on is on a 2 way road, location's angle will be used as a general direction for departure from location.
+* useStartAngle: set to true if true and location is on a two-way road, location's angle will be used as a general direction for departure from location.
 * useStopRoadSide: set to true if route planner must arrive on this waypoint on waypoint's side (if waypoint is on a 2 way road).
 * mandatory: set to true if mandatory is set to true, the coordinate will be kept in the way-points response array.
 * distanceFromRequest: distance in meters from the input coordinate (if available).
@@ -87,9 +87,9 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 ##### __TollCost__ -> __Tolls__ -> __Toll__: Tool found on the route.
 * type: type of toll. Available values:
- * `TOLL_FIXED_FEE`: Fixed fee (does not depend of origin).
+ * `TOLL_FIXED_FEE`: Fixed fee (does not depend on origin).
  * `TOLL_OBTAIN_TICKET`: Obtain ticket (no fee).
- * `TOLL_PAY_PER_TICKET`: Pay per ticket (depends of origin).
+ * `TOLL_PAY_PER_TICKET`: Pay per ticket (depends on origin).
  * `TOLL_ELECTRONIC`: Electronic.
 * polylineIndex: index of polyline coordinate.
 
@@ -97,7 +97,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * x: longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 * y: latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 
-##### __TollCost__ -> __Tolls__ -> __Toll__ -> __MeanOfPayments__: List of mean of payment.
+##### __TollCost__ -> __Tolls__ -> __Toll__ -> __MeanOfPayments__: List of means of payment.
 Comma-separated list. Available values:
 * `PAYMENT_CASH`: Cash.
 * `PAYMENT_BANK_CARD`: Bank card.
@@ -108,7 +108,7 @@ Comma-separated list. Available values:
 * `PAYMENT_EXACT_CASH`: Exact cash.
 * `PAYMENT_TRAVEL_CARD`:Travel card.
 
-##### __TollCost__ -> __Tolls__ -> __Toll__ -> __TollCharges__: List of toll charge.
+##### __TollCost__ -> __Tolls__ -> __Toll__ -> __TollCharges__: List of toll charges.
 * count: number of tool charge for a tool.
 
 ##### __TollCost__ -> __Tolls__ -> __Toll__ -> __TollCharges__ -> __TollCharge__: Toll charge.
@@ -142,7 +142,7 @@ The minimum and maximum fee values depends on the vehicle feature parameter (`vf
 * length: length of section in meters.
 * lengthUnity: measure unit of `length` field, by default `m` (meters).
 
-##### __TaxCost__ -> __TaxSection__ -> __MeanOfPayments__: List of mean of payment.
+##### __TaxCost__ -> __TaxSection__ -> __MeanOfPayments__: List of means of payment.
 Comma-separated list. Available values:
 * `PAYMENT_CASH`: Cash.
 * `PAYMENT_BANK_CARD`: Bank card.
@@ -239,7 +239,7 @@ Available values:
 
 ##### __Instruction__ -> __ToSiPhoneme__: Phonetic transcription of sign post to follow.
 
-##### __Instruction__ -> __TextDist__: Distance instruction in human readable format can be used with text-to-speech.
+##### __Instruction__ -> __TextDist__: Distance instruction in human-readable format that can be used with text-to-speech.
 
 ##### __Instruction__ -> __Text__: Instruction in human readable format can be used with text-to-speech.
 
@@ -307,9 +307,9 @@ In JSON output is an array of coordinate of polyline.
 
 ##### __Events__ -> __Event__:
 * type: type of event. Available values:
- * `SEGMENT`: each entry values come from the road segmentation of map data.
- * `SAMPLING_TIME`: each entry values are splitter by time.
- * `SAMPLING_DISTANCE`: each entry values are splitter by distance.
+ * `SEGMENT`: the values of each entry come from the road segmentation of the map data.
+ * `SAMPLING_TIME`: the values of each entry are sampled by time.
+ * `SAMPLING_DISTANCE`: the values of each entry are sampled by distance.
 * distanceUnit: measure unit of distance. By default `meters`.
 * timeUnit: measure unit of time. By default `seconds`.
 * makerCount: number of marker in the event.
@@ -330,26 +330,26 @@ Common fields:
 __Fields returned if some option(s) are defined in request__: 
 
 For _event road feature_ option is set:
-* maxSpeed: Speed limit in kph (`0` if not available).
+* maxSpeed: Speed limit in km/h (`0` if not available).
 * maxSpeedVerified: Max speed verified flag, `true`: verified, `false`: calculated.
-* averageSpeed: Average speed in kph (`0` if not available).
+* averageSpeed: Average speed in km/h (`0` if not available).
 * transTypSpdLimit:Speed limit in compliance with the transport type (car, truck, etc).
 * freeFlowSpeed: Speed available if road have no jam or traffic.
 * usedSpeed: Speed used during the calculation of route.
 * usedSpeedWithoutTraffic: Speed used in calculation but without real-time traffic info.
 * nbLaneNeg: Get the number of lanes in negative direction. `0` if traffic closed in negative direction or if lane information is not available.
 * nbLanePos: Get the number of lanes in positive direction. `0` if traffic closed in positive direction or if lane information is not available.
-* mainCategory: A flag that enables discrimination within road's of a same FCC type (depends of map provider). Possible values are `true` or `false`.
+* mainCategory: A flag that distinguishes between roads of the same FCC type (depends on the map provider). Possible values are `true` or `false`.
 * urbanArea: Urban / not urban flag. Possible values are `true` or `false`.
 * tunnel: A flag that indicates if road is part of a tunnel or not. Possible values are `true` or `false`.
 * bridge: A flag that indicates if road is part of a bridge or not. Possible values are `true` or `false`.
-* carPool: A flag that indicates if road is reserved to carpooling. Possible values are `true` or `false`.
-* dualCarriageway: A flag that indicates if road is part of a dual carriageway (e.g. with physical separation between opposite traffic sides).
+* carPool: A flag that indicates whether the road is reserved for carpooling. Possible values are `true` or `false`.
+* dualCarriageway: A flag that indicates if road is part of a dual carriageway (i.e. with physical separation between opposite traffic directions).
 * noThroughTraffic: Get the No through traffic restriction. Available values:
  - `0` no restriction.
  - `1` restriction.
  - `2` restriction for trucks only.
-* taxCategory: Indicates if road is submitted to a government tax (like German MAUT, French Ecotaxe, etc). Available values:
+* taxCategory: Indicates whether the road is subject to a government tax (like German MAUT, French Ecotaxe, etc). Available values:
  - `0 means no tax.
  - `1-3` defines the tax category (country dependent).
 * tollSide: Get the toll information. Available values:
@@ -451,7 +451,7 @@ Type equals to `ChargingStationPool`:
 * openingHours: List of opening hours.
 * connectorType: summary of connecter type, used as cache of different connector types present in pool.
 * maxNominalPower: nominal power in kW.
-* numberOfChargingPoint: summarized of number of charging point present in pool.
+* numberOfChargingPoint: number of charging points in the pool.
 * comment: Comment.
 
 Type equals to `ChargingStationStep`:
@@ -600,16 +600,16 @@ In JSON output is an array of coordinate of polyline.
 * polylineIndex: The index of the waypoint polyline. `-1` if not available.
 * longitude: longitude of way-point in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 * latitude: latitude of way-point in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
-* angle: Angle in degrees of the road segment (clock-wise).
+* angle: Angle in degrees of the road segment (clockwise).
 * radius: Radius in meters of the way-point.
 * <s>*offRoadIndex*</s>: (deprecated) set to `-1`. Replaced by the sub structure `OffRoad`.
 * uturn: set to `true` if a UTurn is done on this via point. Available values are `true` and `false`.
 * ignorePoint: set to `true` if this waypoint is ignored by the planner for its route calculation. Available values are `true` and `false`.
 * ignoreTrafficDirections: set to `true` if traffic directions should be ignored by route planner between this waypoint and next one. Available values are `true` and `false`.
 * ignoreRoadBlocks: set to `true` if road blocks should be ignored by route planner between this waypoint and next one. Available values are `true` and `false`.
-* ignoreRestrictions: set to `true` if forbidden manoeuvres and blocked passages should be ignored by route planner between this waypoint and next one. Available values are `true` and `false`.
+* ignoreRestrictions: set to `true` if forbidden maneuvers and blocked passages should be ignored by route planner between this waypoint and next one. Available values are `true` and `false`.
 * avoidUTurn: set to `true` if a UTurn should be avoided (if possible) by route planner at this location. Available values are `true` and `false`.
-* useStartAngle: If `true` and location is on is on a 2 way road, location's angle will be used as a general direction for departure from location. Available values are `true` and `false`.
+* useStartAngle: If `true` and location is on a two-way road, location's angle will be used as a general direction for departure from location. Available values are `true` and `false`.
 * useStopRoadSide: set to `true` if route planner must arrive on this waypoint on waypoint's side (if waypoint is on a 2 way road). Available values are `true` and `false`.
 
 ##### __Waypoints__ -> __Waypoint__ -> __OffRoad__: Off-road, describe a geometry are not available in the map data.

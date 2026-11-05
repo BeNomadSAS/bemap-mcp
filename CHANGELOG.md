@@ -22,13 +22,12 @@ First version, built from BeMap's own OpenAPI specification.
   path, and a GET only to a path it does not declare.
 - Live calls wait up to two minutes (`BEMAP_TIMEOUT_SECONDS`), stop when you
   cancel them, and are never sent over plain HTTP to another machine
-  (`BEMAP_ALLOW_INSECURE_HTTP=1` allows it on a network you trust).
+  (`BEMAP_ALLOW_INSECURE_HTTP=1` allows it on a network you trust). An
+  address in the settings is never shown with a user or key written in it.
 - Guides link to each other as `guide:<id>`, which `bemap_read_guide` opens.
-- BeMap's tutorials in corrected copies — 24 pages and 6 new ones, every
-  request checked against the specification and sent to production, each
-  marked at its end — until BeMap publishes the corrections.
 - `bemap_map_setup`: the map for your application — BeNomad Tiles, BeMap WMS or
   another provider's.
+- MCP 2026-07-28 and the 2025 revisions, over stdio; Node.js 20 or later.
 - The `benomad-bemap-api` skill, installed by
   `npx --no-install bemap-install-skill`, from the folder the package is
   installed in, for Claude Code, Codex, Cursor, GitHub Copilot, VS Code and
@@ -41,7 +40,5 @@ First version, built from BeMap's own OpenAPI specification.
   certificate authority (`NODE_EXTRA_CA_CERTS` elsewhere).
 - Your own BeMap installation: `BEMAP_BASE_URL` and `env: "own"`.
 - BeNomad's proprietary licence: free to use, unmodified, with BeMap.
-- `csfsVersion`, `filtersVersion`, `alternative` and two query parameters are
-  shown as the numbers BeMap reads, where its specification says base64.
 - A wrong key is reported as one (`401`), and a failed live call names its
   cause: a name that does not resolve, a refused connection, a certificate.

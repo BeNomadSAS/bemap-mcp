@@ -155,13 +155,10 @@ Compute separate routes from a single starting point to multiple destinations.
 
 **💡 What it does** 
 
-Returns **individual routes** from Lyon to each destination:
+Returns **individual routes** from Lyon to each destination: Marseille, Nice and Paris.
 
 📨 **Response**
 
-- Lyon → Marseille  
-- Lyon → Nice  
-- Lyon → Paris  
 ```
 {
   "usedDestinations": [
@@ -414,7 +411,7 @@ Compute all possible routes between each pair of N locations.
 
 **💡 What it does**
 
-Returns **12 route combinations** (4x3): every origin/destination pair, except a point with itself — n points give n²−n routes (the specification's description of `MODE_N_TO_N` says n²). For a value between every pair, the point with itself included (n²), see `MODE_MATRIX`.
+Returns **12 route combinations** (4x3): every origin/destination pair except a point with itself, so n points give n²−n routes (the specification's description of `MODE_N_TO_N` says n²). For a value between every pair, the point with itself included (n²), see `MODE_MATRIX`.
 
 📨 **Response**
 
@@ -797,7 +794,3 @@ Returns the area reachable from Lyon to Serpaize (Isère) using **3000 Wh** of e
           "lat": 45.64226
         },
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

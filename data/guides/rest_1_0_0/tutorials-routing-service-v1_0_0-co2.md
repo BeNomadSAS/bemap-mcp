@@ -38,7 +38,7 @@ Finally set these other parameters:
 
 ## 📐 CO₂ emission conversion formula
 
-The estimation of CO₂ emission in kg is the value of the **energyConsumption** field in the response (in kWh) multiplied by **G / K**, where:
+The estimated CO₂ emissions, in kg, equal the value of the **energyConsumption** field in the response (in kWh) multiplied by **G / K**, where:
 
 **G** = the emission factor (kg CO₂ / L), depending on the fuel:
 
@@ -125,7 +125,3 @@ The energy is in the route's `energyConsumption` field (the other fields are lef
 ```
 CO₂ emission = 18.38025842359699 × 0.268 = 4.9 kg
 ```
-
----
-
-_BeNomad MCP: a tutorial BeMap does not publish yet, served until it does (BEMAP-1938)._

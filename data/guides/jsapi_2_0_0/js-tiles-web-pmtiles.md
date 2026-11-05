@@ -5,7 +5,7 @@
 <p class="bemap-tagline">Serve BeNomad vector basemaps to a browser by reading one authenticated PMTiles archive over HTTP, either through the BeMap SDK or through raw MapLibre + <code>pmtiles.js</code>.</p>
 
 <div class="bemap-callout">
-<strong>MapLibre-only.</strong> PMTiles needs the vector-tile pipeline that Leaflet and OpenLayers don't have — use <code>bemap.MapLibreMap</code>. <code>pmtiles.js</code> must be loaded on the page whenever <code>ctx.tilesHost</code> is set, otherwise the <code>pmtiles://</code> protocol is never registered and the map stays empty. For native / fleet clients that can't do Range reads, use the ZXY delivery mode instead.
+<strong>MapLibre-only.</strong> PMTiles needs the vector-tile pipeline that Leaflet and OpenLayers don't have — use <code>bemap.MapLibreMap</code>. <code>pmtiles.js</code> must be loaded on the page whenever <code>ctx.tilesHost</code> is set, otherwise the <code>pmtiles://</code> protocol is never registered and the map stays empty. For native / fleet clients that can't do Range reads, use the z/x/y delivery mode instead.
 </div>
 
 ## Try it
@@ -73,7 +73,7 @@ map.on('error', function (evt) {
 });
 ```
 
-Never ship a login/password to a production browser — swap them for a backend token provider. The two hosts move together — swap `host` and `tilesHost` in the same edit: beta uses `mptiles-api-beta.benomad.net`, preprod `mptiles-api-preprod.benomad.net`, production `mptiles-api.benomad.net`.
+Never ship a login/password to a production browser — swap them for a backend token provider. The two hosts move together: swap `host` and `tilesHost` in the same edit. Beta uses `mptiles-api-beta.benomad.net`, preprod `mptiles-api-preprod.benomad.net`, production `mptiles-api.benomad.net`.
 
 ### Path B — raw MapLibre + pmtiles.js (no SDK)
 
@@ -181,14 +181,14 @@ map.getTilesConfig();         // synchronous: tilesHost, tilesSliceMode, tilesAu
 | Multi-part `Range` (`bytes=0-9,20-29`) | **403** |
 | Missing or expired token | **401** |
 | Rate limit exceeded (100 req/s per user) | **429** |
-| Tile exists in the pyramid but is empty | *(no request)* — emptiness is encoded in the PMTiles directory, so the client never asks. `204` is a **z/x/y** behaviour, see [Mobile &amp; fleet](index.html#subpage-jsapi_2_0_0-js-tiles-mobile-zxy.md). |
+| Tile exists in the pyramid but is empty | *(no request)* — emptiness is encoded in the PMTiles directory, so the client never asks. `204` (no tile, zoom beyond 14) is a **z/x/y** behaviour, see [Mobile &amp; fleet](index.html#subpage-jsapi_2_0_0-js-tiles-mobile-zxy.md). |
 
 ## Notes
 
 - The JWT lives ~1 h. On Path A the SDK refreshes it proactively and re-applies the current style; on Path B you re-login yourself.
 - HTTPS only. The Service Worker additionally requires HTTPS or `localhost`.
 - Discovery endpoints are exempt from the 100 req/s tile budget — poll them freely at startup.
-- A `403` on tiles can mean the account lacks the role for that tileset — that is provisioning, not integration. Check the `Range` header first, though: three of the five `403` causes are malformed range requests. (`400 "Access Denied"` is a **BeMap service** entitlement response, not something the tiles worker returns — see [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).)
+- A `403` on tiles can mean the account lacks the role for that tileset — that is provisioning, not integration. Check the `Range` header first, though: three of the five `403` causes listed on the Troubleshooting page are malformed range requests. (`400 "Access Denied"` is a **BeMap service** entitlement response, not something the tiles worker returns; see [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).)
 
 ### Gotchas
 
@@ -202,7 +202,7 @@ map.getTilesConfig();         // synchronous: tilesHost, tilesSliceMode, tilesAu
 ## See also
 
 - [BeNomad Tiles overview](index.html#subpage-jsapi_2_0_0-js-tiles-overview.md) — the chapter entry point, delivery modes compared
-- [Tiles authentication](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — login, JWT, cookie / header / query modes
+- [Sessions & tokens](index.html#subpage-jsapi_2_0_0-js-tiles-auth.md) — login, JWT, cookie / header / query modes
 - [Tile caching](index.html#subpage-jsapi_2_0_0-js-tiles-cache.md) — browser HTTP cache vs Service Worker
 - [Tile styles](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md) — placeholders, bilingual labels, custom styles
 - [Mobile — ZXY](index.html#subpage-jsapi_2_0_0-js-tiles-mobile-zxy.md) — the other delivery mode

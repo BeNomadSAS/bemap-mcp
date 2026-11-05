@@ -7,7 +7,7 @@ Each section includes a use case, a description of the expected result, and a pr
 
 ---
 
-## 🔧 How to enable EVENTS
+## 🔧 How to enable the `EVENT` option
 
 To enable event data, simply include `"EVENT"` in your `options` array along with any desired sub-options:
 
@@ -47,7 +47,7 @@ Avoid returning identical event data on every road segment when no change occurs
 **💡 What it does**
 
 This option filters out redundant values across consecutive road segments.
-For example, if the speed limit or toll is the same for multiple segments, the value will only be returned once, reducing payload size and improving clarity
+For example, if the speed limit or toll is the same for multiple segments, the value will only be returned once, reducing payload size and improving clarity.
 📨 **Response**
 ```
 {
@@ -2772,7 +2772,3 @@ Ideal for applications that need offline navigation continuity or route sharing.
               ]
             },
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

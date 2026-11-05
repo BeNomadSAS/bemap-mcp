@@ -8,7 +8,7 @@ The `OPTIMIZED_*` options allow you to:
 - Close a route (circular trips)
 - Order the stops for a round trip (back to start)
 - Find charging stations when battery is insufficient (deprecated: use EV Smart Routing)
-- End the trip at the most optimal destination
+- End the trip at the best destination
 
 Each section includes a use case, a description of the result, and a JSON example.
 
@@ -23,7 +23,7 @@ To activate optimization, include `"OPTIMIZED_TRIP"` in the `options` array, alo
 ```
 ---
 <a name="optimized_route_for_charging_station"></a>
-## ⚡ `OPTIMIZED_ROUTE_FOR_CHARGING_STATION` – EV smart routing with charging stops (deprecated)  
+## ⚡ `OPTIMIZED_ROUTE_FOR_CHARGING_STATION` – EV Smart Routing with charging stops (deprecated)  
 ✅ **Use case**  
 
 Optimize electric vehicle routing by automatically adding charging stops when the trip is not feasible with the current battery and vehicle parameters.
@@ -153,7 +153,7 @@ Optimize electric vehicle routing by automatically adding charging stops when th
 ## 🧭 `OPTIMIZED_TRIP` – Optimized itinerary between fixed start and end points  
 ✅ **Use case**  
 
-Reorder a list of waypoints to find the most optimal travel path, **keeping the first and last points fixed**.  
+Reorder a list of waypoints to find the optimal travel path, **keeping the first and last points fixed**.  
 Useful for delivery or service routes with a flexible order of intermediate stops.
 
 📦 **Example**
@@ -443,7 +443,7 @@ From Lyon to Grenoble, Saint-Étienne, Annecy, Bourg-en-Bresse and Chambéry:
 
 - Keeps the first point as the start, and orders the other points for the best round trip back to it: the last input point is not kept as the end
 - The route **does not come back to the starting point**: it stops at the last stop of the round trip
-- Use this when the return is known or not important to recalculate
+- Use this when the return leg is already known or does not need to be computed
 
 On this example, `OPTIMIZED_TRIP` alone ends at Chambéry, the last input point (503 527 m, 23 125 s). With `OPTIMIZED_TRIP_ROUND`, the order is Bourg-en-Bresse, Annecy, Chambéry, Grenoble, Saint-Étienne, and the route ends at Saint-Étienne (472 839 m, 21 279 s), the stop nearest to Lyon. When the input order is already the best round trip, the answer is the same as with `OPTIMIZED_TRIP` alone.
 
@@ -612,7 +612,7 @@ This is useful when the final destination is flexible (e.g. logistics scenarios,
 **💡 What it does**
 
 - Keeps the first coordinate fixed as the start
-- Selects the most optimal final stop among the remaining waypoints
+- Selects the best final stop among the remaining waypoints
 - Skips the need to manually define a final destination in advance
 
 📎 Useful when the route can end at any stop to minimize time, distance, or cost.
@@ -717,7 +717,3 @@ This is useful when the final destination is flexible (e.g. logistics scenarios,
           "lat": 45.76421
         },
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

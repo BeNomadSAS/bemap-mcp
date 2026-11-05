@@ -44,7 +44,7 @@ err.getContext()   // → optional extra payload (validation details, etc.)
 | Code | Triggers on |
 | --- | --- |
 | `bemap.Error.UNAUTHORIZED` | HTTP 401. Bad credentials or expired session. |
-| `bemap.Error.FORBIDDEN` | HTTP 403. Your account does not have access to this service — contact your administrator. |
+| `bemap.Error.FORBIDDEN` | HTTP 403 from BeNomad Tiles (map not entitled). BeMap services answer a missing right with HTTP 400 ("Access Denied", or a message naming the missing option or provider), which arrives as `bemap.Error.NETWORK` with `status` 400. |
 | `bemap.Error.RATE_LIMITED` | HTTP 429. |
 | `bemap.Error.NETWORK` | Any other non-2xx, or transport failure. |
 | `bemap.Error.ABORTED` | `signal.abort()` or `service.cancel(requestId)` was called. |

@@ -3,7 +3,7 @@ Extract the roads information from a specified polygon and a type of vehicle.
 Performs a Road-Matching (or Map-Matching) process for a specified type of vehicle within a specified polygon.
 This method builds a list of `ExtractedRoadFront` on each road element within the specified polygon.
 For road elements which are open in both directions according to the specified type of vehicle, two `ExtractedRoadFront` will be created, one for each direction.
-The angle set on each `ExtractedRoadFront` defines the direction this point has to be reached should you use these points to perform a route calculation or trip optimization.
+The angle set on each `ExtractedRoadFront` defines the direction in which this point has to be reached if you use these points to perform a route calculation or trip optimization.
 
 > NOTE: The maximum number of `ExtractedRoadFront` that can be created is limited to 1500.
 

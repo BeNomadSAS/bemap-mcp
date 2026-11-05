@@ -18,10 +18,19 @@
  * request — and ends with a line naming exactly what it was read from.
  * ====================================================================== */
 
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import {
+  acceptedContent,
+  CLIENT_CAPABILITIES_META_KEY,
+  createRequestStateCodec,
+  fromJsonSchema,
+  inputRequired,
+  inputResponse,
+  McpServer,
+  PROTOCOL_VERSION_META_KEY,
+} from '@modelcontextprotocol/server';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
 
 import {
@@ -41,6 +50,7 @@ import {
   resolveTilesUrl,
   setting,
   settingsProblem,
+  shownAddress,
   unencrypted,
 } from './client.js';
 import { fenced, MAX_RESPONSE_CHARS, splitParts, truncate } from './format.js';
@@ -107,16 +117,11 @@ function sourceLine() {
   if (provenanceLine !== null) return provenanceLine;
   const { manifest } = loadSnapshot();
   const spec = manifest.specification ?? {};
-  const source = manifest.source ?? {};
-  const parts = [
-    `BeMap specification ${spec.version ?? 'unknown'}`,
-    source.commit ? `source ${source.ref}@${source.commit.slice(0, 8)} (${String(source.committedAt).slice(0, 10)})` : null,
-    `built ${String(manifest.generatedAt).slice(0, 10)}`,
-  ].filter(Boolean);
+  const parts = [`BeMap specification ${spec.version ?? 'unknown'}`, `built ${String(manifest.generatedAt).slice(0, 10)}`];
   /* A pre-release label does not say a field is missing anywhere, and a 200
      does not say one was read: what settles it is said, not a check that
      cannot. */
-  const prerelease = /SNAPSHOT/i.test(spec.version ?? '')
+  const prerelease = spec.prerelease || /SNAPSHOT/i.test(spec.version ?? '')
     ? ' The specification is a pre-release build: a `200` does not prove a field was read — an invalid value in it answering `400` does.'
     : '';
   provenanceLine =
@@ -152,11 +157,7 @@ function platformLine(family) {
   const { manifest } = loadSnapshot();
   const platform = (manifest.platforms ?? []).find((entry) => entry.family === family);
   if (!platform) return sourceLine();
-  const parts = [
-    `${platform.title} ${platform.version ?? ''}`.trim(),
-    platform.commit ? `source ${platform.ref}@${String(platform.commit).slice(0, 8)}` : null,
-    `built ${String(manifest.generatedAt).slice(0, 10)}`,
-  ].filter(Boolean);
+  const parts = [`${platform.title} ${platform.version ?? ''}`.trim(), `built ${String(manifest.generatedAt).slice(0, 10)}`];
   return `\n\n---\n_Source: ${parts.join(' · ')} — its own specification, a snapshot: the application calls these hosts itself; \`bemap_try_request\` does not._`;
 }
 
@@ -189,6 +190,24 @@ async function guard(handler) {
 let liveConsent = null;
 
 /**
+ * How many times that answer changed. Each sealed `requestState` carries the
+ * count it was sealed at, and a state from before the last change is not
+ * read: replayed within its hour, a state sealed while the user said "with"
+ * undid the "no" they gave after it.
+ */
+let consentChanges = 0;
+
+/** @param {boolean} value - The user's answer about the account. */
+function setConsent(value) {
+  if (liveConsent === value) return;
+  liveConsent = value;
+  consentChanges += 1;
+}
+
+/** Where a sealed state keeps the count of changes it was sealed at. */
+const SEALED_AT = 'bemap.consentChanges';
+
+/**
  * Why a live call must not be made, or `null` when it may.
  *
  * @returns {string|null}
@@ -214,20 +233,50 @@ function describeSnapshot() {
   try {
     const { manifest, guides } = loadSnapshot();
     const spec = manifest.specification ?? {};
-    const source = manifest.source ?? {};
-    return (
-      `BeMap ${spec.version ?? 'unknown'} · built ${String(manifest.generatedAt).slice(0, 10)} ` +
-      `from ${source.ref}@${String(source.commit).slice(0, 8)} · ${spec.operations} operations, ${guides.length} guides`
-    );
+    return `BeMap ${spec.version ?? 'unknown'} · built ${String(manifest.generatedAt).slice(0, 10)} · ${spec.operations} operations, ${guides.length} guides`;
   } catch {
     return 'BeMap API — no snapshot loaded';
   }
 }
 const DESCRIPTION = describeSnapshot();
 
-const server = new McpServer(
+/**
+ * The tools, as registered below: each instance `createServer()` builds gets
+ * all of them. `serveStdio` asks for an instance per era it tries — one for a
+ * 2026-07-28 probe, another when the client turns out to speak 2025 — so the
+ * tools are recorded once and registered on each: `server.registerTool` below
+ * only records one.
+ */
+const TOOLS = [];
+const server = { registerTool: (...definition) => TOOLS.push(definition) };
+
+/**
+ * One MCP server instance with every tool: the factory `serveStdio` calls.
+ *
+ * @returns {McpServer}
+ */
+function createServer() {
+  const instance = new McpServer(...SERVER);
+  instance.server.onerror = (error) => console.error(`bemap-docs: ${error.message}`);
+  for (const definition of TOOLS) instance.registerTool(...definition);
+  return instance;
+}
+
+/** What each instance is built with: its identity, then its options. */
+const SERVER = [
   { name: 'bemap-docs', title: 'BeMap API', version: SERVER_VERSION, description: DESCRIPTION },
   {
+    /* The tool list never changes while the process runs. It is this
+       server's own — its settings, its snapshot — so a 2026-07-28 client
+       keeps it for itself, and for an hour: an upgrade starts a new process. */
+    capabilities: { tools: { listChanged: false } },
+    cacheHints: { 'tools/list': { ttlMs: 3_600_000, cacheScope: 'private' } },
+    requestState: {
+      verify: (state, ctx) => ANSWERS.verify(state, ctx).catch((error) => {
+        console.error(`bemap-docs: requestState refused, the forms are asked again: ${error.message}`);
+        return {};
+      }),
+    },
     instructions:
       "BeNomad BeMap API, built from BeMap's own OpenAPI specification and Java source. " +
       'Start with `bemap_search` for a concept, field or value, or `bemap_list_services` for the catalogue. ' +
@@ -235,10 +284,11 @@ const server = new McpServer(
       '`bemap_get_schema` drills into a type and explains every enum value. Field names, types, enum values ' +
       'and requiredness come from the specification: copy them from these tools and never invent one they do ' +
       'not show — BeMap answers `200` to an unknown field name and silently ignores it. Guides ' +
-      "(`bemap_read_guide`) are BeMap's hand-written documentation, served as text — its tutorials in BeNomad's " +
-      'corrected copies, each marked at its end; for field names, types and requiredness the specification is ' +
-      'the contract. `bemap_try_request` checks a body against ' +
+      "(`bemap_read_guide`) are BeMap's hand-written documentation, served as text; for field names, types " +
+      'and requiredness the specification is the contract. `bemap_try_request` checks a body against ' +
       'the specification and then sends it, which is the only proof of what the service does. ' +
+      'Before writing code that calls BeMap, load the `benomad-bemap-api` skill when it is installed: it holds ' +
+      'what the specification cannot show — which geocoder to send, the units, the traps measured on the service. ' +
       "Maps: BeNomad's map by default — BeNomad Tiles or BeMap's WMS; another provider's map (Google, " +
       'OpenStreetMap, Mapbox…) only when the user chooses it, never as a default or a placeholder. Call ' +
       '`bemap_map_setup` before writing map code, on any platform — it asks the user which BeMap, which map and ' +
@@ -248,8 +298,8 @@ const server = new McpServer(
       'ask the user to paste them into the conversation. `env: "own"` is a BeMap installation of the ' +
       "customer's own, configured in this server with BEMAP_BASE_URL; it has no BeNomad Tiles — BeNomad " +
       "delivers BeMap alone — so its map is BeMap's WMS.",
-  }
-);
+  },
+];
 
 /* ---------------------------------------------------------------- catalogue */
 
@@ -284,7 +334,7 @@ server.registerTool(
   {
     title: 'What this server describes',
     description:
-      'Which BeMap release the snapshot describes, which source commit it was built from, how complete it ' +
+      'Which BeMap release the snapshot describes, how complete it ' +
       'is and how old — and, with `checkLive`, which release an environment actually runs. Use it when a ' +
       'field seems to be missing, or before trusting the snapshot for a specific environment.',
     inputSchema: strict({
@@ -293,7 +343,7 @@ server.registerTool(
     }),
     annotations: { readOnlyHint: true, openWorldHint: true },
   },
-  async ({ checkLive = false, env }, extra) =>
+  async ({ checkLive = false, env }, ctx) =>
     guard(async () => {
       /* The one tool that must answer when the snapshot is gone: every other
          tool failing is the symptom, and a diagnostic that fails the same way
@@ -315,7 +365,6 @@ server.registerTool(
       }
       const { manifest } = snapshot;
       const spec = manifest.specification ?? {};
-      const source = manifest.source ?? {};
       const e = manifest.enrichment ?? {};
       const ageDays = Math.floor((Date.now() - Date.parse(manifest.generatedAt)) / 86_400_000);
       const families = snapshot.guides.reduce((acc, guide) => ({ ...acc, [guide.family]: (acc[guide.family] ?? 0) + 1 }), {});
@@ -334,8 +383,8 @@ server.registerTool(
         settingsProblem() ? `- ⚠️ **Settings:** ${settingsProblem()}` : null,
         unencrypted(setting('BEMAP_BASE_URL'))
           ? setting('BEMAP_ALLOW_INSECURE_HTTP') === '1'
-            ? `- ⚠️ **\`${setting('BEMAP_BASE_URL')}\` is plain HTTP**, and BEMAP_ALLOW_INSECURE_HTTP=1 sends the account to it unencrypted. Use its \`https://\` address if it has one.`
-            : `- ⚠️ **\`${setting('BEMAP_BASE_URL')}\` is plain HTTP:** no live call is sent to it, since the account would travel unencrypted. Use its \`https://\` address, or set BEMAP_ALLOW_INSECURE_HTTP=1 for a network you trust.`
+            ? `- ⚠️ **\`${shownAddress(setting('BEMAP_BASE_URL'))}\` is plain HTTP**, and BEMAP_ALLOW_INSECURE_HTTP=1 sends the account to it unencrypted. Use its \`https://\` address if it has one.`
+            : `- ⚠️ **\`${shownAddress(setting('BEMAP_BASE_URL'))}\` is plain HTTP:** no live call is sent to it, since the account would travel unencrypted. Use its \`https://\` address, or set BEMAP_ALLOW_INSECURE_HTTP=1 for a network you trust.`
           : null,
         !hasAccount()
           ? "- Account: **none set** — nothing can be sent to BeMap. Live calls (`bemap_try_request`, the live checks, the map's live " +
@@ -346,12 +395,11 @@ server.registerTool(
         `- Describes: **${spec.title ?? 'BeMap'} ${spec.version ?? 'unknown'}** — ${spec.operations} operations, ${spec.schemas} schemas`,
         /* Another platform the build merged from its own specification (BeNomad Tiles). */
         ...(manifest.platforms ?? []).map(
-          (platform) => `- Also: **${platform.title} ${platform.version ?? ''}** — ${platform.operations} operations, from its own specification${platform.commit ? ` (\`${platform.ref}\` = \`${String(platform.commit).slice(0, 10)}\`)` : ''}`
+          (platform) => `- Also: **${platform.title} ${platform.version ?? ''}** — ${platform.operations} operations, from its own specification`
         ),
-        /SNAPSHOT/i.test(spec.version ?? '')
+        spec.prerelease || /SNAPSHOT/i.test(spec.version ?? '')
           ? '- ⚠️ **A pre-release specification.** `checkLive` names the release an environment runs; on one older than this, a field added since is ignored in silence — send an invalid value in it: a `400` shows it is read.'
           : null,
-        source.commit ? `- Built from: \`${source.repo}\` at \`${source.ref}\` = \`${source.commit.slice(0, 10)}\` (${String(source.committedAt).slice(0, 10)})` : null,
         `- Snapshot: built **${manifest.generatedAt}** (${ageDays} day(s) ago)`,
         e.enumValues
           ? `- Enum values explained: **${e.enumValuesDescribed} of ${e.enumValues}** (${((100 * e.enumValuesDescribed) / e.enumValues).toFixed(1)}%) — ` +
@@ -363,9 +411,7 @@ server.registerTool(
           ? `- Limits: ${manifest.environmentProfile.limits.length} recorded from **${manifest.environmentProfile.environment}** — see \`bemap_limits\``
           : '- Limits: not recorded in this snapshot — `bemap_limits` with `live: true` reads them from an environment',
         `- Server: **bemap-docs ${SERVER_VERSION}** on Node ${process.version}` +
-          (manifest.build
-            ? ` — build ${manifest.build.number}, commit \`${manifest.build.commit}\`${manifest.build.uncommitted ? ' with changes not yet committed' : ''}`
-            : ''),
+          (manifest.build ? ` — build ${manifest.build.number}` : ''),
         ...shippedSkills().map(
           (skill) =>
             `- Companion skill shipped here: **${skill.name} v${skill.version}**. If the copy you were taught announces a ` +
@@ -402,7 +448,7 @@ server.registerTool(
         } else {
           lines.push(`- Target: ${client.baseUrl}`);
           try {
-            const live = await client.serverVersion({ signal: extra?.signal });
+            const live = await client.serverVersion({ signal: ctx.mcpReq.signal });
             lines.push(`- Runs: **bgis ${live.version ?? 'unknown'}**${live.builtAt ? ` (built ${live.builtAt})` : ''}`);
             if (spec.version && live.version && spec.version !== live.version) {
               const { order } = compareBgisVersions(spec.version, live.version);
@@ -442,7 +488,7 @@ server.registerTool(
     }),
     annotations: { readOnlyHint: true, openWorldHint: true },
   },
-  async ({ service, live = false, env }, extra) =>
+  async ({ service, live = false, env }, ctx) =>
     guard(async () => {
       const { manifest } = loadSnapshot();
       const recorded = manifest.environmentProfile;
@@ -457,7 +503,7 @@ server.registerTool(
         if (!client.hasCredentials()) {
           throw new BemapAuthError('A live limits check needs BEMAP_USER and BEMAP_KEY. Without `live`, the recorded values are used.', 'missing');
         }
-        profile = await client.geoServerInfo({ signal: extra?.signal });
+        profile = await client.geoServerInfo({ signal: ctx.mcpReq.signal });
         from = `live from ${client.baseUrl}, ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`;
       }
       if (!profile) {
@@ -656,7 +702,7 @@ server.registerTool(
     title: 'Read a BeMap guide',
     description:
       "BeMap's documentation pages — tutorials, worked examples, the JavaScript and Flutter SDKs, WMS, " +
-      'BeNomad Tiles — served as text; a tutorial BeNomad corrected or added says so at its end. ' +
+      'BeNomad Tiles — served as text. ' +
       'Accepts a guide id, a title or words; with no guide, lists what exists. ' +
       'Use it for how and why; use `bemap_get_operation` for the exact contract, which wins where they differ.',
     inputSchema: strict({
@@ -684,7 +730,7 @@ server.registerTool(
           }
           out.push(`- \`${entry.id}\` — ${entry.title}`);
         }
-        return text(truncate(out.join('\n'), MAX_RESPONSE_CHARS, 'Pass `family` to list one family.'));
+        return sourced(truncate(out.join('\n'), MAX_RESPONSE_CHARS, 'Pass `family` to list one family.'));
       }
 
       const { match, candidates } = findGuide(guide.replace(/^guide:/, ''));
@@ -699,8 +745,6 @@ server.registerTool(
       if (part > parts) return failure(`\`${match.id}\` has ${parts} part(s).`);
       const slice = pieces[part - 1];
       const named = schemasNamedIn(raw);
-      const tutorials = snapshot.manifest.guides?.tutorials ?? {};
-      const ours = new Set([...(tutorials.corrected ?? []), ...(tutorials.added ?? [])]);
       const out = [
         `# ${match.title}`,
         '',
@@ -715,12 +759,7 @@ server.registerTool(
         named.length ? `Schemas this guide refers to: ${named.map((name) => `\`${name}\``).join(', ')} — \`bemap_get_schema\` for the contract.` : null,
         /\]\(guide:|href="guide:/.test(slice) ? 'A link written `guide:<id>` is another guide: read it with `bemap_read_guide`.' : null,
         /!\[[^\]]*\]\((?!https?:)/.test(slice) ? 'The images this part shows are not in the snapshot: only their captions are.' : null,
-        /* The tutorials BeNomad corrected or added, as the build recorded them
-           (scripts/tutorials.js): their text is BeNomad's, and where it says the
-           specification's own text is wrong, it gives the measurement. */
-        ours.has(match.id)
-          ? "_BeNomad's copy of this tutorial, as its last line says. For field names, types and requiredness the specification is the contract (`bemap_get_operation`, `bemap_get_schema`); where this page says the specification's text is wrong, it gives the measurement — confirm with `bemap_try_request`._"
-          : "_A hand-written guide, served as BeMap wrote it. For field names, types and requiredness the specification is the contract (`bemap_get_operation`, `bemap_get_schema`); where they disagree, trust the specification and confirm with `bemap_try_request`._",
+        "_A hand-written guide, served as BeMap wrote it. For field names, types and requiredness the specification is the contract (`bemap_get_operation`, `bemap_get_schema`); where they disagree, trust the specification and confirm with `bemap_try_request`._",
       ].filter((line) => line !== null);
       return sourced(truncate(out.join('\n'), MAX_RESPONSE_CHARS));
     })
@@ -757,6 +796,18 @@ const MAP_SOURCES = mapSources();
 
 /** How long the user may take over the questions before the tool stops waiting, in milliseconds. */
 const QUESTION_TIMEOUT_MS = 10 * 60_000;
+
+/**
+ * Seals what the user already answered into a 2026-07-28 `requestState`: each
+ * round of questions carries only its own answers, so the second form (an own
+ * installation's address) lost the first. The key lives as long as the process,
+ * the one that serves every round of a stdio connection. An hour, not the
+ * 2025 form's ten minutes, and it holds only the user's own choices. A state
+ * that fails to verify — past its hour, or sealed before a restart — reads as
+ * no answers (`requestState.verify`), so the forms are asked again instead of
+ * a protocol error.
+ */
+const ANSWERS = createRequestStateCodec({ key: randomBytes(32), ttlSeconds: 3600 });
 
 /** Whether this server holds an account for live calls — not whether it is valid. */
 const hasAccount = () => Boolean(setting('BEMAP_USER') && setting('BEMAP_KEY'));
@@ -820,19 +871,45 @@ function unsendable(env, bemap) {
 /**
  * Ask the user through the client, when it can show a form.
  *
+ * A 2025 client is sent the form and the call waits for the answer. A
+ * 2026-07-28 client has no request from server to client: the call returns
+ * the form as `input_required` and the client calls again with the answer,
+ * read here under `key` and checked against the form as a 2025 answer is.
+ *
+ * @param {string} key - Which form, so its answer is found on the next call.
  * @param {string} message - What the form is for.
  * @param {object} requestedSchema - A flat object of primitive fields.
- * @param {object} extra - The tool call's context, so the form is tied to it.
- * @returns {Promise<{action: 'accept'|'decline'|'cancel'|'unsupported', content?: object}>}
+ * @param {object} ctx - The tool call's context, so the form is tied to it.
+ * @returns {Promise<{action: 'accept'|'decline'|'cancel'|'unsupported'|'ask', content?: object, result?: object}>}
  *   `unsupported` when the client cannot show a form, or the form failed or
  *   timed out: the questions are then handed to the model to ask instead.
+ *   `ask`: return `result`, the form for a 2026-07-28 client.
  */
-async function ask(message, requestedSchema, extra) {
-  if (!server.server.getClientCapabilities()?.elicitation?.form) return { action: 'unsupported' };
+async function ask(key, message, requestedSchema, ctx) {
+  const envelope = ctx.mcpReq.envelope;
+  if (envelope?.[PROTOCOL_VERSION_META_KEY] !== undefined) {
+    const sealed = ctx.mcpReq.requestState() ?? {};
+    const { [SEALED_AT]: sealedAt, ...kept } = sealed;
+    const answers = { ...(sealedAt === consentChanges ? kept : {}), ...ctx.mcpReq.inputResponses };
+    const answer = inputResponse(answers, key);
+    if (answer.kind === 'elicit') {
+      if (answer.action !== 'accept') return { action: answer.action };
+      const content = acceptedContent(answers, key, fromJsonSchema(requestedSchema));
+      return content ? { action: 'accept', content } : { action: 'unsupported' };
+    }
+    /* A bare `elicitation: {}` is a form, as in 2025. */
+    const elicitation = envelope[CLIENT_CAPABILITIES_META_KEY]?.elicitation;
+    if (!elicitation || (!elicitation.form && elicitation.url)) return { action: 'unsupported' };
+    const asked = { [key]: inputRequired.elicit({ mode: 'form', message, requestedSchema }) };
+    return {
+      action: 'ask',
+      result: inputRequired({ inputRequests: asked, ...(Object.keys(answers).length ? { requestState: await ANSWERS.mint({ ...answers, [SEALED_AT]: consentChanges }) } : {}) }),
+    };
+  }
   try {
-    return await server.server.elicitInput(
+    return await ctx.mcpReq.elicitInput(
       { mode: 'form', message, requestedSchema },
-      { timeout: QUESTION_TIMEOUT_MS, relatedRequestId: extra?.requestId, signal: extra?.signal }
+      { timeout: QUESTION_TIMEOUT_MS, relatedRequestId: ctx.mcpReq.id, signal: ctx.mcpReq.signal }
     );
   } catch {
     return { action: 'unsupported' };
@@ -1071,7 +1148,7 @@ async function renderMapSetup({ env, bemap, tiles, sources, live, answered, from
     ? "not possible — no BeMap account is set in this server. The user adds their account and key to its settings (the extension's settings in Claude Desktop, the server's `env` elsewhere) and restarts it, never in the conversation; until then check each call with `validateOnly: true`"
     : !live
     ? answered
-      ? 'without an account, as the user chose — check each call with `bemap_try_request` and `validateOnly: true`; nothing is sent'
+      ? 'without an account, as the user chose — check each call with `bemap_try_request` and `validateOnly: true`; nothing is sent. A restart of this server forgets this choice'
       : 'not asked — check each call with `bemap_try_request` and `validateOnly: true` until the user says otherwise'
     : !trusted(bemap)
       ? "not possible yet — this installation is not configured in this server, so no account can be sent to it. Add `BEMAP_BASE_URL` and an account of that installation to the server's configuration and restart it; until then check each call with `validateOnly: true`"
@@ -1130,10 +1207,27 @@ async function renderMapSetup({ env, bemap, tiles, sources, live, answered, from
       '## How the application signs in to the map — on any platform',
       '',
       `1. \`POST ${tiles}/api/login\` with HTTP Basic — the same BeMap account and API key as the REST calls — returns \`{ token }\`, valid one hour.`,
-      `2. \`GET ${tiles}/api/maps\` with the token names the default style, a path on this host; fetch it from there.`,
-      `3. Every URL inside the style — each source's \`tiles\` or \`url\`, \`glyphs\`, \`sprite\` — may be relative to \`${tiles}\`: make each absolute on it and send the token with each request — the \`X-Session-Token\` header (MapLibre: \`transformRequest\`) or \`?token=\` — before handing the style to the map, which resolves none of them. Sign in again, and set the style again, before the hour is up.`,
+      `2. \`GET ${tiles}/api/maps\` with the token names the default style, a path on this host; fetch \`${tiles}/\` + that path, adding nothing.`,
+      `3. Every URL inside the style — each source's \`tiles\` or \`url\`, \`glyphs\`, \`sprite\` — may be relative to \`${tiles}\`: make each absolute on it before handing the style to the map, which resolves none of them. Join the strings (\`${tiles}\` + a path that starts with \`/\`), never \`new URL(path, host).href\`: it turns \`{fontstack}\`, \`{range}\` and \`{z}\` into \`%7B…%7D\`, and MapLibre refuses the style ("glyphs url must include a {range} token"). Send the token in the \`X-Session-Token\` header (MapLibre: \`transformRequest\` for the style, glyphs, sprite and z/x/y tiles; a PMTiles archive takes it in \`FetchSource\`, below) — \`?token=\` only where a header cannot be set — and only to a URL whose \`new URL(url).origin\` is \`${tiles}\`: another origin never receives it. The Basic login goes only to the tiles or the BeMap origin, the same way: compare \`new URL(u).origin\`, never \`startsWith\`. To renew, sign in again before the hour is up and keep the new token where \`transformRequest\` reads it, and give a PMTiles source its new header with \`setHeaders\`: the next requests use it, with no \`setStyle\`.`,
       '',
-      `In JavaScript, BeMap's SDK does all three: \`new bemap.Context({ host: '${bare(bemap ?? '')}', tilesHost: '${bare(tiles)}', secure: true, login, password })\` — host names without a scheme; without \`secure: true\` it calls them over plain HTTP.`,
+      'MapLibre with a PMTiles source (`pmtiles` 4.x, `maplibre-gl` 4 or later):',
+      '',
+      '```js',
+      `// Vector tiles in a PMTiles archive: the header goes in FetchSource, which pmtiles uses for its range requests`,
+      `// (transformRequest does not see them). token: step 1; archive: the style source's url, without pmtiles://.`,
+      `const TILES = '${tiles}';`,
+      `const url = new URL(archive, TILES); // safe here: an archive path has no {…} template`,
+      `if (url.origin !== new URL(TILES).origin) throw new Error('not the tiles host');`,
+      `const source = new pmtiles.FetchSource(url.href, new Headers({ 'X-Session-Token': token }));`,
+      `const protocol = new pmtiles.Protocol();`,
+      `protocol.add(new pmtiles.PMTiles(source));`,
+      `maplibregl.addProtocol('pmtiles', protocol.tilev4);`,
+      `// the style's source: { type: 'vector', url: 'pmtiles://' + url.href }`,
+      `// renewal, before the hour is up — no setStyle:`,
+      `source.setHeaders(new Headers({ 'X-Session-Token': newToken }));`,
+      '```',
+      '',
+      `In JavaScript, BeMap's SDK does all three: \`new bemap.Context({ host: '${bare(bemap ?? '')}', tilesHost: '${bare(tiles)}', secure: true, login, password })\` — host names without a scheme; without \`secure: true\` it calls them over plain HTTP. It gets \`login\` and \`password\` only on a server, behind the application's own proxy, or in a local test — never in a page published to a browser.`,
       '',
       "_Where a guide's style handling differs from these steps, BeNomad Tiles' own specification settles it: `bemap_get_operation` gives each of its operations — `POST /api/login`, `GET /api/maps`, the tiles, styles and glyphs — with its hosts and its sign-in._",
       ''
@@ -1178,7 +1272,7 @@ async function renderMapSetup({ env, bemap, tiles, sources, live, answered, from
     '',
     '## The account in a browser',
     '',
-    'In a page that runs in a browser, the account and key — `login` / `password`, a Basic header, `appid` / `appcode` — can be read by anyone with the browser\'s developer tools: fine for a local test, never for a published page. BeMap\'s guides describe how to keep them on your own server (`bemap_search` "proxy").'
+    'In a page that runs in a browser, the account and key — `login` / `password`, a Basic header, `appid` / `appcode` — can be read by anyone with the browser\'s developer tools: a page that runs in a browser never holds the account. A token the page must hold stays in memory only — never in `localStorage` or `sessionStorage` — or the application goes through its own proxy. BeMap\'s guides describe how to keep them on your own server (`bemap_search` "proxy").'
   );
 
   out.push(
@@ -1191,7 +1285,13 @@ async function renderMapSetup({ env, bemap, tiles, sources, live, answered, from
     needsTiles && tiles && !another
       ? '- its BeNomad Tiles sign-in and style follow the steps above — `bemap_try_request` does not call BeNomad Tiles;'
       : null,
-    another ? "- and its map is the provider's the user chose, with BeMap's results drawn on it." : "- and its map is BeNomad's."
+    '- no account or key in the source of a page that runs in a browser;',
+    '- errors are shown, never hidden;',
+    '- inputs frozen at click, buttons disabled while a request runs;',
+    '- inputs at 0 or empty are handled;',
+    '- CDN scripts with a fixed version and SRI — jsDelivr\'s data API, on host `data.jsdelivr.com`, lists each file\'s hash at `/v1/packages/npm/<package>@<version>?structure=flat`; then `integrity="sha256-<hash>" crossorigin="anonymous"`;',
+    '- a limited number of requests in parallel;',
+    another ? "- its map is the provider's the user chose, with BeMap's results drawn on it." : "- its map is BeNomad's."
   );
   return out.filter((line) => line !== null).join('\n');
 }
@@ -1221,14 +1321,14 @@ server.registerTool(
     }),
     annotations: { readOnlyHint: true, openWorldHint: true },
   },
-  async ({ env, bemapHost, map, live }, extra) =>
+  async ({ env, bemapHost, map, live }, ctx) =>
     guard(async () => {
       const snapshot = loadSnapshot();
       if (MAP_SOURCES.length === 0) return failure('This snapshot names no map, so it is incomplete: reinstall the server.');
       /* The user's "no" binds before anything can return: an address the tool
          refused below used to drop it, and the next request went out with the
          account. */
-      if (typeof live === 'boolean') liveConsent = live;
+      if (typeof live === 'boolean') setConsent(live);
       if (bemapHost !== undefined && !typedHost(bemapHost)) {
         return failure(`\`bemapHost\` "${echo(bemapHost)}" is not a web address: pass one such as "https://bemap.example.com".`);
       }
@@ -1259,7 +1359,7 @@ server.registerTool(
          second form that failed) dropped a "no" and the next request went out
          with the account. */
       const bind = () => {
-        if (typeof choice.live === 'boolean' && !noAccount) liveConsent = choice.live;
+        if (typeof choice.live === 'boolean' && !noAccount) setConsent(choice.live);
       };
       bind();
       /* Said wherever the answer is — above the questions too: a user whose
@@ -1270,10 +1370,11 @@ server.registerTool(
       let answered = true;
       const open = ['env', 'map', 'live'].filter((key) => choice[key] === undefined);
       if (open.length) {
-        const reply = await ask('Setting up the map for your application.', questionForm(open), extra);
+        const reply = await ask('setup', 'Setting up the map for your application.', questionForm(open), ctx);
         /* A call the client cancelled applies nothing, even an answer that
            arrives afterwards: the model never saw it. */
-        if (extra?.signal?.aborted) return failure('The call was cancelled before the questions were answered: nothing was applied.');
+        if (ctx.mcpReq.signal?.aborted) return failure('The call was cancelled before the questions were answered: nothing was applied.');
+        if (reply.action === 'ask') return reply.result;
         if (reply.action === 'unsupported') {
           const ownUnknown = choice.env === OWN && !hosts.bemap && !environmentHosts().some((host) => host.env === OWN);
           return text(note + questionsText(ownUnknown ? [...open, 'own'] : open, { noAccount }));
@@ -1296,8 +1397,9 @@ server.registerTool(
         if (!hosts.bemap && known) {
           hosts = { bemap: known.bemap, tiles: null };
         } else if (!hosts.bemap && answered) {
-          const reply = await ask('Your own BeMap installation: where is it?', ownForm(), extra);
-          if (extra?.signal?.aborted) return failure('The call was cancelled before the questions were answered: nothing else was applied.');
+          const reply = await ask('own', 'Your own BeMap installation: where is it?', ownForm(), ctx);
+          if (ctx.mcpReq.signal?.aborted) return failure('The call was cancelled before the questions were answered: nothing else was applied.');
+          if (reply.action === 'ask') return reply.result;
           if (reply.action === 'unsupported') return text(note + questionsText(['own'], { noAccount }));
           if (reply.action === 'accept') {
             const given = reply.content?.bemapHost;
@@ -1311,7 +1413,7 @@ server.registerTool(
 
       const chosen = MAP_SOURCES.filter((source) => source.id === choice.map);
       const body = await renderMapSetup(
-        { env: name, ...hosts, sources: chosen.length ? chosen : MAP_SOURCES, live: choice.live === true, answered, fromSettings, noAccount, signal: extra?.signal },
+        { env: name, ...hosts, sources: chosen.length ? chosen : MAP_SOURCES, live: choice.live === true, answered, fromSettings, noAccount, signal: ctx.mcpReq.signal },
         snapshot
       );
       return sourced(truncate(note + body, MAX_RESPONSE_CHARS));
@@ -1404,7 +1506,7 @@ server.registerTool(
     }),
     annotations: { readOnlyHint: false, openWorldHint: true, idempotentHint: false },
   },
-  async ({ operation, path, query, body, method, env, validateOnly = false, maxChars = 8000 }, extra) =>
+  async ({ operation, path, query, body, method, env, validateOnly = false, maxChars = 8000 }, ctx) =>
     guard(async () => {
       const snapshot = loadSnapshot();
       const hasBody = body !== undefined && body !== '';
@@ -1604,7 +1706,7 @@ server.registerTool(
       const response = await client.request(endpoint, {
         method: verb,
         body: hasBody ? body : undefined,
-        signal: extra?.signal,
+        signal: ctx.mcpReq.signal,
         headers: { authorization: `Basic ${auth}`, ...(hasBody ? { 'content-type': 'application/json' } : {}) },
       });
       const elapsed = Date.now() - started;
@@ -1714,16 +1816,9 @@ server.registerTool(
 /* --------------------------------------------------------------------- boot */
 
 async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  /* MCP makes `arguments` optional in tools/call, and the SDK hands a missing
-     one to the input schema, which refused it — bemap_status included, the
-     one tool meant to answer when everything else fails. */
-  const deliver = transport.onmessage;
-  transport.onmessage = (message, extra) => {
-    if (message?.method === 'tools/call' && message.params && message.params.arguments === undefined) message.params.arguments = {};
-    deliver?.(message, extra);
-  };
+  /* serveStdio answers a 2026-07-28 client (server/discover) and a 2025 one
+     (initialize) alike: the opening message picks the era. */
+  serveStdio(createServer, { onerror: (error) => console.error(`bemap-docs: ${error.message}`) });
   // stdout carries the protocol; diagnostics go to stderr — where MCP clients
   // write their server logs, so the release a session is using is on record.
   console.error(`bemap-docs ${SERVER_VERSION} ready (stdio) — ${DESCRIPTION}`);

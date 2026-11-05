@@ -62,7 +62,7 @@ var nearPoi = new bemap.NearPoiSearch(ctx);
 
 nearPoi.nearPoi(new bemap.NearPoiRequest({
     coordinate: new bemap.Coordinate(2.35, 48.85),
-    distance: 1500,                                       // metres
+    distance: 1000,                                       // metres, max 1000
     transportType: bemap.TransportMode.CAR,
     orderBy: bemap.NearPoiOrder.DURATION_ASC,
     enablePolyline: true

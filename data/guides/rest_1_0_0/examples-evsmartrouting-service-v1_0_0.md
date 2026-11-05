@@ -228,7 +228,7 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
         <select id="vehicle" title="Select your vehicle model" class="form-control"></select>
       </p>
       <p>
-        <span class="fas fa-suitcase"></span> <span id="payloadValue"></span> kg of extra payload (consumables or passengers weight for example).
+        <span class="fas fa-suitcase"></span> <span id="payloadValue"></span> kg of extra payload (for example, consumables or passengers' weight).
         <div id="payloadSlider"></div>
       </p>
       <p>

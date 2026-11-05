@@ -1,5 +1,5 @@
 # Near POI
-Find POI around a coordinate, limited by distance of travel from coordinate to POI.
+Finds POIs around a coordinate, within a maximum travel distance from that coordinate.
 
 ## Sample
 For more details see the documentation API of [Near POI](index.html##subpage-rest_1_0_0-nearpoi-service.md).

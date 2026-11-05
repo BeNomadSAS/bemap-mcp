@@ -1,125 +1,37 @@
 {
   "format": 2,
-  "generatedAt": "2026-09-30T07:01:45.959Z",
-  "generator": "bemap-mcp 0.0.1-dev.134",
+  "generatedAt": "2026-11-05T15:23:15.037Z",
+  "generator": "bemap-mcp 0.0.1-dev.224",
   "build": {
-    "number": 134,
-    "commit": "855655d1",
-    "uncommitted": false
+    "number": 224
   },
   "specification": {
-    "origin": "https://bemap-dev.benomad.org/bgis/service/api-docs",
-    "servedFrom": "bemap-dev.benomad.org",
-    "tlsInsecure": true,
-    "sha256": "63eea7c61e37892bc000e584e7a68bcdef807f9b0e1ae0ddad6d9d08a879b973",
-    "openapi": "3.1.0",
     "title": "BeNomad BeMap Service REST API",
-    "version": "4.2.0-SNAPSHOT",
+    "version": "4.2.0",
+    "openapi": "3.1.0",
     "basePath": "/bgis/service",
     "operations": 82,
-    "schemas": 226
-  },
-  "source": {
-    "repo": "bemap",
-    "fetched": true,
-    "ref": "origin/dev",
-    "commit": "13e3ffb44b08f1a26172c1f4b4c6d877d979d840",
-    "committedAt": "2026-09-29T14:48:03+02:00"
+    "schemas": 226,
+    "sha256": "3354f4ac6a8bb129590b49ead0739a95edf3b327842a3311882cd96e1d5435fb",
+    "prerelease": true
   },
   "enrichment": {
-    "enumSites": 153,
+    "enumSites": 152,
     "enumsFromSource": 0,
-    "enumsFromSpecification": 137,
-    "enumValues": 1706,
-    "enumValuesDescribed": 1466,
+    "enumsFromSpecification": 136,
+    "enumValues": 1703,
+    "enumValuesDescribed": 1463,
     "ambiguousEnums": 0,
     "operationsWithRole": 44
   },
   "guides": {
-    "sets": [
-      {
-        "family": null,
-        "repo": "bemap",
-        "fetched": true,
-        "ref": "origin/dev",
-        "commit": "13e3ffb44b08f1a26172c1f4b4c6d877d979d840",
-        "committedAt": "2026-09-29T14:48:03+02:00",
-        "pages": 257
-      }
-    ],
-    "count": 257,
-    "tutorials": {
-      "replaced": [
-        "rest_2_0_0/tutorials-evtrip-first_trip-service-v2_0_0.md",
-        "rest_2_0_0/tutorials-evtrip-conditions-service-v2_0_0.md",
-        "rest_2_0_0/tutorials-evtrip-truck-service-v2_0_0.md",
-        "rest_1_0_0/tutorials-evtrip-service-v1_0_0-first_trip.md",
-        "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-first_request.md",
-        "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-options.md",
-        "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-parameters.md",
-        "rest_1_0_0/tutorials-chargingcost_from_charging_station_tariffs-v1_0_0.md",
-        "chargingstation-filter-v1.md",
-        "chargingstation-filter-v2.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-introduction.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-how_to_send_a_routing_request.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-criteria.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-modes.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-events.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-optimized.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-vehicleprofile.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-first_request.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-first_request_with_csv.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-gps_destinations.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-options.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-parameters.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-vehicleprofile.md",
-        "tutorials-mapping-wms-1_3_0-satellite.md"
-      ],
-      "corrected": [
-        "rest_2_0_0/tutorials-evtrip-first_trip-service-v2_0_0.md",
-        "rest_2_0_0/tutorials-evtrip-conditions-service-v2_0_0.md",
-        "rest_2_0_0/tutorials-evtrip-truck-service-v2_0_0.md",
-        "rest_1_0_0/tutorials-evtrip-service-v1_0_0-first_trip.md",
-        "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-first_request.md",
-        "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-options.md",
-        "rest_1_0_0/tutorials-chargingstation-service-v1_0_0-parameters.md",
-        "rest_1_0_0/tutorials-chargingcost_from_charging_station_tariffs-v1_0_0.md",
-        "chargingstation-filter-v1.md",
-        "chargingstation-filter-v2.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-introduction.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-how_to_send_a_routing_request.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-criteria.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-modes.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-events.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-optimized.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-vehicleprofile.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-first_request.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-first_request_with_csv.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-gps_destinations.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-options.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-parameters.md",
-        "rest_1_0_0/tutorials-traceroute-service-v1_0_0-vehicleprofile.md",
-        "tutorials-mapping-wms-1_3_0-satellite.md"
-      ],
-      "added": [
-        "rest_1_0_0/tutorials-geocoding-service-v1_0_0-parameters.md",
-        "rest_1_0_0/tutorials-autocompletegeocoding-service-v1_0_0-parameters.md",
-        "rest_1_0_0/tutorials-reversegeocoding-service-v1_0_0-parameters.md",
-        "rest_1_0_0/tutorials-reversegeocoding-service-v1_0_0-options.md",
-        "rest_1_0_0/tutorials-routing-service-v1_0_0-co2.md",
-        "rest_2_0_0/tutorials-evtrip-csfs-service-v2_0_0.md"
-      ]
-    }
+    "count": 257
   },
   "platforms": [
     {
       "family": "maptiles",
       "title": "BeNomad Tiles API",
       "version": "1.0.0",
-      "repo": "mptiles-proxy-cloudflare-worker",
-      "ref": "origin/dev",
-      "commit": "1ac5a51410f2902855b5d31deeb5eab079440144",
-      "file": "openapi.json",
       "operations": 11
     }
   ],
@@ -127,21 +39,20 @@
     "undescribedEnums": 16,
     "partialEnums": 0,
     "ambiguousEnums": 0,
-    "enumDisagreements": 2,
+    "enumDisagreements": 1,
     "noDescription": 7,
     "numberedIds": 30,
     "pathAliases": 4,
     "versions": 2,
-    "sharedSummaries": 12,
-    "undocumentedProperties": 86,
+    "sharedSummaries": 10,
+    "undocumentedProperties": 87,
     "untypedProperties": 1,
     "noRequired": 10,
     "rolesMissing": 38,
     "tagIssues": 0,
     "hidden": 2,
     "aliases": 28,
-    "byteNumbers": 5,
-    "total": 243
+    "total": 236
   },
   "maps": {
     "sources": [
@@ -450,7 +361,7 @@
   },
   "environmentProfile": {
     "environment": "prod",
-    "capturedAt": "2026-09-30T07:01:45.777Z",
+    "capturedAt": "2026-11-05T15:23:14.771Z",
     "cartoRelease": "Here Maps 2026.2",
     "geoservers": [
       "addok",

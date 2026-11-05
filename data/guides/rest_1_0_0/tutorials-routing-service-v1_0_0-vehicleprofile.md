@@ -161,11 +161,11 @@ On this short city trip, the limits do not change the route: length and duration
 Enable energy consumption estimation and EV-specific routing by defining physical, environmental, and battery-related parameters of the vehicle.
 **💡 What it does**
 
-Provides detailed energy profile for the vehicle to allow:
+Provides a detailed energy profile for the vehicle to allow:
 
 - Estimating battery usage during routing
 - Predicting recharging needs
-- Applying realistic physical constraints (mass, aerodynamism, etc.)
+- Applying realistic physical constraints (mass, aerodynamics, etc.)
 - Simulating driving behaviors and conditions (temperature, payload, regen braking...)
 **🔧 How to enable**
 
@@ -620,7 +620,7 @@ The transportation mode affects:
 
 If omitted, the default mode is:
 - `CAR` (for standard routing)
-- none for the Traceroute service: `transportMode` is required there. Without it, Traceroute answers `400 MISSING_PARAMETER`, whose message is a Java NullPointerException; the `EMERGENCY` default the specification states does not apply.
+- none for the TraceRoute service: `transportMode` is required there. Without it, TraceRoute answers `400 MISSING_PARAMETER`, whose message is a Java NullPointerException; the `EMERGENCY` default the specification states does not apply.
 
 🔧 **How to enable**
 
@@ -700,7 +700,3 @@ Include the transportMode field in your routingVehicleProfile object:
   ]
 }
 ```
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

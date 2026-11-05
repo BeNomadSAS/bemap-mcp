@@ -33,7 +33,7 @@ Each box of the diagram is one call, and each arrow is data you carry from one c
 
 The result is an **estimation**: the charging time, the energy delivered, and the cost before and after taxes.
 
-💡 Nothing is looked up twice. Steps 1 and 2 are the ones that talk to the charging network; step 4 only computes, from the values you hand over.
+💡 Nothing is looked up twice. Steps 1 and 2 are the ones that talk to the charging network; the Charging Cost call only computes, from the values you hand over.
 
 All the requests below are sent with the HTTP method `POST` and the header `Content-Type: application/json`.
 See the [authentication page](index.html#page-authentication.md) for the login and password process.
@@ -426,7 +426,7 @@ When `cur` differs from `charges[].currency`, both amounts are converted with th
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | `Connector type ID is not found.`          | `cnnTypeId` is not a BeMap connector type id. Take it from `connectorTypes[].id`.                       |
 | `INVALID_ARGUMENT`, `Invalid request`      | A text value in a number field, such as an `operatorId` (`combo-ccs-eu_2`) sent as `cnnTypeId`.         |
-| `chargingTime` far longer than expected    | `cnnTypeId` was filled with a numeric `operatorId` (some operators use `1`, `2`…) instead of `connectorTypes[].id`. The service does not check `cnnTypeId` against `currentType` and `power`: it prices the charge on that connector type and answers `200`. In the example of step 6, `1` instead of `38` gives 20727 s instead of 1765 s, and 107.09 € instead of 18.67 €, the time-based item then applying. |
+| `chargingTime` far longer than expected    | `cnnTypeId` was filled with a numeric `operatorId` (some operators use `1`, `2`…) instead of `connectorTypes[].id`. The service does not check `cnnTypeId` against `currentType` and `power`: it prices the charge on that connector type and answers `200`. In the example of step 6, `1` instead of `38` gives 20727 s instead of 1765 s, and 107.09 € instead of 18.67 €, because the time-based item then applies. |
 | `Vehicle '…' cannot be found.`             | The vehicle key is unknown or not granted to your account.                                              |
 | `Error found in one of charge object: the to battery level must superior to the current battery level.` | `toBatLvl` is lower than `curBatLvl`. A level outside 0–100 has its own message (`…the current battery level must be superior to 0.`, `…cannot be superior to 100.`). All are sent with the code `MissingParameterServiceException`, although no parameter is missing. |
 | `Temperature is out of range, -50 to 100.` | `temperature` must be given in °C.                                                                      |
@@ -456,7 +456,3 @@ Before sending the Charging Cost request, make sure that:
 - [Charging Time service](index.html#subpage-rest_1_0_0-chargingtime-service.md) – charging duration only, without pricing
 - [Connector glossary](index.html#page-glossary-chargingstation-connectors.md) – the list of connector type ids
 - [Charging Cost example](index.html#subpage-rest_1_0_0-examples-charging-cost-service-v1_0_0.md) – run a request live
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

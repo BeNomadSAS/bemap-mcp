@@ -8,7 +8,7 @@ Access an extensive Electric Vehicles database, including images, WLTP informati
 
 ## API references
 
-** Vehicles data:**
+**Vehicles data:**
 - [Get brands](index.html#subpage-rest_1_1_0-vehicle-getbrands-service-v1_1_0.md): to get the list of vehicle brands.
 - [Get motor types](index.html#subpage-rest_1_1_0-vehicle-getmotortypes-service-v1_1_0.md): to get the list of motor types.
 - [Find vehicles](index.html#subpage-rest_1_1_0-vehicle-findvehicles-service-v1_1_0.md): to find a vehicle in the database.

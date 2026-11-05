@@ -38,9 +38,8 @@ and required field against the specification before it sends anything, and
 
 **A guide's example can be wrong too.** BeMap's 22 tutorials were checked
 request by request on 29 September 2026, and every one had defects — its v2 EV
-tutorial showed a v1 body, others sent fields no class declares. This server
-serves corrected copies of them, each ending with a line that says so, until
-BeMap publishes the corrections. Run any other guide's body through
+tutorial showed a v1 body, others sent fields no class declares. BeMap
+publishes them corrected from 4.2.0. Run any guide's body through
 `bemap_try_request` with `validateOnly: true` before copying it.
 
 ### Requiredness is the specification's, and the service has the last word
@@ -89,7 +88,7 @@ someone else's map *by default* has not been built for BeNomad.
 
 Call `bemap_map_setup` before writing map code, whatever the platform — web,
 Flutter, native mobile, a desktop or GIS tool, anything that draws a map — and
-let it ask. It puts three questions to the user: **which BeMap** (a BeNomad
+let it ask. It puts up to three questions to the user: **which BeMap** (a BeNomad
 environment, or a BeMap installation of their own — `env: "own"`), **which
 map** (`tiles`, `wms`, or `external` for another provider's), and **with or
 without their BeMap account** (with: the application is tested live; without:
@@ -100,6 +99,7 @@ never asks for the account or the key, and neither should you. Then it gives:
 
 - **the host pair** — an environment's BeMap API and its BeNomad Tiles Worker
   (`mptiles-api-beta.benomad.net` with `bemap-beta.benomad.com`,
+  `mptiles-api-preprod.benomad.net` with `bemap-preprod.benomad.com`,
   `mptiles-api.benomad.net` with `bemap.benomad.com`). One BeMap account logs in
   to both; crossed, the tiles login answers `403`.
 - **the environment's real default map and style**, read live — they differ
@@ -112,12 +112,59 @@ never asks for the account or the key, and neither should you. Then it gives:
 
 Signing in to the map: `POST <tiles host>/api/login` with the same HTTP Basic
 credentials as the REST calls returns a token valid one hour. `GET /api/maps`
-names the default style, a path on the tiles host; fetch it from there. The URLs
+names the default style, a path on the tiles host that already starts with
+`styles/`: fetch `<tiles host>/` + it, adding nothing. The URLs
 inside the style — each source's `tiles`, `glyphs`, `sprite` — may be relative to
-the tiles host: make each absolute and add the token (`X-Session-Token`, or
-`?token=`) before handing the style to the map, which resolves none of them —
-left relative, the map draws nothing and reports no error. Sign in again, and
-set the style again, before the hour is up.
+the tiles host: make each absolute before handing the style to the map, which
+resolves none of them — left relative, the map draws nothing and reports no
+error. Join the strings (the tiles host + a path that starts with `/`), never
+`new URL(path, host).href`: it turns `{fontstack}`, `{range}` and `{z}` into
+`%7B…%7D`, and MapLibre refuses the style ("glyphs url must include a
+{range} token"). Send the token in the `X-Session-Token` header (MapLibre:
+`transformRequest` for the style, glyphs, sprite and z/x/y tiles; a PMTiles archive
+takes it in `FetchSource`, below), `?token=` only where a header cannot be set, and only to a
+URL whose `new URL(url).origin` is the tiles host: another origin never
+receives it. The Basic login goes only to the tiles or the BeMap origin, the
+same way: compare `new URL(u).origin`, never `startsWith`. To renew, sign in again before the hour is up and keep the new
+token where `transformRequest` reads it, and give a PMTiles source its new
+header with `setHeaders`: the next requests use it, with no `setStyle`.
+
+MapLibre with a PMTiles source (`pmtiles` 4.x, `maplibre-gl` 4 or later):
+
+```js
+// Vector tiles in a PMTiles archive: the header goes in FetchSource, which pmtiles uses for its range requests
+// (transformRequest does not see them). token: step 1; archive: the style source's url, without pmtiles://.
+const TILES = 'https://<tiles host>';
+const url = new URL(archive, TILES); // safe here: an archive path has no {…} template
+if (url.origin !== new URL(TILES).origin) throw new Error('not the tiles host');
+const source = new pmtiles.FetchSource(url.href, new Headers({ 'X-Session-Token': token }));
+const protocol = new pmtiles.Protocol();
+protocol.add(new pmtiles.PMTiles(source));
+maplibregl.addProtocol('pmtiles', protocol.tilev4);
+// the style's source: { type: 'vector', url: 'pmtiles://' + url.href }
+// renewal, before the hour is up — no setStyle:
+source.setHeaders(new Headers({ 'X-Session-Token': newToken }));
+```
+
+**A page that runs in a browser never holds the account.** The `login` /
+`password`, a Basic header or `BEMAP_USER` / `BEMAP_KEY` in a page's source can
+be read by anyone with the developer tools. The application's own server holds
+them, calls BeMap, signs in to the map, and gives the browser only the token
+(valid one hour) and the results.
+
+When a page must hold a token, it stays in memory only: never in
+`localStorage` or `sessionStorage` — or the application goes through its own
+proxy.
+
+## Reading a routing response
+
+- **`consumed` can be negative**: energy given back (regeneration), in kWh — not
+  an error, and not to be clamped to zero.
+- **For the battery left at the end of a trip, read `summary.batteryLevel`** of
+  the journey (percent), not the last event's.
+- **`usedDestinations` is the list of coordinates the service really used**
+  (raw and map-matched): check that its length is the one of the request's
+  `destinations` before trusting the route.
 
 ## Before calling an application done
 
@@ -131,7 +178,17 @@ An application built on BeMap is done when:
    and are never seen by the conversation: if they are absent, say so and ask
    the user to add `BEMAP_USER` / `BEMAP_KEY` to the server's configuration —
    never to paste them into the chat;
-3. **its map is the one the user chose** — BeNomad's, unless they chose another.
+3. **its BeNomad Tiles sign-in and style follow the steps above** —
+   `bemap_try_request` does not call BeNomad Tiles;
+4. **no account or key is in the source of a page that runs in a browser**;
+5. **errors are shown, never hidden**;
+6. **inputs are frozen at click, and buttons are disabled while a request runs**;
+7. **inputs at 0 or empty are handled**;
+8. **CDN scripts have a fixed version and SRI** — jsDelivr's data API, on
+   host `data.jsdelivr.com`, lists each file's hash at
+   `/v1/packages/npm/<package>@<version>?structure=flat`; then `integrity="sha256-<hash>" crossorigin="anonymous"`;
+9. **a limited number of requests run in parallel**;
+10. **its map is the one the user chose** — BeNomad's, unless they chose another.
 
 An application tested only against simulated responses is not done: say which
 calls were never sent.
@@ -217,11 +274,27 @@ Read the live list from `bemap_limits` rather than hard-coding one, and pick
 a back-end the operation takes: the one-line geocoders accept only some (see
 *Autocomplete geocoding* below).
 
+**Always send `geoserver` when geocoding.** Without it, `natural` and
+`autocomplete` answer `400` "This service is not configured on this server."
+on prod: there is no usable default. On those two, a French address takes
+`addok`; elsewhere `herehlp`, or `nominatim` with a bounding box —
+`boundingBox` on `natural`, `boundingbox` on autocomplete, a misspelt one
+being ignored in silence — and alone, `nominatim` puts "Lyon" in the United
+States. Structured and reverse geocoding take other geocoders: see
+*Autocomplete geocoding* below.
+
 The map data release can differ between environments too, and when it does,
 geocoding and routing results legitimately diverge for reasons that are not
 bugs. **Read the release from `bemap_limits` rather than assuming one** — it
 moves without notice, and a figure written down here would be stale by the time
 you read it.
+
+### The EV routing catalogue does not fill `motorType`
+
+`GET /evsmartrouting/vehiclemodels/list/1.0` declares `VehicleInfo.motorType`
+(`EV`, `HEV`, `PHEV`) and answers it for none of its vehicles: 1565 on prod,
+4 November 2026, all without it. Do not filter the list on it — the filter
+leaves nothing, and the vehicle picker is empty.
 
 ### Vehicle dimensions and weights use unexpected units
 
@@ -233,10 +306,11 @@ the trailer fields:
 - `weight`, `axleWeight`, `vehWeight` — **tenths of a tonne**: `35` = 3.5 t,
   `12` = 1.2 t
 
-**The documentation names that unit wrongly and the published specification
-inherits the error.** Both say "in tens of metric tons, i.e.: `12` = 1.2t" —
-which contradicts itself, since twelve tens of tonnes is 120 t. The worked
-examples are the reliable half: divide by ten, so one unit is 100 kg.
+**The specification names that unit right from 4.2.0**: "in
+tenths of metric tons". Older releases, and some guides, say "in tens of metric
+tons, i.e.: `12` = 1.2t" — which contradicts itself, since twelve tens of tonnes
+is 120 t. The worked examples are the reliable half: divide by ten, so one unit
+is 100 kg.
 
 A developer writing `weight: 3500` for a 3.5-tonne van is asking for a
 350-tonne vehicle, and gets a heavy truck's route — with no error: measured on
@@ -358,10 +432,11 @@ them are not an object at all. Read off the specification:
 Two consequences worth naming. **evsmartrouting changes shape between versions**:
 v1 takes four flat doubles, v2 takes `start` / `stop` objects — so a v1 payload
 sent to v2 has no departure point at all, and the unknown keys are dropped in
-silence. And **omitting one half of a flat pair is not symmetrical**: on
-evreachablearea a missing `startLat` answers `400`, while a missing `startLon`
+silence. And **omitting one half of a flat pair is not symmetrical** on 4.1.0:
+on evreachablearea a missing `startLat` answers `400`, while a missing `startLon`
 answers `200` and computes the area from longitude 0.0, several hundred
-kilometres away.
+kilometres away. From 4.2.0 both are refused, "startLon and startLat are
+mandatory."
 
 Always confirm with `bemap_get_schema` before writing the payload. Note
 that `RoutingRequest` contains *both* `coordinate` and `coordinateSat` at
@@ -390,7 +465,7 @@ the filter traps below.
 **The values are the account's own**: the keys of `chargingStationProviders` in
 `GET /bgis/service/acl/1.0/user/details`. A provider the account lacks answers
 `400 INTERNAL_ERROR` "Not allowed charging station provider for input
-'benomad'!" — `benomad` being the value BeMap's v2 tutorial gives.
+'benomad'!".
 
 **The result follows the provider, and varies.** Measured on prod on
 29 September 2026, Paris → Lyon in a Renault Megane EV60 at 80 %: without
@@ -463,6 +538,15 @@ TRUCK`) is the documented case, though measured on prod on 29 September 2026
 no station declares transport types yet: that filter matches nothing, and a
 trip that needs a charge answers `400 NO_REACHABLE_STEP_POINT`.
 
+### EV smart routing takes seconds, and longer when several run at once
+
+Measured on prod on 4 November 2026: EV smart routing v2 answered in 2 s at the
+median and 8 s at the 95th percentile over 38 trips, and a long trip with
+nine charges took 9 to 12 s alone and 44 s with two other requests in flight.
+The rest of the API answers in a quarter of a second. An application shows
+progress, sends one EV routing at a time, and gives the request at least a
+minute before calling it failed.
+
 ### EV smart routing v2 inverts the URL
 
 - v1: `/bgis/service/evsmartrouting/1.0` — name, then version
@@ -476,10 +560,10 @@ Prefer v2 for new work.
 or an ISO local date-time string: `2011-12-03T10:15:30`,
 `2011-12-03T10:15:30+01:00`, or `2011-12-03T10:15:30+01:00[Europe/Paris]`.
 
-**On EV smart routing v2, send epoch milliseconds.** An ISO time loses its
-offset there: measured on prod on 29 September 2026,
+**On EV smart routing v2 before 4.2.0, send epoch milliseconds.** An ISO time
+loses its offset there: measured on prod (4.1.0) on 29 September 2026,
 `"2026-10-10T08:00:00+02:00"` departs at 08:00 UTC — two hours late — while the
-same instant as `"1791612000000"` is kept.
+same instant as `"1791612000000"` is kept. 4.2.0 keeps the offset.
 
 **The answer's times are not in the request's unit.** Routing answers
 `routingRoutes[].departureTime` and `arrivalTime` in epoch **seconds** of the
@@ -497,16 +581,19 @@ arrival according to **the previous 1-to-1 request the server computed** —
 anyone's. Measured on prod on 29 September 2026: after a 1-to-1 `departureTime`
 request, a `MODE_1_TO_N` `arrivalTime` departed at that time 6 times out of 6;
 after a 1-to-1 `arrivalTime` request, a `MODE_1_TO_N` `departureTime` *arrived*
-at it 5 times out of 6 — `200` and no message either way. So never send
+at it 5 times out of 6 — `200` and no message either way. The mode lives in a
+pooled planner the server reuses for every caller, so two identical requests
+can compute two different trips. So never send
 `arrivalTime` outside 1-to-1, and check a multi-destination answer's
 `departureTime` against the time you sent. `MODE_MATRIX` ignores both
 timestamps outright.
 
 ### "Comma-separated list" in the documentation means a JSON array
 
-The generated parameter tables describe `options` and `routingCriterias` as a
-"Comma-separated list of one or more options". **Taken literally, that is
-wrong** — it describes the underlying query-string form, not the JSON body.
+Before 4.2.0 the generated parameter tables described `options` and
+`routingCriterias` as a "Comma-separated list of one or more options". **Taken
+literally, that is wrong** — it describes the underlying query-string form, not
+the JSON body; 4.2.0 says "a JSON array, not a comma-separated string".
 Verified against the live API:
 
 ```jsonc
@@ -516,8 +603,10 @@ Verified against the live API:
 
 Treat every "comma-separated list" as a JSON array — the prose is wrong, the
 JSON shape is a list. A `{type: string, format: byte}` field is one **base64
-string** (every brand logo and vehicle photo comes back that way), except the
-ones the tools show as `integer (Java byte)`, which take a number. A name being
+string** (every brand logo and vehicle photo comes back that way). Before 4.2.0
+the specification published five Java `byte` fields that way too —
+`csfsVersion`, `filtersVersion`, `Condition.alternative` among them — which take
+a number; 4.2.0 publishes them as integers. A name being
 plural is a heuristic, not a fact: `hazardousMaterials` is plural and takes
 exactly **one** value; `dayOfWeek` is singular and takes a **list** (`"MONDAY"`
 → `400 Invalid request`, `["MONDAY"]` → `200`). Audited across 23 services,
@@ -562,8 +651,8 @@ Toll and tax data additionally requires the matching map data on the account.
 
 | Wrong name | Actually accepted | Where the wrong one comes from |
 |---|---|---|
-| `OPTIMIZED_TRIP_CLOSED` | **`OPTIMIZED_TRIP_CLOSE`** | the documentation's own `OPTIMIZED_TRIP_ROUND` description |
-| `EVT_POLYINE` | **`EVT_POLYLINE`** | the documentation's own `POLYLINE` description |
+| `OPTIMIZED_TRIP_CLOSED` | **`OPTIMIZED_TRIP_CLOSE`** | the documentation's own `OPTIMIZED_TRIP_ROUND` description, before 4.2.0 |
+| `EVT_POLYINE` | **`EVT_POLYLINE`** | the documentation's own `POLYLINE` description, before 4.2.0 |
 | `EVT_DISTANCE` | **`EVT_LENGTH`** | nowhere — it is the intuitive guess for the length sub-option, and it does not exist |
 
 All three answer `400 Invalid value for field 'options'` with the full accepted
@@ -619,17 +708,17 @@ the measurement behind it and the release it was measured on. Query
 - **`startUTurnThreshold`** — the extra cost **above** which BeMap gives up on
   the departure direction you asked for and turns around anyway. It applies at
   the start point and at any via point carrying `useStartAngle` or `avoidUTurn`.
-  Default **3000**. Two traps, both in the field description and both easy to
-  paraphrase backwards:
+  Default **3000**. Two traps, both easy to paraphrase backwards:
   - **The unit follows the criterion, and only one of the two is a tenth.**
     Measured by bisection on 4.1, one Paris departure, detour 1196 m / 260 s:
     under `SHORTEST` the flip happens between **1197 and 1198** — the unit is the
     **metre**. Under `FASTEST` it happens between **2443 and 2444** — tenths of a
     second, against the engine's own cost rather than the reported `duration`,
-    which is why it is 2443 and not 2600. The field description reads
-    *"in 1/10th seconds / meters / Wh"*, which invites reading the tenth into all
-    three; its own worked example, two sentences later, says plainly *"more than
-    `startUTurnThreshold` **meters** longer"*. `ECO_ENERGY` needs an energy
+    which is why it is 2443 and not 2600. Before 4.2.0 the field description
+    read *"in 1/10th seconds / meters / Wh"*, which invites reading the tenth
+    into all three; 4.2.0 says *"in tenths of a second, meters or Wh for FASTEST,
+    SHORTEST or ECO mode respectively"*, and its worked example says
+    *"more than `startUTurnThreshold` **meters** longer"*. `ECO_ENERGY` needs an energy
     vehicle profile and was not measured — the row says Wh, and that is a claim,
     not a result.
   - **The polarity reads backwards.** *Below* the threshold your requested
@@ -660,8 +749,9 @@ the measurement behind it and the release it was measured on. Query
   does exist it behaves exactly as documented — `factor` defaults to `1` and a
   `1` reproduces the control route to the metre, `CAL` and `ALL` change the
   route chosen while `ETA` leaves it identical and adjusts only the travel time.
-  Its `RoutingCrossPenaltiesCoef` object exposes `factor`, `type` and `ptype`
-  (write-only, the same values) even though the description mentions the road
+  Its `RoutingCrossPenaltiesCoef` object exposes `factor` and `type` (4.1.0
+  also published `ptype`, a setter typo removed in 4.2.0) even though the
+  description mentions the road
   element's classification. Treat any assumption about `level` or `roadType` as
   wrong until `bemap_get_schema` shows it.
 - **Charging cost from charging-station tariffs (OCPI)** — a real tariff-based
@@ -687,6 +777,13 @@ the measurement behind it and the release it was measured on. Query
   fails on one of the two endpoints. Reverse geocoding takes every geocoder but
   `nominatim`; the structured `/geocoding/1.0` takes `here`, `herehlp`, `osm`
   and `tomtom`.
+  Omitting `geoserver` fails on `natural` too (`400`, "This service is not
+  configured on this server."). **`nominatim` searches the whole world and
+  does not prefer a country**: measured on prod on 4 November 2026, `"Lyon"`
+  comes back with three places in the United States first, and an application
+  that takes the first candidate routes Paris to Nevada (`400
+  OVER_ALLOWED_DISTANCE`). `language` does not change it; a `boundingBox`
+  around the area does — or use `addok` (France) or `herehlp`.
 - **Charging cost now honours the tariff restrictions it used to ignore — a
   fix, and a visible one.** `PARKING_TIME` is no longer billed at all in an
   estimate (in OCPI it means *plugged in without charging*, which an estimate

@@ -1,10 +1,10 @@
-# Currency convert
+# Currency conversion
 Service can convert a currency value to another.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Exchange_rate)_
 
 ## Sample
-For more details see the documentation API of [Currency convert](index.html#subpage-rest_1_0_0-currency-convert-service.md).
+For more details see the documentation API of [Currency conversion](index.html#subpage-rest_1_0_0-currency-convert-service.md).
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">

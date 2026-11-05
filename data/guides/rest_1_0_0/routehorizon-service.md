@@ -7,8 +7,7 @@ Return the information about immediate or nearly event on road.
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples

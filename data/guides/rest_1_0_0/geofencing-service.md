@@ -3,16 +3,15 @@
 # REST API, Service version 1.0.0
 
 
-## Geo-fencing service
+## Geofencing service
 
-A geo-fence is a virtual perimeter for a real-world geographic area. A geo-fence could be dynamically generated-as in a radius around a point location, or a geo-fence can be a predefined set of boundaries (such as school zones or neighborhood boundaries).
+A geofence is a virtual perimeter for a real-world geographic area. A geofence could be dynamically generated, as in a radius around a point location, or a geofence can be a predefined set of boundaries (such as school zones or neighborhood boundaries).
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geo-fence)_
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples
@@ -77,16 +76,16 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 
 ### Response
-Return a list in same order of xy parameters (list of coordinates) with state INSIDE, OUTSIDE or INTERSECT.
+Returns a list in the same order as the `positions` parameter, with the state INSIDE, OUTSIDE or INTERSECT.
 
 #### Result of compare test
 * positionStates: The status of result. Available values below.
 
 | Values     | Illustration | Description |
 |:----------:|:------------:|-------------|
-| `INSIDE` | ![inside](images/geofencing-bnd-inside.svg =164x*) | Defines if the tested coordinate is in fence. |
-| `OUTSIDE`    | ![outside](images/geofencing-bnd-outside.svg =164x*) | Defines if the tested coordinate is out of fence. |
-| `INTERSECT` | ![intersect](images/geofencing-bnd-intersect.svg =164x*) | Position is not completely inside or outside but the shapes are intersected. |
+| `INSIDE` | ![inside](images/geofencing-bnd-inside.svg =164x*) | Defines if the tested coordinate is inside the fence. |
+| `OUTSIDE`    | ![outside](images/geofencing-bnd-outside.svg =164x*) | Defines if the tested coordinate is outside the fence. |
+| `INTERSECT` | ![intersect](images/geofencing-bnd-intersect.svg =164x*) | The position is neither completely inside nor outside; the shapes intersect. |
 
 
 #### Details of fields

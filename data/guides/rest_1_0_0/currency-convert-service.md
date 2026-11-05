@@ -1,12 +1,12 @@
 # REST API, Service version 1.0.0
 
 
-## Currency convert service
-Convert a currency to another.
+## Currency conversion service
+Converts an amount from one currency to another.
 
 ### Summary
 1. Request
- 1. Mandatory parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples
@@ -48,7 +48,7 @@ Return the converted value amount.
 
 #### Details of fields
 
-##### __lastUpdate__: time stamp of data will be updated.
+##### __lastUpdate__: timestamp of the last data update.
 
 ##### __value__: converted value amount.
 

@@ -2,14 +2,13 @@
 
 
 ## Geocoding service
-Geocoding is the process of converting textual postal address to a geographical longitude and latitude coordinates.
+Geocoding is the process of converting a textual postal address into geographic longitude and latitude coordinates.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples
@@ -39,8 +38,8 @@ POST data:
 All coordinates are defined by longitude and latitude, see the [coordinate system](index.html#page-glossary-coordinate_system.md) glossary for more details.
 
 #### __Parameters__
-The parameters `country`/`countryCode` or `bbox` can used alternately, but the presence of one of them in the request is mandatory.
-To define a restriction area by a bounding box, use the `bbox` parameter.
+The parameters `country`/`countryCode` or `bbox` can be used alternately, but the presence of one of them in the request is mandatory.
+To restrict the search area with a bounding box, use the `boundingBox` parameter.
 
 <a target="_blank" rel="noopener" href="scheme.html?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.geocodingService.GeocodingRequest">Show the class diagram</a>
 

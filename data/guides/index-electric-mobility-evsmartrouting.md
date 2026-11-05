@@ -19,6 +19,8 @@ Whether you manufacture cars, provide transport services or manage a business fl
   <li class="apiVersion apiVer-rest_1_0_0"><a href="index.html#subpage-rest_1_0_0-tutorials-evtrip-service-v1_0_0-first_trip.md">First trip in EV</a>: All you need to perform your first trip computation for an electric vehicle.</li>
   <li class="apiVersion apiVer-rest_1_1_0 apiVer-rest_2_0_0 apiVer-rest_latest"><a href="index.html#subpage-rest_2_0_0-tutorials-evtrip-first_trip-service-v2_0_0.md">First trip in EV</a>: All you need to perform your first trip computation for an electric vehicle.</li>
   <li class="apiVersion apiVer-rest_1_1_0 apiVer-rest_2_0_0 apiVer-rest_latest"><a href="index.html#subpage-rest_2_0_0-tutorials-evtrip-conditions-service-v2_0_0.md">Conditions</a>: Options available for your journey.</li>
+  <li class="apiVersion apiVer-rest_1_1_0 apiVer-rest_2_0_0 apiVer-rest_latest"><a href="index.html#subpage-rest_2_0_0-tutorials-evtrip-truck-service-v2_0_0.md">Trip with truck</a>: route calculation for an electric truck.</li>
+  <li class="apiVersion apiVer-rest_1_1_0 apiVer-rest_2_0_0 apiVer-rest_latest"><a href="index.html#subpage-rest_2_0_0-tutorials-evtrip-csfs-service-v2_0_0.md">Charging station filters (csfs)</a>: choose which charging stations the trip can use.</li>
 </ul>
 
 ## API reference
@@ -30,9 +32,9 @@ Whether you manufacture cars, provide transport services or manage a business fl
 
 ### Additional API references
 
-- [Get brands](index.html#subpage-rest_1_0_0-vehicle-getbrands-service-v1_0_0.md): to get the list of vehicle brands.
-- [Get motor types](index.html#subpage-rest_1_0_0-vehicle-getmotortypes-service-v1_0_0.md): to get the list of motor types.
-- [Find vehicles](index.html#subpage-rest_1_0_0-vehicle-findvehicules-service-v1_0_0.md): to find a vehicle in the database.
+- [Get brands](index.html#subpage-rest_1_1_0-vehicle-getbrands-service-v1_1_0.md): to get the list of vehicle brands.
+- [Get motor types](index.html#subpage-rest_1_1_0-vehicle-getmotortypes-service-v1_1_0.md): to get the list of motor types.
+- [Find vehicles](index.html#subpage-rest_1_1_0-vehicle-findvehicles-service-v1_1_0.md): to find a vehicle in the database.
 
 ## JS API v2
 

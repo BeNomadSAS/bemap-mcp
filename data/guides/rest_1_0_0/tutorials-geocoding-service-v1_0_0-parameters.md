@@ -806,7 +806,3 @@ Add the `geoserver` field in the request body with the desired geoserver name as
   "maximunResult": 1
 }
 ```
-
----
-
-_BeNomad MCP: a tutorial BeMap does not publish yet, served until it does (BEMAP-1938)._

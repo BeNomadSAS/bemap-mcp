@@ -2,11 +2,11 @@
 
 
 ## Charging Station service
-Returns the list of charging station (EVSE) around a coordinate.
+Returns the list of charging stations (EVSE) around a coordinate, along a corridor or within a bounding box.
 
 ### Summary
 1. Request
- 1. Mandatory parameters
+ 1. Parameters
 2. Response
  1. Object hierarchy
  2. Matching between Charging Station API objects and OCPI objects
@@ -42,7 +42,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 #### __Parameters__
 
-The parameters `coordinate`, `corridor`, and `boundingBox` are mutually exclusive. Use one of them is required.
+The parameters `coordinate`, `corridor`, and `bbox` are mutually exclusive. One of them is required.
 
 <a target="_blank" rel="noopener" href="scheme.html?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.chargingStation.ChargingStationSearchRequest">Show the class diagram</a>
 
@@ -59,7 +59,7 @@ The parameters `coordinate`, `corridor`, and `boundingBox` are mutually exclusiv
   <td>
    <p>
     <p>The response contains a list of <code>ChargingStationPool</code> objects.</p>
-    <p>The <code>ChargingStationPool</code> object represents a group of stations like a parking (but not always). Each <code>ChargingStationPool</code> contains a list of <code>ChargingStation</code> objects.</p>
+    <p>The <code>ChargingStationPool</code> object represents a group of stations, such as a parking area (but not always). Each <code>ChargingStationPool</code> contains a list of <code>ChargingStation</code> objects.</p>
     <p>The <code>ChargingStation</code> object represents the physical charging station but not always, depending on the provider data. The field <code>nature</code> specifies if it is a real station or a simple hierarchical group. Each <code>ChargingStation</code> contains a list of <code>ChargingPoint</code>.</p>
     <p>The <code>ChargingPoint</code> object represents a charging point that can deliver the power charge. And each <code>ChargingPoint</code> contains a list of <code>ConnectorTypes</code>.</p>
     <p>The <code>ConnectorTypes</code> object represents the connector plug that can be plugged to the vehicle.</p>

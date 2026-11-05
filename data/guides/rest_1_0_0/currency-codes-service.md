@@ -23,7 +23,7 @@ No parameters are required by this service.
 
 
 ### Response
-Return a list of currency code and label.
+Return a list of currency codes and labels.
 
 #### Details of fields
 

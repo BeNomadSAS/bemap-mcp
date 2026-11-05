@@ -1,17 +1,17 @@
-# Credits.
-Software and technology used in BeMap server.
+# Credits
+Software and technology used in the BeMap server.
 
 ## Software and Libraries
 * [Apache Axis2](http://www.apache.org/licenses/LICENSE-2.0.html).
 * [Apache CXF](http://www.apache.org/licenses/).
 * [Apache Commons](http://commons.apache.org/).
 * [Apache Tomcat](http://tomcat.apache.org/legal.html).
-* [BeNomad Jsiv Sdk](http://www.benomad.com/).
-* [Freetype](http://www.freetype.org/license.html).
+* [BeNomad JSIV SDK](http://www.benomad.com/).
+* [FreeType](http://www.freetype.org/license.html).
 * [GD](http://www.libgd.org/).
 * [GPXParser](http://gpxparser.alternativevision.ro/pages/index.html).
 * [GeoTools](http://docs.geotools.org/latest/userguide/welcome/license.html).
-* [JSon-Rpc 4j](http://code.google.com/p/jsonrpc4j/).
+* [jsonrpc4j](http://code.google.com/p/jsonrpc4j/).
 * [Jackson](http://jackson.codehaus.org/).
 * [Janino](http://www.janino.net/licensing.html).
 * [Jasypt](http://www.jasypt.org/).
@@ -20,7 +20,7 @@ Software and technology used in BeMap server.
 * [jQuery](http://jquery.org/license/).
 * [jQuery Json RPC](https://github.com/datagraph/jquery-jsonrpc).
 * [jQuery UI](http://layout.jquery-dev.net/).
-* [LOGBack](http://logback.qos.ch/license.html).
+* [Logback](http://logback.qos.ch/license.html).
 * [Leaflet](http://leafletjs.com/).
 * This product includes GeoLite2 data created by MaxMind, available from [https://www.maxmind.com](https://www.maxmind.com).
 * [OpenLayers](http://svn.openlayers.org/trunk/openlayers/license.txt).
@@ -41,23 +41,23 @@ Software and technology used in BeMap server.
 * [Weather icons](https://erikflowers.github.io/weather-icons/).
 
 ## Map data
-* HERE: © 1987 HERE. For reseller see the [supplier term](http://corporate.navteq.com/supplier_terms.html).
-* Tomtom. [Supplier term](https://www.tomtommaps.com/).
+* HERE: © 1987 HERE. For resellers, see the [supplier terms](http://corporate.navteq.com/supplier_terms.html).
+* TomTom. [Supplier term](https://www.tomtommaps.com/).
 * OpenStreetMap. [Copyright](https://www.openstreetmap.org/copyright/).
 
 ## EV charging stations
 * Open Charge Map. [License](https://openchargemap.org/site/about/terms).
 
 ## Weather
-* Open Weather Map. [Terms of service](https://openweathermap.org/terms).
+* OpenWeather Map. [Terms of service](https://openweathermap.org/terms).
 
-## Web language
+## Web languages
 ![Markdown](images/markdown.svg =64x*)
 ![HTML5](images/html5.svg =64x*)
 ![CSS3](images/css3.svg =64x*)
 ![JavaScript](images/js.svg =64x*)
 
-## Core language
+## Core languages
 ![C++](images/cpp.svg =64x*)
 ![Java](images/java.svg =64x*)
 

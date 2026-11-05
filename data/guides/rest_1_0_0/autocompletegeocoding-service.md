@@ -2,14 +2,13 @@
 
 
 ## Autocomplete Geocoding service
-From a textual address perform a geographical research to suggest some textual postal address (free text).
+From a free-text address, performs a geographic search and suggests matching postal addresses.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Details of fields
  2. Response samples
@@ -40,7 +39,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 #### __Parameters__
 
-> NOTE: the `geoserver` parameter must be defined to `nominatim`, `addok`, `herehlp`. Otherwise the default `geoserver` value will be used.
+> NOTE: the `geoserver` parameter is mandatory for autocomplete: use `addok`, `nominatim`, `photon` or `herehlp`. Without it, the server answers 400 "This service is not configured on this server.".
 
 <a target="_blank" rel="noopener" href="scheme.html?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.autocomplete.AutocompleteGeocodingRequest">Show the class diagram</a>
 
@@ -80,7 +79,7 @@ JSON Sample:
 
 
 #### Error response
-If an error occurs during the process on server side, only an error object will be returned in the response. See `Error example` chapter.
+If an error occurs during the process on server side, only an error object will be returned in the response. See the Error example section below.
 * `code`: error code. 
 * `message`: error message. 
 * `coordinate`: coordinate of error (optional). 

@@ -92,7 +92,3 @@ curl -X POST "https://bemap.benomad.com/bgis/service/routing/1.0" \
 ```
 
 📌 Make sure to replace `<base64 of account:apikey>` with your account and API key, joined by `:` and encoded in Base64 — or let cURL build the header with `-u "<account>:<apikey>"` in place of the `Authorization` line.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

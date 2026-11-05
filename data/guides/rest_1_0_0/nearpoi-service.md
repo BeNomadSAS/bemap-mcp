@@ -2,7 +2,7 @@
 
 
 ## Near POI service
-Find POI around a coordinate, limited by distance of travel from coordinate to POI.
+Finds POIs around a coordinate, within a maximum travel distance from that coordinate.
 
 ![Illustration of near POI service](images/nearpoi-service-map_example.svg)
 

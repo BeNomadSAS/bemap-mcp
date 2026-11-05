@@ -1,7 +1,7 @@
 # BeMap JS API
 
 ## Geocoding
-Geocoding is the process of converting textual postal address to a geographical longitude and latitude coordinates.
+Geocoding is the process of converting a textual postal address into geographic longitude and latitude coordinates.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 
@@ -241,7 +241,7 @@ Defines all the possible types of research (`searchType`) that can be applied to
 
 * ``CONTAINS``: Means that the pattern must be contained in the required strings.
 * ``FUZZY``: Means that the pattern will be used to perform a fuzzy search based on the pattern. (Fuzzy searching can be useful when you are searching text that may contain misspelled words).
-* ``KEY_SEARCH``: Specifies a search on key ids. This criteria can be used for retrieving an item by its numerical key.
+* ``KEY_SEARCH``: Specifies a search on key ids. This criterion can be used for retrieving an item by its numerical key.
 * ``STRICT``: Means that the required string must be strictly equal to the pattern.
 * ``STRICT_BEGINNING``: Means that the required strings must begin with the pattern.
 * ``WORD_BEGINNING``: Means that one word of required strings must begin with the pattern (characters ' ', '-' and '/' are considered as word separators).

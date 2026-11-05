@@ -1,4 +1,4 @@
-# Add a map browser in your web page
+# Add a map browser to your web page
 
 JavaScript source code:
 ```

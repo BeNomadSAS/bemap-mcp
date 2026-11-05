@@ -1,15 +1,14 @@
 # REST API, Service version 1.0.0
 
 
-## Geocoding for batch job service
-Geocoding is the process of converting textual postal address to a geographical longitude and latitude coordinates.
+## Geocoding service for batch jobs
+Geocoding is the process of converting a textual postal address into geographic longitude and latitude coordinates.
 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 
 ### Summary
 1. Request
- 1. Mandatory parameters
- 2. Optional parameters
+ 1. Parameters
 2. Response
  1. Response samples
 
@@ -53,8 +52,8 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 
 ### Response
-It's the same response like the [geocoding](index.html#subpage-rest_0_9_0-geocoding-bnd.md) service.
-But the fields `Extent` and `Elements` can be repeated in `XML` response format and encapsulated in `AreaAnswer` array for`JSON` format.
+The response is the same as for the [geocoding](index.html#subpage-rest_0_9_0-geocoding-bnd.md) service.
+However, the `extent` and `elements` fields are repeated for each query and wrapped in the `answers` array in JSON format.
 [See the geocoding response here](index.html#subpage-rest_0_9_0-geocoding-bnd.md).
 
 #### Details of fields

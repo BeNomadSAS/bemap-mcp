@@ -47,7 +47,7 @@ They fall into two categories: **mandatory** (must be present) and **optional**.
   Default: `false`.  
 
 - **`enCategories`**  
-  Enables category IDs in the response (primary flagged).  
+  Enables category IDs in the response (the primary category is flagged).  
 
 - **`enChains`**  
   Enables chain metadata (e.g., franchise information).  
@@ -56,7 +56,7 @@ They fall into two categories: **mandatory** (must be present) and **optional**.
   Returns geo-coordinates of entrances (when available).  
 
 - **`enFoodTypes`**  
-  Returns food-type IDs (primary flagged).  
+  Returns food-type IDs (the primary one is flagged).  
 
 - **`enHighlights`**  
   Returns text slices matching the query, useful for highlighting.  
@@ -114,8 +114,8 @@ Add the `place` field in the request body with a text string.
 > the environment's default geoserver, which this endpoint does not accept:
 > the call then answers `400` *"This service is not configured on this
 > server."*, which does not name the problem. Autocomplete accepts
-> **`addok`, `nominatim`, `herehlp` and `photon`** on production. Measured
-> there.
+> **`addok`, `nominatim`, `herehlp` and `photon`** on production (measured
+> there).
 
 📦 **Example**  
 ```
@@ -741,7 +741,3 @@ It must be used together with a `coordinate`.
   "radius": 1000
 }
 ```
-
----
-
-_BeNomad MCP: a tutorial BeMap does not publish yet, served until it does (BEMAP-1938)._

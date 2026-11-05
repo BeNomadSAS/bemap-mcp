@@ -21,7 +21,7 @@ In our case, we use a car:
 ```
 🔍 This tells the API to compute a route suitable for a car.
 
-⚠️ Both are required: without `routingVehicleProfile` the API answers `400` “Vehicle profile (vp) is required!”, and without `transportMode` a `400 MISSING_PARAMETER` whose message is a Java NullPointerException.
+⚠️ Both `transportMode` and `routingVehicleProfile` are required: without `routingVehicleProfile` the API answers `400` “Vehicle profile (vp) is required!”, and without `transportMode` a `400 MISSING_PARAMETER` whose message is a Java NullPointerException.
 
 ### 📦 Step 2: Add Useful Options
 You can ask the API to return useful data, such as:
@@ -105,7 +105,3 @@ Now put all the pieces together:
 - You can add more points: TraceRoute reads them as the chronological sequence of positions of one vehicle.
 
 - You can always test with `transportMode: "CAR"` first.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._

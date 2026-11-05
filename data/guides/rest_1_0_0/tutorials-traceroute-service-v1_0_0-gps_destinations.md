@@ -1,4 +1,4 @@
-## 🎯 TraceRoute - destinations List of GPS Coordinates
+## 🎯 TraceRoute: destinations as a list of GPS coordinates
 
 ### 📌 Description
 The `destinations` field is **required**. It defines the list of GPS coordinates to match to the road network. Each point will be processed in sequence to reconstruct the route trace.
@@ -22,7 +22,7 @@ Type: `TraceRouteDest[]`
 
 ---
 
-## 📤 Example – Minimal
+## 📤 Example: Minimal
 
 ```
 {
@@ -55,7 +55,7 @@ Type: `TraceRouteDest[]`
 ```
 >✅ This creates a basic trace between two points in Sophia Antipolis.
 ---
-### 📤 Example – With Speed
+### 📤 Example: With Speed
 ```
 {
   "destinations": [
@@ -89,7 +89,7 @@ Type: `TraceRouteDest[]`
 ```
 >✅ Used to refine ETA calculation based on vehicle speed at each point.
 ---
-### 📤 Example - With Heading
+### 📤 Example: With Heading
 ```
 {
   "destinations": [
@@ -123,7 +123,7 @@ Type: `TraceRouteDest[]`
 ```
 >✅ Heading is used to indicate the vehicle's direction (90° = East).
 ---
-### 📤 Example – With Time
+### 📤 Example: With Time
 ```
 {
   "destinations": [
@@ -158,7 +158,7 @@ Type: `TraceRouteDest[]`
 ```
 >✅ Use when you want ETA to align with the time of each point (requires `adjustEta: true` in the main request, as here: the route's `duration` is then the GPS time span, 6 s).
 ---
-### 📤 Example - With Sat
+### 📤 Example: With Sat
 ```
 {
   "destinations": [
@@ -193,7 +193,7 @@ Type: `TraceRouteDest[]`
 ```
 > ✅ Satellite count can improve location accuracy and matching quality.
 ---
-### 📤 Example – With keptByMinimalWp
+### 📤 Example: With keptByMinimalWp
 ```
 {
   "destinations": [
@@ -224,11 +224,11 @@ Type: `TraceRouteDest[]`
   "options": ["ROUTESHEET", "POLYLINE", "EVENT", "EVT_POLYLINE", "WAYPOINTS"]
 }
 ```
->✅ Forces the waypoint to be retained in the `waypoints` list (option `WAYPOINTS`) even if the system applies simplification (e.g. NO_MINIMAL_WAYPOINTS is not used). On this two-point trace both points are waypoints anyway; the flag matters on a longer trace.
+>✅ Forces the waypoint to be retained in the `waypoints` list (option `WAYPOINTS`) even if the system applies simplification (i.e. when `NO_MINIMAL_WAYPOINTS` is not used). On this two-point trace both points are waypoints anyway; the flag matters on a longer trace.
 >
 >⚠️ Measured on production: when the matcher skips the flagged point (its waypoint shows `ignorePoint: true`), the whole request fails with `400 RouteNotFoundException`, “Route not found: Cannot perform the minimal way-points”.
 ---
-### 📤 Example – With customData
+### 📤 Example: With customData
 ```
 {
   "destinations": [
@@ -269,7 +269,3 @@ Type: `TraceRouteDest[]`
 }
 ```
 >✅ Adds extra tags to a waypoint, useful for post-processing or debugging.
-
----
-
-_BeNomad MCP: a corrected copy of BeMap's page, served until BeMap publishes the correction (BEMAP-1938)._
