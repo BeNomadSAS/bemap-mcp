@@ -70,14 +70,14 @@ $("#clean").click(function(){
 ```
 
 #### __Add Popup__
-Example where we add popup on map
+Example where we add a popup on the map
 ```
 {"bemap":{"language":"javascript","run":false}}
 
 bemap.map.addPopup(popup);
 ```
 #### __Remove Popup__
-Example where we remove popup from map
+Example where we remove a popup from the map
 ```
 {"bemap":{"language":"javascript","run":false}}
 

@@ -43,7 +43,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 ##### __layersInfoOptions__: Comma-separated list of one or more options.
 * Available values:
- * `COUNTRY_NAME`: Enable country name.
+ * `COUNTRY_NAME`: adds the country name of each coverage.
 * Possible exception is `NotValidOptionsParameterException`.
 
 ##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
@@ -57,7 +57,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * action: performed action (the name of called service).
 * version: version of protocol used.
 
-##### __AvailableGeoServer__: List of available geo-server.
+##### __AvailableGeoServer__: List of available geo-servers.
 * count: number of available geo-server.
 
 ##### __GeoServer__: Geo-server.
@@ -80,7 +80,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * Copyright: Copyright of layer.
 * Code: BeNomad layers codes.
 * Projection: projection name.
-* BoundingBox: bounding box of layer (maximum extend). Define a bounding box (in [WGS84](index.html#page-glossary-coordinate_system.md) format).
+* BoundingBox: bounding box of layer (maximum extent). Define a bounding box (in [WGS84](index.html#page-glossary-coordinate_system.md) format).
 The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn.
  * minX: minimal value of longitude (X axis).
  * minY: minimal value of latitude (Y axis).
@@ -90,7 +90,7 @@ The bounding box parameter is contains a couple of coordinates that represent th
 ##### __TransportTypes__: Transportation mode: car, pedestrian, truck, etc.
 * Available values:
  * `BICYCLE`: Bicycle.
- * `CAR`: Passenger car, tourist car.
+ * `CAR`: Passenger car.
  * `DELIVERY_TRUCK`: Delivery truck.
  * `EMERGENCY`: Emergency vehicle.
  * `MOTORCYCLE`: Motorcycle.
@@ -107,8 +107,8 @@ The bounding box parameter is contains a couple of coordinates that represent th
 
 ##### __ServiceLimit__:
 * serviveName: name of BeMap service (like mapping, geocoding, routing, etc.).
-* key: the key field is like a name of limit.
-* argument: indicate the interpretation of value, e.i. the value is maximal or minimal. Available values below.
+* key: name of the limit.
+* argument: indicate the interpretation of value, i.e. the value is maximal or minimal. Available values below.
  * `NA`: not available.
  * `MIN`: minimal.
  * `MAX`: maximal.
@@ -133,7 +133,7 @@ The bounding box parameter is contains a couple of coordinates that represent th
 
 ##### __Statistics__: Statistics of country coverage.
 
-##### __Counter__: Map data statistic counters like geometric element contains in map data or file size of map data.
+##### __Counter__: Map data statistic counters like geometric elements contained in map data or file size of map data.
 * filesSizeUnit: measure unit of file size, `byte` by default.
 * filesSize: size of map data file.
 * firstAdminLevel: number of geometric element for the first administrative level.
@@ -142,7 +142,7 @@ The bounding box parameter is contains a couple of coordinates that represent th
 * district: number of geometric element for district administrative level.
 * postalCode: number of geometric element for postal code administrative level.
 * extPostalCode: number of geometric element for extended postal code administrative level.
-* roadNetwork: number of geometric element for road network administrative level.
+* roadNetwork: number of geometric elements for road network administrative level.
 * poi: number of geometric element for POI.
 * poiCityCenter: number of geometric element for POI center.
 

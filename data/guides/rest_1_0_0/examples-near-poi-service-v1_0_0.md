@@ -2,7 +2,7 @@
 Finds POIs around a coordinate, within a maximum travel distance from that coordinate.
 
 ## Sample
-For more details see the documentation API of [Near POI](index.html##subpage-rest_1_0_0-nearpoi-service.md).
+For more details see the documentation API of [Near POI](index.html#subpage-rest_1_0_0-nearpoi-service.md).
 
 <style>
 .right {
@@ -31,7 +31,7 @@ For more details see the documentation API of [Near POI](index.html##subpage-res
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
-    <div class="panel-heading">Please enter valid address elements: Longitude | Latitude | Distance | Transport Type | Order By.</div>
+    <div class="panel-heading">Please enter valid parameters: Longitude | Latitude | Distance | Transport Type | Order By.</div>
       <div class="panel-body">
         <div class="row">
           <div class="col-md-6">

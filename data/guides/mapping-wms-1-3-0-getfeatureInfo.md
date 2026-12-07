@@ -23,7 +23,7 @@ Sample of WMS GetFeatureInfo request:
 #### __Mandatory parameters__
 
 ##### __BBOX__: The mandatory BBOX parameter allows a Client to request a particular Bounding Box. The value of the BBOX parameter in a GetMap request is a list of comma-separated real numbers in the form "minx,miny,maxx,maxy". These values specify the minimum X, minimum Y, maximum X, and maximum Y values of a region in the Layer CRS of the request. The units, ordering and direction of increment of the X and Y axes are as defined by WGS84. The four bounding box values indicate the outside limits of the region. The relation of the Bounding Box to the map pixel matrix is that the bounding box goes around the "outside" of the pixels of the map rather than through the centers of the map's border pixels. In this context, individual pixels represent an area on the ground. If a request contains an invalid BBOX (e.g., one whose minimum X is greater than or equal to the maximum X, or whose minimum Y is greater than or equal to the maximum Y) the server shall throw a service exception. If a request contains a BBOX whose area does not overlap at all with the "BoundingBox" element in the service metadata for the requested layer, the server shall return empty content (that is, a blank map or a graphic element file with no elements) for that map. Any features that are partly or entirely contained in the Bounding Box shall be returned in the appropriate format.
- * Parameters example: `&BBOX=minx,miny,maxx,maxy`.
+ * Parameters example: `&BBOX=minx,miny,maxx,maxy`; with `CRS=EPSG:4326`: `&BBOX=minLat,minLon,maxLat,maxLon`.
  * On error: `FrontendException` (the message gives the reason).
 
 ##### __HEIGHT__: The mandatory WIDTH and HEIGHT parameters specify the size in integer pixels of the map to be produced. If the request is for a picture format, the returned picture, regardless of its MIME type, shall have exactly the specified width and height in pixels. In the case where the aspect ratio of the BBOX and the ratio width/height are different, the WMS shall stretch the returned map so that the resulting pixels could themselves be rendered in the aspect ratio of the BBOX. In other words, it shall be possible using this definition to request a map for a device whose output pixels are themselves non-square, or to stretch a map into an image area of a different aspect ratio. Map distortions will be introduced if the aspect ratio WIDTH/HEIGHT is not commensurate with X, Y and the pixel aspect. Client developers should minimize the possibility that users will inadvertently request or unknowingly receive distorted maps. If a request is for a graphic element format that does not have explicit width and height, the client shall include the WIDTH and HEIGHT values in the request and a server may use them as helpful information in constructing the output map.
@@ -72,7 +72,7 @@ Sample of WMS GetFeatureInfo request:
 
 #### __Extra parameters (not part of the WMS standard)__
 
-##### __ANGLE__: Orientation angle of vehicle. Use it to make the search more precise. Use it with "speed" parameter.
+##### __ANGLE__: Orientation angle of vehicle. Use it to make the search more precise. Use it with the "speed" parameter.
 * Default value: `-1.0`.
 
 ##### __ATTRIBUTES__: Comma-separated list of BeNomad attribute codes.
@@ -85,7 +85,7 @@ Sample of WMS GetFeatureInfo request:
 * Available values are:
  * `REVGEOCODING_SEARCH`: Enable the road match search by reverse geocoding to return a postal address.
  * `POLYGON_SEARCH`: Enable search on polygon layers.
- * `OTHER_SEARCH`: Enable the research on any layers type (POI, park, etc.). See the layers parameter.
+ * `OTHER_SEARCH`: Enable the search on any layer type (POI, park, etc.). See the layers parameter.
  * `VISIBLE_FILTER`: Return only the objects visible on the map.
  * `POLYGON`: Return the coordinates of the shape of each found element.
  * `DISTANCE_FROMCENTER`: Calculate the distance in meters between the request center and each element.
@@ -107,7 +107,7 @@ Sample of WMS GetFeatureInfo request:
 ##### __STYLES__: Comma-separated list of one or more rendering style names.
 * On error: `FrontendException` (the message gives the reason).
 
-##### __XSLT__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
+##### __XSLT__: Add an xml-stylesheet element in the header of the generated XML, e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
 
 
 ### Response

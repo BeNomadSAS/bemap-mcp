@@ -65,7 +65,7 @@ _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Autocomplete)_
 </style>
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
-    <div class="panel-heading">Please enter valid address elements: Country code | City | Street .</div>
+    <div class="panel-heading">Please enter valid address elements: Country code | City | Street.</div>
     <div class="panel-body" id="geoautocomplete-form">
       <div class="row">
         <div class="col-md-12">
@@ -140,7 +140,7 @@ auto.autocomplete(options2, function(res) {
 
 ## Code
 #### __Class initialization__
-Call `bemap.GeoAutocomplete` class and use context `bemapMainCtx`, `options` object (optionally for changing geoserver) like a parameter.
+Call `bemap.GeoAutocomplete` class and use context `bemapMainCtx`, `options` object (optionally for changing geoserver) as a parameter.
 
 * "geoserver": 'geoserver'
 
@@ -149,7 +149,7 @@ See the context example creation [page](index.html#subpage-jsapi_1_0_0-js-authen
 ```
 {"bemap":{"language":"javascript","hide":false}}
   var auto = new bemap.GeoAutocomplete(bemapMainCtx);
-  //is recomended to put class call into object
+  //is recommended to put class call into object
   bemap.auto = auto;
 ```
 
@@ -162,12 +162,12 @@ See below for more details how to create `options` object:
 * inputId: JavaScript object with input field id see examples for more details.
 * target: Target id to show result of `city` or `street`.
 * countryCode: Country ISO code.
-* city: JavaScript object or string id of city - mandatory when street searching.
+* city: JavaScript object or string id of city - mandatory when searching for streets.
 * maxResult: Number of results in autocomplete.
-* timer: when stop typing show result after `timer` ms.
+* timer: when typing stops, show results after `timer` ms.
 * showList: show list of results.
 * searchType`:
- * `CONTAINS`: Means that the pattern must be contained in the required strings.
+ * `CONTAINS`: Means that the pattern must be contained in the searched strings.
  * `FUZZY`: Means that the pattern will be used to perform a fuzzy search based on the pattern. (Fuzzy searching can be useful when you are searching text that may contain misspelled words).
  * `KEY_SEARCH`: Specifies a search on key ids. This criterion can be used for retrieving an item by its numerical key.
  * `STRICT`: Means that the required string must be strictly equal to the pattern.
@@ -307,4 +307,4 @@ input[type=submit] {
 }
 ```
 
-See the [authentication page](index.html#page-authentication.md) for the login, password process.
+See the [authentication page](index.html#page-authentication.md) for the login and password process.

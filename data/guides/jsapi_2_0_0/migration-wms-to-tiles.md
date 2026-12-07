@@ -144,6 +144,16 @@ map.getBrowserCacheStats();
 
 See [Cache, slices &amp; resilience](index.html#subpage-jsapi_2_0_0-js-tiles-cache.md).
 
+### When BeNomad Tiles is down
+
+A WMS map depends on one service. A vector map depends on the tiles worker too, so 2.0.5
+covers an outage: if BeNomad Tiles cannot be reached, a `bemap.MapLibreMap` with
+`tilesHost` shows the BeMap WMS under your overlays and comes back to the vector tiles
+by itself. Two events tell your application (`tiles:fallback`, `tiles:restored`), and two
+Context options tune it (`tilesFallbackToWms`, `tilesFallbackDelayMs`). The WMS needs
+your `login` and `password`, or a `proxy`. See
+[Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).
+
 ### A staged migration
 
 You do not have to move everything at once.
@@ -204,7 +214,7 @@ applications. Migrate because you want what vector tiles offer, not because you 
 - **Forgetting `pmtiles.js`.** With `tilesHost` set and PMTiles missing, the library prints a loud red console error naming the tag to add.
 - **Loading `pmtiles.js` after `bemap-js-api.js`.** Order matters; it must come first.
 - **Mismatched environments.** `host` on beta, `tilesHost` on production → `403`, which reads like a credentials failure.
-- **Expecting `switchBackgroundLayer` to work.** There is no WMS background on MapLibre. Use `setStyle`.
+- **Expecting `switchBackgroundLayer` to work.** There is no WMS background you can pick on MapLibre. Use `setStyle`.
 - **Expecting `GetFeatureInfo` attributes to survive.** Only what the tiles contain is queryable.
 - **Keeping both engine bundles forever.** Loading Leaflet, OpenLayers *and* MapLibre triples the payload. Drop what you no longer construct.
 - **Assuming tiles entitlement follows WMS entitlement.** They are separate grants. Verify before migrating a screen.

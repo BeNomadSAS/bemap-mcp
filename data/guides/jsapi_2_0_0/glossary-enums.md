@@ -264,7 +264,7 @@ HTTP 400 without the grant. Check with the [ACL service](index.html#subpage-jsap
 - **`bemap.clusterStyle` is lower-case.** Not an enum, but the same class of surprise — see [Clustering](index.html#subpage-jsapi_2_0_0-js-map-clustering.md).
 - **`PLANE` means solid.** Not "plain", not an aircraft.
 - **Requesting every `RoutingOptions` flag.** Response size and latency both suffer. Ask for what you read.
-- **Assuming every `EventType` fires on every engine.** The render hooks are OpenLayers heritage.
+- **Assuming every `EventType` fires on every engine.** The render hooks are inherited from OpenLayers.
 - **Treating `AVOID_*` as absolute.** They are preferences; check `getWarnings()`.
 
 ## See also

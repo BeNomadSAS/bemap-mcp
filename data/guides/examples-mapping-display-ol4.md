@@ -21,8 +21,7 @@ var map = new ol.Map({
 
 var layer = new ol.layer.Tile({
     source: new ol.source.TileWMS({
-        // From outside BGIS, pass Basic-auth params in the URL:
-        // url: 'https://<host>/bgis/wms?appid=<login>&appcode=<password>',
+        // From outside BeMap, load the tiles with the Authorization header (see the example below)
         url: '/bgis/wms',
         params: {
             'geoserver': bemap.miniweb.getGeoserver(),   // follows the sidebar Geo-server selector
@@ -37,6 +36,8 @@ var layer = new ol.layer.Tile({
 map.addLayer(layer);
 ```
 
+From outside BeMap, the tiles must be authenticated. OpenLayers loads them with `<img>` elements, which cannot send an HTTP header: the `tileLoadFunction` below requests each tile with `fetch` and the `Authorization` header (see [Authentication](index.html#page-authentication.md)).
+
 ```
 {"bemap":{"language":"javascript","run":false,"hide":false}}
 var map = new ol.Map({
@@ -48,15 +49,41 @@ var map = new ol.Map({
     })
 });
 
+// Credentials of your BeMap account, checked on each tile. To check them once: authenticate with the auth API
+// (https://<host>/bgis/service/acl/1.0/auth, Authorization header), then send the session identifier it returns
+// in the X-Auth-ID header instead (see the Authentication page).
+var authHeaders = { 'Authorization': 'Basic ' + btoa('<login>:<password>') };
+
 map.addLayer(new ol.layer.Tile({
     source: new ol.source.TileWMS({
-        url: 'https://<host>/bgis/wms?appid=<login>&appcode=<password>',
+        url: 'https://<host>/bgis/wms',
         params: {
             geoserver: 'here',
             LAYERS: 'default',
             STYLES: '',
             TILED: true,
             TRANSPARENT: false
+        },
+        // Loads each tile with the authentication header
+        tileLoadFunction: function (tile, src) {
+            fetch(src, { headers: authHeaders })
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error('HTTP ' + response.status);
+                    }
+                    return response.blob();
+                })
+                .then(function (blob) {
+                    var image = tile.getImage();
+                    var objectUrl = URL.createObjectURL(blob);
+                    image.onload = function () {
+                        URL.revokeObjectURL(objectUrl);
+                    };
+                    image.src = objectUrl;
+                })
+                .catch(function () {
+                    tile.setState(3); // TileState.ERROR
+                });
         }
     })
 }));

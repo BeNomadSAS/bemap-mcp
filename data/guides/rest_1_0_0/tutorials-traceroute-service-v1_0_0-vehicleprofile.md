@@ -61,7 +61,7 @@ You want to simulate a vehicle that is limited to a specific speed for **route c
 
 The `maxSpeeds` field lets you declare one or more max speed limits for the vehicle, and specify when that speed should apply:
 
-- `ALL`: Applies for both route path and ETA.
+- `ALL`: Applies to both the route path and the ETA.
 - `CAL`: Affects only the route calculation path.
 - `ETA`: Affects only the time estimation.
 - 

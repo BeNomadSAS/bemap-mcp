@@ -1,31 +1,31 @@
 {
   "format": 2,
-  "generatedAt": "2026-11-05T15:23:15.037Z",
-  "generator": "bemap-mcp 0.0.1-dev.224",
+  "generatedAt": "2026-12-07T10:20:27.275Z",
+  "generator": "bemap-mcp 0.0.2-dev.235",
   "build": {
-    "number": 224
+    "number": 235
   },
   "specification": {
     "title": "BeNomad BeMap Service REST API",
     "version": "4.2.0",
     "openapi": "3.1.0",
     "basePath": "/bgis/service",
-    "operations": 82,
-    "schemas": 226,
-    "sha256": "3354f4ac6a8bb129590b49ead0739a95edf3b327842a3311882cd96e1d5435fb",
+    "operations": 76,
+    "schemas": 278,
+    "sha256": "639479b31a05b3d6eb421e0a186f9de994cecbc934f805c57a16013e8c86d9d8",
     "prerelease": true
   },
   "enrichment": {
-    "enumSites": 152,
+    "enumSites": 198,
     "enumsFromSource": 0,
-    "enumsFromSpecification": 136,
-    "enumValues": 1703,
-    "enumValuesDescribed": 1463,
-    "ambiguousEnums": 0,
-    "operationsWithRole": 44
+    "enumsFromSpecification": 181,
+    "enumValues": 2222,
+    "enumValuesDescribed": 2069,
+    "ambiguousEnums": 1,
+    "operationsWithRole": 40
   },
   "guides": {
-    "count": 257
+    "count": 260
   },
   "platforms": [
     {
@@ -38,21 +38,21 @@
   "findings": {
     "undescribedEnums": 16,
     "partialEnums": 0,
-    "ambiguousEnums": 0,
-    "enumDisagreements": 1,
-    "noDescription": 7,
-    "numberedIds": 30,
-    "pathAliases": 4,
+    "ambiguousEnums": 1,
+    "enumDisagreements": 30,
+    "noDescription": 6,
+    "numberedIds": 28,
+    "pathAliases": 3,
     "versions": 2,
     "sharedSummaries": 10,
-    "undocumentedProperties": 87,
-    "untypedProperties": 1,
+    "undocumentedProperties": 114,
+    "untypedProperties": 0,
     "noRequired": 10,
-    "rolesMissing": 38,
+    "rolesMissing": 36,
     "tagIssues": 0,
-    "hidden": 2,
-    "aliases": 28,
-    "total": 236
+    "hidden": 5,
+    "aliases": 29,
+    "total": 290
   },
   "maps": {
     "sources": [
@@ -143,6 +143,10 @@
           {
             "id": "examples-mapping-display-ol4-styles.md",
             "blocks": 11
+          },
+          {
+            "id": "tutorials-mapping-wms-1_3_0-traffic.md",
+            "blocks": 8
           },
           {
             "id": "jsapi_1_0_0/js-mapping-display-leaflet-styles.md",
@@ -361,7 +365,7 @@
   },
   "environmentProfile": {
     "environment": "prod",
-    "capturedAt": "2026-11-05T15:23:14.771Z",
+    "capturedAt": "2026-12-07T10:20:27.089Z",
     "cartoRelease": "Here Maps 2026.2",
     "geoservers": [
       "addok",

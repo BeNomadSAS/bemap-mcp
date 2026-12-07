@@ -52,7 +52,7 @@ Add `AVOID_CROSSING_BORDER` to the `routingCriterias` array of your routing requ
 }
 ```
 
-📨 **Response**
+📨 **Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -171,7 +171,7 @@ With `AVOID_FERRIES`, the system will instead suggest a land-only route.
 }
 ```
 
-📨 **Response**
+📨 **Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -279,7 +279,7 @@ Add `AVOID_MOTORWAYS` to the `routingCriterias` array:
 }
 ```
 
-📨 **Response**
+📨 **Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -389,7 +389,7 @@ Routing between Paris, France and Brussels, Belgium, avoiding toll roads:
   "options": [ "POLYLINE" ]
 }
 ```
-📨**Response**
+📨**Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -499,7 +499,7 @@ Routing between Pienza, Italy and Monticchiello, Italy, avoiding the unpaved roa
 }
 ```
 
-📨**Response**
+📨**Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -584,7 +584,7 @@ Let the route use roads restricted to carpooling vehicles (e.g., HOV lanes), for
 Allows roads reserved for high occupancy vehicles (HOV) or carpooling in the computed route; without `CARPOOL`, the route avoids them.
 Do not send it when your vehicle does not meet carpooling requirements (e.g., solo driver).
 
-📘 **Note:** this is what the service does, measured on production (29 September 2026). The specification describes `CARPOOL` the other way round: "Finds a route which avoids roads reserved to carpooling."
+📘 **Note:** this is what the service does, measured on production (29 September 2026). The specification describes `CARPOOL` the other way round: "Finds a route which avoids roads reserved for carpooling."
 
 🔧 **How to enable**
 
@@ -610,7 +610,7 @@ Routing from Las Rozas to Moncloa, Madrid, Spain, where the A-6 has a carpool la
   }
 }
 ```
-📨**Response**
+📨**Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -732,7 +732,7 @@ Provide a valid `routingEnergyVehicleFeature` object with your vehicle’s specs
 }
 ```
 
-📨**Response**
+📨**Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -837,7 +837,7 @@ Simply omit `routingCriterias`, or explicitly add `FASTEST` to it.
 }
 ```
 📘 **Note**: If multiple criteria are provided, `FASTEST` is combined with the other criteria to influence prioritization.
-<br><br>📨**Response**
+<br><br>📨**Response (truncated)**
 ```
 {
   "usedDestinations": [
@@ -941,7 +941,7 @@ Add "SHORTEST" to the routingCriterias array in your request.
 ```
 📘 Note: If combined with other criteria like AVOID_TOLLS, the engine will balance between them but prioritize shortest distance.
 <br><br>
-**📨Response**
+**📨Response (truncated)**
 ```
 {
   "usedDestinations": [

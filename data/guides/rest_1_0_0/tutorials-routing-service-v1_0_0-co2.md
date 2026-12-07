@@ -12,7 +12,7 @@ Set the following 4 fields of the ICE vehicle:
 
 * **dryWeight (kg)**: the vehicle's weight without consumables or passengers
 * **auxConsumption (W)**: the consumption of the auxiliary equipment
-* **scx (m²)**: the product of the vehicle's front area and its aerodynamic coefficient
+* **scx (m²)**: the product of the vehicle's frontal area and its aerodynamic coefficient
 * **crr**: the rolling resistance coefficient of the tyres, dimensionless, between 0 and 1 (0.007 in the example below)
 
 Put the weight of the driver, the passengers and the load in **payload (kg)**. Default value is 0. Only the sum of `dryWeight` and `payload` changes the result.

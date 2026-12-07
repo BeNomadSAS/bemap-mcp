@@ -9,7 +9,7 @@
 <ul class="bemap-glance">
 <li>Endpoint: <code>POST service/geoServerInfo/1.0</code>.</li>
 <li>One method: <code>getInfo(geoserverName, opts?)</code> returns <code>Promise&lt;bemap.GeoServerInfoResponse&gt;</code>.</li>
-<li>Helper: <code>bemap.helpers.getGeoServerInfo(ctx, geoserverName)</code> — same call, one liner.</li>
+<li>Helper: <code>bemap.helpers.getGeoServerInfo(ctx, geoserverName)</code> — same call, one-liner.</li>
 <li>Use <code>meta.hasService(name)</code> to gate UI; use <code>getServiceLimits()</code> as form hints.</li>
 <li>Pair with <a href="index.html#subpage-jsapi_2_0_0-js-acl-service.md"><code>bemap.AclService</code></a> to discover <em>which</em> geoservers the user can query.</li>
 </ul>

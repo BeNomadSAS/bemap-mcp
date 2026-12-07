@@ -15,7 +15,7 @@ Whether using Postman or cURL, make sure to include these HTTP headers:
 | `Authorization`   | `Basic <base64 of account:apikey>` |
 
 > 🛡️ BeMap uses HTTP Basic authentication: join your account and your API key with `:` and encode the result in Base64. There is no token to fetch first.  
-> A request without Basic credentials is redirected (`302`) to the login page; wrong credentials answer `401`.  
+> A request without Basic credentials is redirected (`302`) to the login page; wrong credentials return `401`.  
 > See the [authentication tutorial](index.html#page-authentication.md).
 
 ---

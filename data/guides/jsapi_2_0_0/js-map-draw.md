@@ -121,7 +121,7 @@ The `style` option styles the **preview** as it is being drawn.
 map.cancelDraw();
 ```
 
-Arm this on the Escape key. A drawing mode left armed will swallow the next map click
+Bind this to the Escape key. A drawing mode left armed will swallow the next map click
 and confuse the user.
 
 ### Editing an existing polygon

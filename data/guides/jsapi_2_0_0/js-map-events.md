@@ -152,6 +152,27 @@ map.clearAllEffects();     // tear every one of them down
 
 `clearAllEffects()` is the reliable way to get back to a clean map without rebuilding it.
 
+### Tile outage notifications — MapLibre (2.0.5)
+
+When BeNomad Tiles cannot be reached, a MapLibre map with `tilesHost` shows the BeMap WMS
+background and fires `tiles:fallback`. When the vector tiles are back, it fires
+`tiles:restored`. These two names are plain strings, not `bemap.Map.EventType` constants.
+
+```js
+map.on('tiles:fallback', function(e) {
+    // once per outage; e.wms is false when no WMS could be shown
+    showBanner(e.wms ? 'Map in degraded mode.' : 'Map tiles unavailable.');
+});
+
+map.on('tiles:restored', function() {
+    hideBanner();
+});
+```
+
+The callback gets a plain object, not a `bemap.MapEvent`. Pass the returned `Listener` to
+`map.removeListener()` to stop listening. See
+[Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md) for when the map switches.
+
 ## Reference
 
 ### `bemap.Map.EventType`

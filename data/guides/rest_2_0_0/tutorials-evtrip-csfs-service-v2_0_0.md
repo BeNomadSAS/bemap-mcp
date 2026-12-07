@@ -46,7 +46,7 @@ CLASS.FIELD OPERATOR VALUE
 - **OPERATOR** → `==`, `!=`, `>=`, `/=/` (regex), …
 - **VALUE** → the value to compare against
 👉 Multiple filters can be listed in the array: they are joined with AND, so a station must match every one of them.
-👉 Use `||` inside one string for OR conditions: `"pool.brand == IONITY || pool.brand == Allego"` keeps the stations of either brand, where `"pool.brand == IONITY", "pool.brand == Allego"` as two strings keeps only the stations that belong to both brands at once, that is, none.
+👉 Use `||` inside one string for OR conditions: `"pool.brand == IONITY || pool.brand == Allego"` keeps the stations of either brand, whereas `"pool.brand == IONITY", "pool.brand == Allego"` as two strings keeps only the stations that belong to both brands at once, that is, none.
 ---
 ✅ Example: Keep only fast charging stations
 ```

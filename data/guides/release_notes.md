@@ -38,7 +38,7 @@
   - Charging cost calculation now takes into account tariff rules including: VAT (`tax_included`), tariff validity periods, time bands (e.g. day/night tariff) and duration or energy tiers. Cost estimates now more closely match the amount actually billed to the driver.
 - Documentation:
   - BEMAP-1892 Updated the charging cost request example.
-  - BEMAP-1896 Added timezone retrieval; a clarification on how to obtain tariffs; and a tutorial of the full process to build a request from the Charging Station and Tariffs services.
+  - BEMAP-1896 Added timezone retrieval; a clarification on how to obtain tariffs; and a tutorial on the full process to build a request from the Charging Station and Tariffs services.
 
 **Vehicles:**
 - New features:
@@ -144,7 +144,7 @@ This version includes the following updates:
 
 **EV Smart Routing:**
 - BEMAP-1784 Fixed the search for truck charging stations (see `filters` array for filter system version 2).
-- BEMAP-1788 Fixed unused `csfsVersion` parameter in EV Smart Routing API v2.0.0.
+- BEMAP-1788 Fixed the `csfsVersion` parameter being ignored in EV Smart Routing API v2.0.0.
 
 **Reverse geocoding:**
 - BEMAP-1789 Added new `THROUGH_POINT_ADDRESS` option to search for the nearest Point Address.
@@ -201,7 +201,7 @@ This version includes the following updates:
 - BEMAP-1690 Replaced the "internal error" message by the original error message.
 
 **Routing:**
-- BEMAP-1693 Added `stopDuration` and `totalDuration` fields in response of Routing API.
+- BEMAP-1693 Added `stopDuration` and `totalDuration` fields to the Routing API response.
 - BEMAP-1699 Added localisation of the routesheet in Dutch (NL) and Polish (PL) languages (see the `RoutingInstruc.text` field in the route sheet response).
 
 **Traceroute:**
@@ -294,7 +294,7 @@ This version includes the following updates:
 ## 2025-09-29 3.49.1
 
 **Routing:**
-- CORESDK-1110: SVS cache expends indefinitely.
+- CORESDK-1110: The SVS cache expands indefinitely.
 
 **EV Smart Routing:**
 - CORESDK-1106: Division by 0 in slope calculation which leads to infinite energy consumption estimation.
@@ -305,22 +305,22 @@ This version includes the following updates:
 
 **Charging Stations:**
 - BEMAP-1529 Fixed the availabilityStatus value of Pool. The value is now `IN_SERVICE_FREE` when only one of station's availability status is `IN_SERVICE_FREE` and others are not `IN_SERVICE_FREE` (e.g., `IN_SERVICE_BUSY`).
-- BEMAP-1550 Updated to make optional the station id filtering when an point id filter is set in API version 1.0.0.
+- BEMAP-1550 Station ID filtering is now optional when a point ID filter is set in API version 1.0.0.
 
 **Routing:**    
 - BEMAP-1422 Added new `MATRIX_FOR_ROUND_OPTIM` option. When using the `MODE_MATRIX` routing mode, this option allows faster matrix computations (by ignoring some coefficients of the matrix) if the returned matrix is intended to be consumed by an external Round Trip Optimization service. 
-- BEMAP-1595 Fixed used destination index of Waypoint when 2 (or more) via element are on the same point.
+- BEMAP-1595 Fixed the used destination index of waypoints when two or more via elements are at the same point.
 
 **Traceroute:**
-- BEMAP-1503 Added new `allowOffRoad` parameter to specify whether the returned route can be include off-roads sections or not (default is true).
-- BEMAP-1595 Fixed used destination index of Waypoint when 2 (or more) via element are on the same point.
+- BEMAP-1503 Added new `allowOffRoad` parameter to specify whether the returned route can include off-road sections (default is true).
+- BEMAP-1595 Fixed the used destination index of waypoints when two or more via elements are at the same point.
 - CORESDK-962 Faster and more robust Traceroute algorithm.
 
 **EV Smart Routing:**
 - BEMAP-1514 Fixed route geometry discontinuities around events (via-points and charging stations).
 - BEMAP-1519 Added toll booth details to the events list and total toll cost to trip summaries.
 - BEMAP-1548 Fixed charging cost. If no currency is specified in the request, the first currency found along the route (from toll costs or charging stations) will be used.
-- BEMAP-1592 Restore fields longitude, latitude, and altitude in route details (API v2) / event details (API v1) and limit to 60 seconds the minimal frequency.
+- BEMAP-1592 Restore fields longitude, latitude, and altitude in route details (API v2) / event details (API v1) and limited the minimum frequency to 60 seconds.
 
 **Documentation:**
 - BEMAP-1523 Added new tutorials for the Routing API.
@@ -334,7 +334,7 @@ This version includes the following updates:
 
 
 **EV Smart Routing:**
-- BEMAP-1508 Fixed `batteryLevel` values in`routeConsumptions` in response to an EV Smart Routing with via-points (the battery level was reset to the initial battery level after each via-point).
+- BEMAP-1508 Fixed `batteryLevel` values in `routeConsumptions` in response to an EV Smart Routing with via-points (the battery level was reset to the initial battery level after each via-point).
 
 **Routing:**
 - BEMAP-1510 Fixed `distanceFromRequest` value of Routing API v1.0.0.
@@ -347,7 +347,7 @@ This version includes the following updates:
 ## 2025-06-11 3.48.1
 
 **Administration:**
-- BEMAP-1505 Fixed account creation. Some fields in HMI are no longer working when creating new accounts.
+- BEMAP-1505 Fixed account creation. Some UI fields no longer work when creating accounts.
 - BEMAP-1507 Fixed charging station provider list in account creation.
 
 
@@ -355,16 +355,16 @@ This version includes the following updates:
 ## 2025-05-30 3.48.0
 
 **Autocomplete:**
-- BEMAP-1470 For Nominatim use the parameter `bound` is set to 1 only when the bounding box is defined in input request. otherwise the `bound` is set to 0 (when the coordinate is used in input request too).
+- BEMAP-1470 For Nominatim, the `bound` parameter is set to 1 only when a bounding box is defined in the request; otherwise the `bound` is set to 0 (when the coordinate is used in input request too).
 
 **Charging cost:**
 - BEMAP-1488 Fixed possible negative estimated charging cost (when the final SoC is less than the current SoC).
 
 **Charging Station:**
-- BEMAP-1455 Added support of "Reliability Score" (Only available for some providers).
+- BEMAP-1455 Added support for "Reliability Score" (Only available for some providers).
 
 **Core:**
-- BEMAP-1444 Added request quota system (by hour, day, week and month and by API). When a quota limit is reached, the concerned API is blocked and an alert notification is sent by email.
+- BEMAP-1444 Added request quota system (by hour, day, week and month and by API). When a quota limit is reached, the affected API is blocked and an alert notification is sent by email.
 
 **EV Smart Routing:**
 - BEMAP-1261 Added support of explicit load curves.
@@ -374,7 +374,7 @@ This version includes the following updates:
 
 **Routing:**
 - BEMAP-1315 Added `waypointIndex` field in `usedDestinations` objects when the `WAYPOINTS_POLYLINE` option is used.
-- BEMAP-1370 Updated Routing API v1.0.0 documentations.
+- BEMAP-1370 Updated the Routing API v1.0.0 documentation.
 
 **Traceroute:**
 - BEMAP-1370 Updated Traceroute API v1.0.0 documentations.
@@ -407,20 +407,20 @@ This version includes the following updates:
 - BEMAP-1410 Removed wrong departureTime field in StopEvent.
 
 **Geocoding:**
-- CORESDK-964: RoadMatch does not return administrative path when matched on an unamed road.
+- CORESDK-964: RoadMatch does not return the administrative path when matched to an unnamed road.
 
 **Mapping:**
 - BEMAP-1420 Fixed configuration packages of WMS capabilities XML files to restore WMS GetCapabilities service.
 
 **Routing:**
-- BEMAP-1408 Added new values to VehicleEmissionClass : `EURO0`, `EURO2_PRC`, `EURO3_PRC`, `EURO6_CO2_1`, `EURO6_CO2_2`, `EURO6_CO2_3`, `EURO6_CO2_4` and `EURO6_CO2_5`.
-- BEMAP-1418 Updated toll cost sum fees (min and max) by rounding to 2 decimals.
+- BEMAP-1408 Added new values to VehicleEmissionClass: `EURO0`, `EURO2_PRC`, `EURO3_PRC`, `EURO6_CO2_1`, `EURO6_CO2_2`, `EURO6_CO2_3`, `EURO6_CO2_4` and `EURO6_CO2_5`.
+- BEMAP-1418 Toll cost totals (min and max) are now rounded to 2 decimal places.
 - CORESDK-958: Fixed possible invalid toll cost calculations (caused by missing information in SVS maps or when fee is applied to all emission types).
 - CORESDK-952: PlanRoute may return an incorrect route with unexpected U-turn.
 
 **Traceroute:**
-- BEMAP-1408 Added new values to VehicleEmissionClass : `EURO0`, `EURO2_PRC`, `EURO3_PRC`, `EURO6_CO2_1`, `EURO6_CO2_2`, `EURO6_CO2_3`, `EURO6_CO2_4, EURO6_CO2_5, EURO6_CO2_3`, `URO6_CO2_4` and `EURO6_CO2_5`.
-- BEMAP-1418 Updated toll cost sum fees (min and max) by rounding to 2 decimals.
+- BEMAP-1408 Added new values to VehicleEmissionClass: `EURO0`, `EURO2_PRC`, `EURO3_PRC`, `EURO6_CO2_1`, `EURO6_CO2_2`, `EURO6_CO2_3`, `EURO6_CO2_4, EURO6_CO2_5, EURO6_CO2_3`, `URO6_CO2_4` and `EURO6_CO2_5`.
+- BEMAP-1418 Toll cost totals (min and max) are now rounded to 2 decimal places.
 - CORESDK-958: Fixed possible invalid toll cost calculations (caused by missing information in SVS maps or when fee is applied to all emission types).
 - CORESDK-952: PlanRoute may return an incorrect route with unexpected U-turn.
 
@@ -429,7 +429,7 @@ This version includes the following updates:
 ## 2025-02-13 3.47.2
 
 **Documentation:**
-- BEMAP-1403 Fixed display issue with some sections in main left menu in compliance with logged account rights and API versions.
+- BEMAP-1403 Fixed display issue with some sections in main left menu according to the logged-in account's rights and API versions.
 
 
 
@@ -439,7 +439,7 @@ This version includes the following updates:
 - CORESDK-932 Optimize search of streets in some big cities such as Roma (Italy).
 
 **Routing:**
-- CORESDK-951 Fixed possible crash when requesting toll cost (This happens with inconsistent toll structures in map data: a Pay per ticket toll followed by a Fix fee toll).
+- CORESDK-951 Fixed possible crash when requesting toll cost (This happens with inconsistent toll structures in map data: a pay-per-ticket toll followed by a fixed-fee toll).
 
 **Documentation:**
 - BEMAP-1391 Added new value `LOW_EM_ZONE` (1500) to the class ID list.
@@ -459,18 +459,18 @@ This version includes the following updates:
 - Assign a default value of 1000 meters to `maxWalkingDistance` parameter (API version 2.0).
 - Updated documentation of Route Details parameters (`routeDetails`) in EV Smart Routing API version 2.0.0.
 - Changed default`allowNaStatus` option to `true` in EV Smart Routing interactive example page.
-- Updated duration of charge time slots to mandatory in EV Smart Routing API version 2.0.0.
-- The `maxAcc` and `maxDec` parameters can by override in all driving modes.
+- The duration of charge time slots is now mandatory in EV Smart Routing API version 2.0.0.
+- The `maxAcc` and `maxDec` parameters can be overridden in all driving modes.
 
 **Land feature:**
 - BEMAP-1350 Fixed missing fields type and values in response of land feature API version 1.0.0.
 
 **Mapping:**
-- Updated URLs of WMS capabilities URLs.
+- Updated the WMS capabilities URLs.
 - BEMAP-1376 Fixed the HTTP header `CacheControl` for WMS, BND, and GNS mapping APIs to allow the Internet browsers to cache the image of map tiles.
 
 **NearPOI:**
-- BEMAP-1305 Fixed `geoserver` parameter was not taking account in NearPOI API.
+- BEMAP-1305 Fixed the `geoserver` parameter not being taken into account in the NearPOI API.
 
 **Routing:**
 - Removed `stringValue` in entry event of Routing response.
@@ -478,25 +478,25 @@ This version includes the following updates:
 - Updated documentation of `cial` field of Routing Vehicle Feature (`RoutingVehicleFtr`).
 
 **Traceroute:**
-- Removed and added  deprecated fields from Traceroute request.
+- Removed some deprecated fields from the Traceroute request and marked others as deprecated.
 - BEMAP-1242 Fixed mandatory indexes when input coordinates are not matched.
 - Added new option `EVT_ENTRY_VALUE_AS_OBJECT` option to Traceroute API.
 
 **Vehicle:**
-- Added new `consumptionWhPerKm` field in response of Vehicle API v1.1.0, to expose the consumption of vehicle in Wh per km (Only callculated when the WLTP full cycle is available).
+- Added new `consumptionWhPerKm` field in response of Vehicle API v1.1.0, to expose the consumption of vehicle in Wh per km (Only calculated when the WLTP full cycle is available).
 - Added support of `variant` and `year` to Get Level Vehicle Info API in version 1.1.0.
 - Added new `plugAndAutoCharge` field in response of Vehicle API version 1.1.0.
 
 **Weather:**
 - Added Weather API documentation.
-- Added date and time filter on current weather and forecast. The returned response contains only the time slot for an asked date and time. Empty array and no object when no time slot is found in data source.
+- Added date and time filter on current weather and forecast. The response contains only the time slot for the requested date and time. If none is found, an empty array is returned.
 
 **Documentation:**
 - Improved documenation of (Autocomplete API)`addressDetails` and `coordinate` parameters.
-- Improved documenation of cookie session (`SESSION` and `JSESSIONID`).
+- Improved the session-cookie documentation (`SESSION` and `JSESSIONID`).
 - Fixed typos in Authentication documentation.
 - Fixed display of enumeration list in table cell of documentations.
-- Removed SOAP-RPC in documentation. The API XML SOAP-RPC is now deprecated and it will be removed in future releases.
+- Removed SOAP-RPC in documentation. The XML SOAP-RPC API is now deprecated and it will be removed in future releases.
 - Removed Swagger support. It will be replaced by a new Swagger library in a future release.
 - Fixed other various typos in documentation.
 
@@ -526,7 +526,7 @@ This version includes the following updates:
 ## 2024-08-02 3.45.5
 
 **Traceroute:**
-- BEMAP-1224 Fixed values of usedDestinationIdx field when waypoint polyline option is enabled. When input coordinates cannot be match on road, the used destination index was wrong in some weypoints.
+- BEMAP-1224 Fixed values of usedDestinationIdx field when waypoint polyline option is enabled. When input coordinates could not be matched to a road, the used destination index was wrong for some waypoints.
 
 
 
@@ -536,47 +536,47 @@ This version includes the following updates:
 - BEMAP-1232 Fixed maximumResult(s) field name in API v1.0.0. Added field name alternatives "maximumResults" and "maximumResult" in request.
 
 **Traceroute:**
-- BEMAP-1224 Fixed values of usedDestinationIdx field when waypoint polyline option is enabled. When input coordinates cannot be match on road, the used destination index was wrong in some weypoints.
+- BEMAP-1224 Fixed values of usedDestinationIdx field when waypoint polyline option is enabled. When input coordinates could not be matched to a road, the used destination index was wrong for some waypoints.
 
 
 
 ## 2024-07-24 3.46.2
 
 **Core**
-- CORESDK-805 Fixed geocoder issue with multiple roads in a same city but in different postal code areas : only one result returned if no postal code specified in the request.
-- CORESDK-799 Fixed car pool routes were not authorized in trace route. Also car pool routes should be authorized for all routings in emergency mode.
+- CORESDK-805 Fixed geocoder issue with multiple roads in the same city but in different postal code areas : only one result returned if no postal code specified in the request.
+- CORESDK-799 Fixed an issue that prevented carpool routes in TraceRoute. Carpool routes should also be permitted for emergency-mode routing.
 
 
 
 ## 2024-07-24 3.45.4
 
 **Core**
-- CORESDK-805 Fixed geocoder issue with multiple roads in a same city but in different postal code areas : only one result returned if no postal code specified in the request.
+- CORESDK-805 Fixed geocoder issue with multiple roads in the same city but in different postal code areas : only one result returned if no postal code specified in the request.
 
 
 
 ## 2024-06-26 3.46.1
 
-> Notes: The Swagger will be removed in next release 3.47.0.
+> Notes: Swagger will be removed in the next release (3.47.0).
 
 **Autocomplete:**
-- BEMAP-1188 Upgrade Nominatim in compliance with last usage policies.
+- BEMAP-1188 Upgraded Nominatim to comply with the latest usage policies.
 
 **Charging Station:**
 - BEMAP-1187 Removed additional id from the `operatorId` field for DeftPower provider.
 
 **Core:**
-- BENAVJO24-274 Prevent brute-force attack authentication.
+- BENAVJO24-274 Added protection against brute-force authentication attacks.
 
 **Documentation:**
-- The Swagger will be removed in next release 3.47.0.
+- Swagger will be removed in the next release (3.47.0).
 - BENAVJO24-275 Strengthen security of Swagger.
 
 
 
 ## 2024-05-31 3.46.0
 
-> Notes: The right and role `Natural Geocoding` are automatically upgraded in new rights and roles `Autocomplete` and `Use autocomplete as autosuggest` for all accounts. The right and role `Natural Geocoding` keep existing but do not give access to the autocomplete service, but only the natural-geocoding service.
+> Notes: The right and role `Natural Geocoding` are automatically migrated to the new rights and roles `Autocomplete` and `Use autocomplete as autosuggest` for all accounts. The right and role `Natural Geocoding` still exist but no longer grant access to the autocomplete service, but only the natural-geocoding service.
 
 **Admin:**
 - BEMAP-1171 Fixed show button in report section for customer accounts.
@@ -590,7 +590,7 @@ This version includes the following updates:
 
 **Core:**
 - BEMAP-1069 Updated versions of Spring Framework, Spring Data and MongoDB driver.
-- BEMAP-1102 Added log when CoreSDK raise IllegalStateException.
+- BEMAP-1102 Added logging when CoreSDK raises an IllegalStateException.
 - BEMAP-1086 Database migration of `Natural geocoding` right to `Autocomplete` and `Use autocomplete as autosuggest` rights and roles.
 - BEMAP-1118 Added new right and service role `Autocomplete` and new right and option role `Use autocomplete as autosuggest`.
 - Updated database version to 23.
@@ -606,13 +606,13 @@ This version includes the following updates:
 - Added Flutter API and documentation.
 
 **EV Smart Routing:**
-- Prevent from empty geometry or geometry with single coordinate.
+- Prevented empty geometries and geometries with a single coordinate.
 
 **NearPOI:**
 - BEMAP-1173 Fixed Internal error during NearPOI.
 
 **Reports:**
-- BEMAP-1142 Use `Autosuggest lookup` term instead `Autosuggest search`.
+- BEMAP-1142 Use the term `Autosuggest lookup` instead of `Autosuggest search`.
 
 **Traffic:**
 - BEMAP-1138 Add documentation of internal formats.
@@ -626,7 +626,7 @@ This version includes the following updates:
 ## 2024-04-25 3.45.3
 
 **Core**
-- Fixed telemetric for BND and WMS protocols.
+- Fixed telemetry for the BND and WMS protocols.
 - Added telemetric for mapping cache store.
 
 
@@ -649,7 +649,7 @@ This version includes the following updates:
 - BeMap-1116 Added internal feature of language parameter support.
 
 **EV Smart Routing:**
-- BEMAP-1115 Fixed issue when two contiguous via have the same coordinates. 
+- BEMAP-1115 Fixed issue when two consecutive vias have the same coordinates. 
 
 
 
@@ -666,10 +666,10 @@ This version includes the following updates:
 - BEMAP-1044 Updated EV Smart Routing tutorial in compliance with EV Smart Routing API version 2.0.0.
 
 **EV Smart Routing:**
-- BEMAP-885 Added new API version 2.0.0, this API expose the journey with events along the route. An event can be the start point, the route, a charge step, and more.
+- BEMAP-885 Added API version 2.0.0, which exposes the journey with events along the route. An event can be the start point, the route, a charge step, and more.
 
 **Routing:**
-- BEMAP-1080 Added an exception message when a road-block not match a road of map data.
+- BEMAP-1080 Added an exception message when a roadblock does not match any road in the map data.
 
 
 
@@ -677,7 +677,7 @@ This version includes the following updates:
 
 **Admin:**
 - Better management of multiple environments order.
-- The HTML reports kept now the display order (removed async load o f HTML components).
+- HTML reports now keep their display order (removed asynchronous loading of HTML components).
 
 **Charging Station:**
 - BEMAP-1067 Fixed Deftpower request generation with connectortypes parameter.
@@ -699,7 +699,7 @@ This version includes the following updates:
 - Fix for Incorrect route results due to bad vehicle weight conversion between what was stored in the database and what was provided to the engine for the route calculation.
 - Core: Correction of behavior: if "No motorway option" is selected; motorways should not be suggested, even to reach pools at rest stops.
 - Core: Fix for returning the alternative routes in the right order (fastest first).
-- Core: Fix for potential crash during calculations when 2 waypoints are closed to each other
+- Core: Fix for potential crash during calculations when 2 waypoints are close to each other
 - Core- Change:  Increased map-matching radius applied to charge pools for EV route computation to avoid `NO_REACHABLE_STEP_POINT` as much as possible.
 - Core: Fix for potential use cases where the returned energy consumption was “NaN”
 
@@ -711,9 +711,9 @@ This version includes the following updates:
 - Add an error message if the route is not possible to execute (related to SUPPORT-229)
 - SUPPORT-209: Added new options to the routing service to avoid tunnel, bridge during map matching.
 - Fixed returned value of `usedOrder` field of API Routing v1.0.0.
-- Core: Time to response Improvement for route calculations with alternative routes option.
+- Core: Improved response time for route calculations with alternative routes option.
 - Core: Fix for routes calculations failures when a route contains one or more off-road sections
-- Core: Correction of blocked passages where all are ignored with emergency mode. But only those that do not apply to emergency should be ignored
+- Core: Fixed an issue in which emergency-mode routing ignored all blocked passages; only restrictions that do not apply to emergency vehicles should be ignored.
 - Core: Fix for closed roads that were not considered in emergency mode use cases.
 
 **TraceRoute:**
@@ -761,7 +761,7 @@ This version includes the following updates:
 
 **EV Smart Routing:**
 - Added provider rights validation before EV routing calculation.
-- Implementation change: When using the forced charge functionality, the load could reach 100% if the user imposed stop time was significant.
+- Implementation change: When using the forced charge functionality, the battery could be charged to 100% if the user-imposed stop time was long enough.
 - Fixed EvSmartRouting scenario where an EV route was not returned when maximum speed recommendation was enabled and no charge was required.
 - Fixed possible segmentation error when calculating EV routes with alternatives.
 - Improved EV routing algorithm (with alternate routes) when 'no motorway' criteria is specified.
@@ -779,24 +779,24 @@ This version includes the following updates:
 ## 2023-04-26 3.42.0
 
 **Mapping:**
-- A new gray level graphic chart has been added.
+- A new grayscale map style has been added.
 
 **Traceroute:**
 - Sample (v1.0.0): Fixed incorrect zoom on the itinerary bounding box.
 
 **EvVehicles database:**
-- Evolution of the Ev Vehicle database to ease its use and improve the content in several use cases such as:
+- Improved the EV vehicle database to make it easier to use and improve the content in several use cases such as:
   - Ev Truck profiles
   - Quality controls
   - Automatic and manual database updates
 
 **Charging Station:**
 - The radius of the charging stations search is now limited to 150 kilometers.
-- New EVSE tags to non-standard OCPI model: This tag is a custom field that can be completed to add any kind of additional information related to the charging station
+- New EVSE tags to non-standard OCPI model: This tag is a custom field that can be filled in to add any kind of additional information related to the charging station
 
 **EV Smart Routing:**
-- Fixed possible error in SoC calculation (SoC at arrival may be inferior to expected arrival SoC).
-- New Optimisation criteria: The economic Mode. By going with this option, the system will provide a list of classified routes starting from the most to the least economic one.
+- Fixed possible error in SoC calculation (SoC at arrival may be lower than the expected arrival SoC).
+- New Optimisation criteria: The economic Mode. By going with this option, the system returns a list of routes ranked from most to least economical.
 - Please note that the `extraPayload` field used in an evSmartRouting request has been replaced by `payload` field.
 
 
@@ -869,12 +869,12 @@ This version includes the following updates:
 ## 2022-12-15 3.39.0
 
 **Charging Station:**
-- Added management of invalid parse format in OCPI.
+- Added handling of invalid formats when parsing OCPI data.
 - Added new mode `LOCAL_IFNOPOOLS_REMOTE`.
 - Updated connector types
 
 **Traceroute:**
-- Fixed BEMAP-539: manage not matched coordinate on off-road (used).
+- Fixed BEMAP-539: handle unmatched off-road coordinates.
 
 **NearPoi:**
 - Fixed BEMAP-538 by adding the error message management and display.
@@ -892,7 +892,7 @@ This version includes the following updates:
 
 **Core:**
 - Admin:
-  - Display of EV terminal suppliers already assigned
+  - Display of charging station providers already assigned
 
 
 
@@ -921,7 +921,7 @@ This version includes the following updates:
 - Fixed issue BEMAP-466 about the event marker time value.
 - Fixed issue BEMAP-467, missing statisticJamFactor field.
 - Fixed routesheet text with double quote.
-- Added length from segment length to the traffic element for statistic (BEMAP-462).
+- Added the segment length to traffic elements for statistical calculations (BEMAP-462).
 - Added traffic signs information in event array with new option `EVT_TRAFFIC_SIGNS`.
 - Added routesheet verbosity levels with new options `ROUTESHEET_VERBOSE_LOW`, `ROUTESHEET_VERBOSE_MEDIUM`, `ROUTESHEET_VERBOSE_HIGH`.
 - Added capability to return the prohibited driving maneuvers with new option `EVT_PROHIBITED_DRIVING`.
@@ -932,7 +932,7 @@ This version includes the following updates:
 - Fixed issue BEMAP-466 about the event marker time value.
 - Fixed issue BEMAP-467, missing statisticJamFactor field.
 - Fixed routesheet text with double quote.
-- Added length from segment length to the traffic element for statistic (BEMAP-462).
+- Added the segment length to traffic elements for statistical calculations (BEMAP-462).
 - Added traffic signs information in event array with new option `EVT_TRAFFIC_SIGNS`.
 - Added routesheet verbosity levels with new options `ROUTESHEET_VERBOSE_LOW`, `ROUTESHEET_VERBOSE_MEDIUM`, `ROUTESHEET_VERBOSE_HIGH`.
 - Added capability to return the prohibited driving maneuvers with new option `EVT_PROHIBITED_DRIVING`.
@@ -967,7 +967,7 @@ This version includes the following updates:
 - Added support of OCPI sub operator.
 
 **Documentation:**
-- Updated documentation of Land feature by adding the introduce text.
+- Updated documentation of Land feature by adding the introductory text.
 
 **Traffic:**
 - Rename the current thread only when traffic is debug level.
@@ -991,7 +991,7 @@ This version includes the following updates:
 ## 2022-09-08 3.34.1
 
 **Documentation:**
-- Updated documentation examples to use addressLabel field of autocompplete.
+- Updated documentation examples to use addressLabel field of autocomplete.
 
 **Core:**
 - Fixed Update/Install script when the diff is prompted.
@@ -1006,15 +1006,15 @@ This version includes the following updates:
 **Charging Station:**
 - Fixed next offset computation of OCPI full download.
 - Fixed target of stable symbolic link of SVS splitter tool, used by the EVSE SVS export.
-- Added support of charing pool max results with local base (MongoDB).
+- Added support of charging pool max results with local base (MongoDB).
 - Added support and log of OCPI X-Total-Count header.
-- Added more log to OCPI provider for debug.
+- Added more logging to the OCPI provider for debugging.
 - Added more log to OCPI PATCH API input request for debug. Capability to detect and log one location id, EVSE id, and connector id.
 - Changed the frequency of EVSE merging (mix pool of BeNomad EVSE database) to `EVERY_MONTH`.
 
 **Core:**
 - Admin:
-  - Added new fields transport type, height, width, length, and weight to the vehicle from (in configuration group section).
+  - Added new fields transport type, height, width, length, and weight to the vehicle form (in the configuration group section).
 
 
 
@@ -1040,7 +1040,7 @@ This version includes the following updates:
 ## 2022-08-16 3.33.1
 
 **Charging Station:**
-- Fixed too verbose log when an pool was updated from OCPI dynamic update.
+- Fixed too verbose log when a pool was updated from OCPI dynamic update.
 - Fixed the samples in documentation of geocoding for batch job service (version 1.0). 
 
 
@@ -1108,7 +1108,7 @@ This version includes the following updates:
 **Charging Station:**
 - Add retry mechanism for OCPI download.
 - Save charge passes in dedicated table at download to reduce response time.
-- Fix DB-361: added new ISO country code finder base on map matching.
+- Fix DB-361: added a new ISO country code finder based on map matching.
 - Set pool country code when available for remote providers.
 - Added full tariffs download into cache for OCPI, kept the one-by-one tariff download if full download is not supported.
 - Exporter:
@@ -1134,7 +1134,7 @@ This version includes the following updates:
 ## 2022-06-28 3.30.1
 
 **Vehicles:**
-- Fixed the issue BEMAP-362 removed duplicates returned values of charger power.
+- Fixed BEMAP-362: removed duplicate charger power values.
 
 
 
@@ -1152,12 +1152,12 @@ This version includes the following updates:
 
 **Routing:**
 - Added new route-sheet translations (DE, ES, and IT).
-- Add support for statistic traffic.
+- Added support for statistical traffic.
 - Updated isochrone option to use forward by default.
 
 **Core:**
 - Updated version of docker entry-point script to avoid bad parsing of --deref option on Debian 11.
-- Fixed DW-1127: deserialization of ObjectID when find filename of SVS.
+- Fixed DW-1127: deserialization of ObjectID when finding the SVS file name.
 - Documentation:
   - Updated documentation of Routing API Service v1.
   - Added version number of server software in bottom of main menu.
@@ -1169,7 +1169,7 @@ This version includes the following updates:
 
 **Core**:
 - Fix Core SDK:
- - Fixed Jira DW-1127 Deserialization of ObjectID when find filename of SVS.
+ - Fixed Jira DW-1127 Deserialization of ObjectID when finding the SVS file name.
 
 
 
@@ -1235,7 +1235,7 @@ This version includes the following updates:
 - Add new EV POI download API.
 
 **Core**:
-- Updated HTTP Helper library from 1.0.0 to 1.2.0
+- Updated the HTTP Helper library from 1.0.0 to 1.2.0
 - Updated HTTP Helper library from 1.0.0 to 1.1.0.
 - Updated PreProd configuration to enable connect file.
 - Updated dev configuration to use HERE 2022.1
@@ -1299,7 +1299,7 @@ This version includes the following updates:
 **Mapping**:
 - Fixed mapping transparent layers of here geoserver.
 - Added support of default layers for land feature and WMS GetFeatureInfo.
-- Set BeNomad Light graphical chart defined as default.
+- Set the BeNomad Light map style as the default.
 - Updated BeNomad Light graphical chart.
 - Updated mapping sample page to display the previous default chart.
 
@@ -1313,7 +1313,7 @@ This version includes the following updates:
 
 **Core**:
 - Fixed charset UTF-8 (replaced utf8 by utf-8).
-- Replaced HTTP Helper source code by a dédicated library HTTP Helper.
+- Replaced HTTP Helper source code by a dedicated library HTTP Helper.
 - Added jmx remote rmi port defined to 8998.
 - Added configuration model properties to simplify the configuration.
 - Updated bgis env scripts.
@@ -1321,7 +1321,7 @@ This version includes the following updates:
 - Updated documentation by adding `START_MODE` feature.
 - Updated change log format.
 - Admin:
-  - Added capability to enable/disable the imporation of vehicles as CSV file format.
+  - Added capability to enable/disable the import of vehicles from CSV files.
 
 
 
@@ -1346,16 +1346,16 @@ This version includes the following updates:
   - Updated arrivalTime by using the new native SDK method `getTotalTime()` of route.
 
 **Documentation**:
-- Fixed bug #3561: The via settings is used even another tab is selected.
+- Fixed bug #3561: The via settings are used even when another tab is selected.
 - Updated EV smart routing sample page to support new fields of via.
 - Updated documentation.
-- Updated documentation of vias field with engery routing destination.
+- Updated documentation of vias field with energy routing destination.
 - Updated rendering of step-point address in EV smart routing example.
 
 **Core**:
 - Updated timeout of Watchdog.
 - Updated maintenance mail template and form.
-- Updated EV upload of administration part by adding UUID check.
+- Updated EV upload in the administration section by adding UUID check.
 
 
 
@@ -1365,7 +1365,7 @@ This version includes the following updates:
 - Added new graphical chart called `benomadLight` and stored in chart folder `chart-benomad-light-1_0`.
 
 **Autocomplete:**
-- Added support of other error description come from HERE HLP server.
+- Added support for other error descriptions coming from the HERE HLP server.
 
 **Charging Station:**
 - Fixed bug #3464: fix Here HLP charging stations current type.
@@ -1375,7 +1375,7 @@ This version includes the following updates:
 - Updated API of algorithms list to expose the default algorithm name key.
 
 **Documentation:**
-- Added example to display map using BeMap API licked to the selected geoserver and graphical style..
+- Added example to display map using the BeMap API linked to the selected geoserver and map style.
 - Updated example of display map styles using OpenLayer 4.
 - Updated mapping example menu.
 
@@ -1384,23 +1384,23 @@ This version includes the following updates:
 ## 2021-10-19 3.23.0
 
 **Autocomplete:**
-- Fixed bug #3450: fixed issue when addressDetails is enable and HERE HLP APIv7 lookup return not found address (400) error.
+- Fixed bug #3450: fixed issue when addressDetails is enabled and the HERE HLP APIv7 lookup returns an address-not-found (400) error.
 - Fixed bug: when addressDetails is enable, the HERE HLP APIv7 lookup is called now with id parameter URL encoding.
 
 **Charging Station:**
 - Updated EVSE SVS exporter by replacing the attribute header info provider by extra provider.
-- Added a maximum corridor radius to remote provider. If the request radius is over accepted radius server provider the system switch to a virtual corridor (multiple request based on circle).
+- Added a maximum corridor radius to remote provider. If the requested radius exceeds the radius accepted by the provider's server, the system switches to a virtual corridor (multiple circle-based requests).
 - Updated HERE HLP provider to respect the maximum URL length (2048 characters) by simplifying the coordinates.
 
 **EvSmartRouting:**
 - Fixed bug #3428: remove comparison of connector current type and charging point current type.
 - Fixed bug #3427: in V3, support validation of pools with null station id or null charging point id (Here).
-- Added new field `stepPointPlugingTime` in request to taking into account of pluging time in each stop.
+- Added new field `stepPointPlugingTime` in the request to take plugging time into account at each stop.
 - Added new field `allowMaxSpdReco` in request to allow the calculated maximum speed.
 - Added new field `maxSpeed` in response object `stepPoint` and `matchedInfo` to expose the calculated maximum speed.
 
 **Currency:**
-- Fixed issue when the downloading raise an exception, the currencies already stored in database is now available.
+- Fixed: when the download raises an exception, the currencies already stored in the database are now still available.
 - Updated the frequency of new download data from every day to every week.
 
 **Documentation:**
@@ -1409,7 +1409,7 @@ This version includes the following updates:
 - Renamed previous configuration example with `tutorial` prefix.
 
 **Core:**
-- Fixed bug #3462: BeMap 3.22 distributed version cannot start. The EvCriterion class is move into common model package (front-end).
+- Fixed bug #3462: BeMap 3.22 distributed version cannot start. The EvCriterion class was moved into common model package (front-end).
 - Added new tutorial about enabling traffic info.
 - Renamed previous configuration example with `tutorial` prefix.
 - Updated sample of EV smart routing.
@@ -1430,7 +1430,7 @@ This version includes the following updates:
 - Updated graphical chart `bnd_g-server-chart-4_0` with country name display at scale 2250.000 (1250.000 before update).
 
 **RouteHorizon:**
-- Added new service to calculation the horizon information of road.
+- Added a new service to calculate road horizon information.
 - Added new right `ROLE_ROUTEHORIZON`.
 
 **Charging Station:**
@@ -1450,7 +1450,7 @@ This version includes the following updates:
 - Fix bug #3412: Fix group config filtering.
 
 **Reverse geocoding:**
-- Fixed bug #3417: The returned value of street number field is now support alpha-numeric with BenomadReverseGeocodingService.
+- Fixed bug #3417: The returned value of street number field now supports alphanumeric values with BenomadReverseGeocodingService.
 - Fixed: Opposite street number value of postal address object of service version 1.0.0.
 
 **IsAlive:**
@@ -1459,7 +1459,7 @@ This version includes the following updates:
 **Core:**
 - Fixed test on enable field of ClearFolderByDayAction class used in `backend-scheduler.cfg.xml` configuration file.
 - Added server name to maintenance section of administration part.
-- Added support of connect.ncf file. If the file cannot exist it will be created at first start. Disabled by default.
+- Added support of connect.ncf file. If the file does not exist, it is created at first start. Disabled by default.
 - Updated maintenance e-mail template.
 - Updated Docker entry point script to prevent from 0 environment variables.
 - Updated Docker updater script to perform a copy of configuration files keeping owner for files that do not exist in the destination.
@@ -1469,7 +1469,7 @@ This version includes the following updates:
 ## 2021-08-23 3.21.1
 
 **Core:**
-- Fixed automatic login performance issue whit BeMap server without database support.
+- Fixed automatic login performance issue with the BeMap server without database support.
 
 
 
@@ -1534,13 +1534,13 @@ This version includes the following updates:
 - Fixed bug #3366: Event battery level adjustment in compliance with step-point departure battery level.
 
 **Vehicle:**
-- Fixed findVehicule charger power filter.
+- Fixed the findVehicule charger power filter.
 
 
 
 ## 2021-07-01 3.17.0
 
-> WARNING! In service version 1.0 of Geocoding and Geocoding for batch, the wrong field name `postalCode` of `GeocodingItem` element is renamed by `postalAddress`.
+> WARNING! In service version 1.0 of Geocoding and Geocoding for batch, the wrong field name `postalCode` of `GeocodingItem` element is renamed to `postalAddress`.
 
 
 **Geocoding:**
@@ -1549,7 +1549,7 @@ This version includes the following updates:
 
 **Charging Station:**
 - Fixed possible issue with OCPI providers and field name of AdditionalGeoLocation used by `related_locations` field of Location.
-- Fixed providers with `responseTimeWarning` configuration variables. Removed duplicate fields, this configuration variable is provider by an abstract class.
+- Fixed providers with `responseTimeWarning` configuration variables. Removed duplicate fields, this configuration variable is provided by an abstract class.
 
 **EVSmartRouting:**
 - Updated vehicle energy profile with regenerative braking feature.
@@ -1558,7 +1558,7 @@ This version includes the following updates:
 **Core:**
 - Fixed export EV vehicle as CSV or JSON: The character `,` in export file name are replaced by `_`.
 - Fixed SMTP TLS protocol connection used by mailing (reports, user account expiration, monitoring SVS files expiration, etc). This issue appear in version 3.14 with the switch from Java JVM from `Oracle 1.8.0_191` to `AdoptOpenJDK 1.8.0_292`.
-- Added new field to override the configuration default geo-server for an user. When the logged user send a request without geo-server or with 'default' value, the geo-server defined in user account will be used.
+- Added new field to override the configuration default geo-server for a user. When the logged-in user sends a request without geo-server or with 'default' value, the geo-server defined in user account will be used.
 - Added vehicle search by UUID in administration part.
 - Added automatic clean of TaskSync database entries.
 - Updated Docker updater to version 1.2.0.
@@ -1578,7 +1578,7 @@ This version includes the following updates:
 - Added support of non-numeric exit number to text route-sheet generator.
 
 **EVSmartRouting:**
-- Added new field 'algo' to select algorithm will be used to perform the route calculation.
+- Added new field 'algo' to select the algorithm used to perform the route calculation.
 
 **Core:**
 - Added new configuration capability to merge keys and values of configuration.meta file to configuration.properties file.
@@ -1595,7 +1595,7 @@ This version includes the following updates:
 
 
 **Charging Station:**
-- Fixed charging station mixer by define the field "dbId" to null to force the creation of new pool in database.
+- Fixed charging station mixer by setting the "dbId" field to null to force the creation of new pool in database.
 
 **EVSmartRouting:**
 - Set to ignore valid field of coordinate in error response.
@@ -1646,7 +1646,7 @@ This version includes the following updates:
 
 **EVSmartRouting:**
 - Fix bug #3308: Exclude charging station with from available status set to NA.
-- Added new parameter minBatStrict. If set to `true`, the minBatLvl and minArrivalBatLvl parameters will applied strictly. The values cannot be reduced when next step-point is available in near km. False by default.
+- Added new parameter minBatStrict. If set to `true`, the minBatLvl and minArrivalBatLvl parameters are applied strictly. The values cannot be reduced when the next step point is available within a few km. False by default.
 
 **Routing:**
 - Added support of native SDK method isochrone with 2 coordinates to build the isochrone polygon representing the area that can be reached through the road network starting from start, ending at stop, and with a given limit of time or distance or energy.
@@ -1674,7 +1674,7 @@ This version includes the following updates:
 - Enhance filter autocomplete.
 
 **EVSmartRouting:**
-- Fix bug #3305: Added capability to propose à different minimal charge level to reduce the number of charge when the first found step-point is to near from the start or previous step-point. 
+- Fix bug #3305: Added capability to propose a different minimum charging level to reduce the number of charging stops when the first step point found is too close to the start or previous step point. 
 
 **API service v1.0.0:**
 - Added value `; charset=utf-8` to the HTTP header Content-type. Example for JSON format: `Content-type: application/json; charset=utf-8`
@@ -1693,13 +1693,13 @@ This version includes the following updates:
 - Added validation of location coordinate for OCPI protocol, the valid longitude range is -180 to 180 and the valid latitude range is -90 to 90. If the coordinate is not validated the location (pool) will be ignored.
 
 **EVSmartRotuing:**
-- Added more accuracy on polyline for the first, vias, and last coordinates.
+- Improved polyline accuracy at the first, via and last coordinates.
 
 **Routing:**
-- Added more accuracy on polyline for the first, vias, and last coordinates.
+- Improved polyline accuracy at the first, via and last coordinates.
 
 **Traceroute:**
-- Added more accuracy on polyline for the first, vias, and last coordinates.
+- Improved polyline accuracy at the first, via and last coordinates.
 
 **Documentation:**
 - Added Land Feature service example.
@@ -1739,11 +1739,11 @@ This version includes the following updates:
 - Added new option `START_AT_RADIUS` to start research directly at radius passed in parameter.
 
 **EVSmartRouting:**
-- Fix bug #3257: Updated capability to find start or stop coordinates on another roads when the input coordinates match a road cannot be accessible by the routing network (OSM).
+- Fix bug #3257: Start or stop coordinates can now be matched to other roads when the input coordinates lie on a road that is inaccessible from the routing network (OSM).
 - Added the field operatorId to step-point. 
 
 **Routing:**
-- Added to instruction of route-sheet a literal text can be used by a text-to-speech engine.
+- Added text to route-sheet instructions for use by a text-to-speech engine.
 
 
 
@@ -1766,7 +1766,7 @@ This version includes the following updates:
 **Charging Station:**
 - Updated charging station example page, added auto-complete search tool to find longitude/latitude from postal address.
 - Bug fix in charging station with depthOfPath set to `POOL_MAP` and connectors filters parameter.
-- Added country code to pool are stored into the local database. 
+- Added the country code to pools stored in the local database. 
 - Bug fix on regex operator of filters parameter.
 
 **EVSmartRouting:**
@@ -1815,7 +1815,7 @@ This version includes the following updates:
 
 **Charging Station:**
 - Added generic depth of path filter into the charging station service.
-- Added new value `PATH_POOL_MAP` to depth of path level, will be use for display pool on map.
+- Added new value `PATH_POOL_MAP` to depth of path level, will be used to display pools on the map.
 - Added bbox parameter to define the bounding box can be used with `PATH_POOL_MAP` for display pool on map.
 - Updated charging station example page, removed the depth of path JavaScript filter.
 
@@ -1827,7 +1827,7 @@ This version includes the following updates:
 ## 2020-12-07 3.3.2
 
 **Charging Station:**
-- Fix downloading every days.
+- Fixed the daily download.
 
 **Core:**
 - Added API to send an maintenance e-mail to users.
@@ -1878,8 +1878,8 @@ This version includes the following updates:
 **EVSmartRouting:**
 - Added new field cnnTypeId to step point -> chargingPower object.
 - Added a filter on selected connectorTypes of step point -> charging point object.
-- Updated EV Smart Routing algorithm to prefer an step-point of journey forward.
-- Added Special case to select the charge power for Combo CSS Type 1/2 DC connector. This connector is compliance with DC and AC.
+- Updated EV Smart Routing algorithm to prefer step points further along the journey.
+- Added Special case to select the charge power for Combo CSS Type 1/2 DC connector. This connector supports both AC and DC.
 
 **Core:**
 - Updated database data model of EV vehicles.
@@ -1947,7 +1947,7 @@ This version includes the following updates:
 - Added enableDatasheet and datasheet field to vehicle info list service to expose in encrypted data the vehicle model data.
 
 **Routing:**
-- Added new mode `MODE_MATRIX` can computes a n x n matrix of path weights between every pairs of a set of points. path weights are defined in seconds if fastest mode, meters if shortest mode, and Wh if eco mode. This mode only fill the length, duration, and energyConsumption fields.
+- Added the new `MODE_MATRIX` mode, which computes an n × n matrix of path weights between every pair of points in a set. path weights are defined in seconds if fastest mode, meters if shortest mode, and Wh if eco mode. This mode only fills the length, duration, and energyConsumption fields.
 - Added Geo-element type to events to get the road administrative level like main road, secondary road, etc.
 
 **Trace route:**
@@ -1959,7 +1959,7 @@ This version includes the following updates:
 - Added Geo-element type to events to get the road administrative level like main road, secondary road, etc.
 
 **Core:**
-- Replace support of SQL database (MySQL, PosgreSQL, etc.) by MongoDB.
+- Replace support of SQL database (MySQL, PostgreSQL, etc.) by MongoDB.
 - Updated administration part.
 - Replaced default Tomcat port:
   - HTTP port from 8080 to 8380.
@@ -1984,7 +1984,7 @@ This version includes the following updates:
 - Added capability to export the traffic info data to files (one per country code).
 - Re-factoring of traffic high-lighter and create an traffic geometry parser.
 - Re-factoring of merge process.
-- Added dedicated merge tool for City of New-York to Tomtom and HERE ML Incident to ML Realtime.
+- Added dedicated merge tool for City of New York to TomTom and HERE ML Incident to ML Realtime.
 - Updated traffic configuration to use the multi-polyline and merge tool (parsed).
 
 
@@ -1998,13 +1998,13 @@ This version includes the following updates:
 - Added support of corridor research for charging station service.
 
 **EVReachableArea:**
-- Bug fix #3045: used only the max speed of vehicle when value is superior to 0 and inferior or equal to the routing maximum speed.
+- Bug fix #3045: used only the max speed of vehicle when the value is greater than 0 and less than or equal to the routing maximum speed.
 
 **EVSmartRouting:**
 - Added support of charging station search by corridor.
 - Bug fix on events battery level, use the current level of battery for first element.
 - Bug fix #3046: prevent from negative charge.
-- Bug fix #3045: used only the max speed of vehicle when value is superior to 0 and inferior or equal to the routing maximum speed.
+- Bug fix #3045: used only the max speed of vehicle when the value is greater than 0 and less than or equal to the routing maximum speed.
 - Bug fix #3038: don't use the radius charging station request if a valid step-point is found.
 
 **Traffic:**
@@ -2042,7 +2042,7 @@ This version includes the following updates:
 - Added summary calculation of journey arrival time.
 - Added more precision of arrival time for each step-ppoints.
 - Added duration of travel between the current step-point and previous step-point or start point in seconds.
-- Added driving style/mode; ECO, NORMAL, SPORT, and CUSTOM to define the max acceleration, deceleration, limit the maximum of speed and speed ponderations.
+- Added driving style/mode; ECO, NORMAL, SPORT, and CUSTOM to define the max acceleration, deceleration, limit the maximum speed, and speed weightings.
 - Added support of AD / DC.
 
 **Routing:**
@@ -2062,7 +2062,7 @@ This version includes the following updates:
 - Added new service to compute the reachable area of an electric vehicle. The service returns the geometry of the area.
 
 **EVSmartRouting:**
-- Added new service to perform a routing calculation dedicated to the electrical vehicle. Returns the rout with all needed step points charger.
+- Added new service to perform a routing calculation dedicated to the electrical vehicle. Returns a route with all required charging step points.
 
 **NatGeocoding:**
 - Added new service natgeocoding to perform a geocoding from a textual postal address (free text).
@@ -2108,11 +2108,11 @@ This version includes the following updates:
 - Added new service called "IsAlive" will be used for HTTP monitoring, with quick test of internal components.
 
 **Charging time:**
-- Added a new service called ChargingTime to perform a calculation of charging time for a electrical vehicle.
+- Added a new service called ChargingTime to perform a calculation of charging time for an electric vehicle.
 
 **Charging station:**
 - Added a new field called numberOfParkingSpace in outputs of charging station service.
-- Added filtration on pool ID, station ID, and point ID.
+- Added filtering by pool ID, station ID and point ID.
 
 **Geocoding:**
 - Disable the limitation of mandatory country value when the bounding box is set.
@@ -2120,7 +2120,7 @@ This version includes the following updates:
 - Added some limitation on bounding box, see GeoServerInfo service to get the limitation values.
 - Added new field exact street number to indicate if the location corresponds exactly to the required street number.
 - Added support of alpha street number.
-- Added support of language code on 3 digits (also available on 2 digits).
+- Added support for 3-letter language codes (2-letter codes are still supported).
 - Added the exact coordinate of a POI or street number (if address points are available).
 - Added state and county values in output of geocoding service.
 - Added details of relevance score for country, city, postal code and street (place) fields.
@@ -2145,8 +2145,8 @@ This version includes the following updates:
 **Routing:**
 - Remove limitation in isochrone for `ECO_ENERGY` criteria.
 - Disable by default the avoid U-Turn for all Via routing calculation.
-- Replaced the simple corridor geometry by a several polygons. The corridor can be composed of several polygons, the first is the main geometry of the corridor. the next is the extrusion hole.
-- Bug fix: Correction of length nd duration value in used destinations when the first and second destinations are the same.
+- Replaced the simple corridor geometry with several polygons. The corridor can be composed of several polygons, the first is the main geometry of the corridor. the next is the extrusion hole.
+- Bug fix: Fixed the length and duration values in used destinations when the first and second destinations are the same.
 - Bug fix: Prevent from out of index when no route is found.
 - Added new field maxSpeed to define the maximum speed and type (ETA, CAL, or ALL).
 - Added new fields in used destination: z, zIsSet, heading, headingIsSet, speed, speedIsSet, time, sat, radius, ignorePoint, ignoreTrafficDirections, ignoreRoadBlocks, ignoreRestrictions, avoidUTurn, useStartAngle, useStopRoadSide, and mandatory.
@@ -2157,7 +2157,7 @@ This version includes the following updates:
 - Added cumulative consumption in EnergySample of event structure.
 - Added real-time traffic, predictive traffic, and historical traffic.
 - Added a work around to disable the hole in corridor geometry.
-- Added optimized function of optimization trip options.
+- Added an optimized function for the trip optimization options.
 - Added capability to return the postal address of matched input coordinates, use the new option `REVGEO_POSTAL_ADDRESS` to enable.
 
 **Trace route:**
@@ -2165,7 +2165,7 @@ This version includes the following updates:
 - Removed first algorithm version of trace route (option `ALGO_EXP0`).
 - Tagged criteria parameter as deprecated.
 - Tagged options `ALGO_EXP0` and `ALGO_EXP1` as deprecated.
-- Replaced the simple corridor geometry by a several polygons. The corridor can be composed of several polygons, the first is the main geometry of the corridor. the next is the extrusion hole.
+- Replaced the simple corridor geometry with several polygons. The corridor can be composed of several polygons, the first is the main geometry of the corridor. the next is the extrusion hole.
 - Added new field maxSpeed to define the maximum speed and type (ETA, CAL, or ALL).
 - Added new fields in used destination: z, zIsSet, heading, headingIsSet, speed, speedIsSet, time, sat, radius, ignorePoint, ignoreTrafficDirections, ignoreRoadBlocks, ignoreRestrictions, avoidUTurn, useStartAngle, useStopRoadSide, and mandatory.
 - Added OpenLR representation of route geometry.
@@ -2188,7 +2188,7 @@ This version includes the following updates:
 
 **Core:**
 - Removed class CoordinateGpsInfo, the time and sat fields are moved into the CoordinateGps class.
-- Bug fix of (JSIV) #2154: The methods valueOfIsoCode2 and valueOfIsoCode3 of LanguageCode class not work.
+- Bug fix of (JSIV) #2154: The methods valueOfIsoCode2 and valueOfIsoCode3 of the LanguageCode class did not work.
 - Prevent from map data file name without any extension.
 - Replace the remote procedural call used by ACL audit logger by a simple database insertion (Hibernate save), new fields server, cluster and transport type.
 - Optimization on login authentication process.
@@ -2200,14 +2200,14 @@ This version includes the following updates:
 
 
 **Geocoding:**
-- Bug fix #2007: Prevent from crash when too much possibilities are found during the research.
+- Bug fix #2007: Prevent from crash when too many possibilities are found during the search.
 
 
 
 ## 2017-05-15 2.8.8 (39397.39145.39145) ![Build passed](images/badge-build-released.svg)
 
 **Mapping:**
-- Bug fix #1956: By default the simple rule of mapping cache let pass through (don't use the cache) when no styles parameters is set. Now the styles or layers parameters is not required by the simple rule mapping cache to work.
+- Bug fix #1956: By default the simple rule of mapping cache bypassed the cache when no styles parameter was set. The styles or layers parameters are no longer required by the simple rule mapping cache to work.
 
 
 
@@ -2256,11 +2256,11 @@ This version includes the following updates:
 
 **Routing:**
 - Bug fix #1943: NPE only when 2 destinations coordinates are set and the options `WAYPOINTS` and `WAYPOINTS_POLYLINE` are set.
-- Bug fix #1945: Wrong field in JSON output of Trace route service. The field `polylineIndex` are duplicate. Renamed the first field `polylineIndex` to `usedDestinationIndex`.
+- Bug fix #1945: Wrong field in JSON output of Trace route service. The field `polylineIndex` were duplicated. Renamed the first field `polylineIndex` to `usedDestinationIndex`.
 
 **Trace route:**
 - Bug fix #1943: NPE only when 2 destinations coordinates are set and the options `WAYPOINTS` and `WAYPOINTS_POLYLINE` are set.
-- Bug fix #1945: Wrong field in JSON output of Trace route service. The field "polylineIndex" are duplicate. Renamed the first field "polylineIndex" to "usedDestinationIndex".
+- Bug fix #1945: Wrong field in JSON output of Trace route service. The field "polylineIndex" were duplicated. Renamed the first field "polylineIndex" to "usedDestinationIndex".
 
 
 
@@ -2269,7 +2269,7 @@ This version includes the following updates:
 **Routing:**
 - Bug fix: clear the exclusion zones after routing calculation.
 - Bug fix: wrong indexes in used destination index of way-point.
-- Added support of avoid country codes. Set a list of country codes will be excluded by routing calculation.
+- Added support of avoid country codes. Sets a list of country codes to exclude from the route calculation.
 
 
 
@@ -2282,19 +2282,19 @@ This version includes the following updates:
 - Added new service charging station.
 
 **Routing:**
-- Bug fix #1928: Wrong value "NaN" in filed average speed. When the trip is too short, the route time and/or length are 0 values. The calculation of average speed result of NaN.
-- Added energy consumption with end of autonomy calculation and energy consumption samples.
+- Bug fix #1928: Wrong value "NaN" in the average speed field. When the trip is too short, the route time and/or length are 0 values. The average speed calculation resulted in NaN.
+- Added energy consumption with calculation of the point where the range is exhausted and energy consumption samples.
 - Added speedType to defines if max speed should be used for route calculation and/or for route time estimation (ETA) (default = ALL).
 
 **Trace route:**
-- Bug fix #1927: "Used destination" indexes of waypoints in response are wrong when the trip begin by a several unmatched coordinates (like off-road or private area).
-- Bug fix #1928: Wrong value "NaN" in filed average speed. When the trip is too short, the route time and/or length are 0 values. The calculation of average speed result of NaN.
-- Added energy consumption with end of autonomy calculation and energy consumption samples.
+- Bug fix #1927: "Used destination" indexes of waypoints in response are wrong when the trip begins with several unmatched coordinates (like off-road or private area).
+- Bug fix #1928: Wrong value "NaN" in the average speed field. When the trip is too short, the route time and/or length are 0 values. The average speed calculation resulted in NaN.
+- Added energy consumption with calculation of the point where the range is exhausted and energy consumption samples.
 - Added speedType to defines if max speed should be used for route calculation and/or for route time estimation (ETA) (default = ALL).
 
 **Traffic:**
 - Remove CBConseil parser.
-- Change the merging process between HERE real-time and HERE incident XML flux. 
+- Change the merging process between the HERE real-time and HERE incident XML feeds. 
 
 **Core:**
 - Removed BeNomad Licensing certificate support.
@@ -2316,29 +2316,29 @@ This version includes the following updates:
 - Added support of new conditional speed limit type, SCHOOL and ADVISORY.
 
 **Routing:**
-- Remove old French eco-taxe option and feature.
-- Added new output structure called "event" can replace the old "detailed polyline".
+- Removed the old French eco-tax option and feature.
+- Added new output structure called "event", which can replace the old "detailed polyline".
 - Added elevation of route geometry exposed by the new event structure.
 - Added new options for routing, trace route, and rebuild route services: `EVENT`, `EVT_DUPLICATE_FILTER`, `EVT_ROAD_FEATURE`, `EVT_ELEVATION`, `EVT_SEGMENT_INFO`, `EVT_POLYLINE`, `EVT_CHARGING_STATION`.
 - Added support to search charging station when the electrical vehicle was out of range and returns the list in output.
-- Added new criteria `ECO_ENERGY`.
+- Added the new criterion `ECO_ENERGY`.
 - Return the traffic delay only when the Traffic or Traffic Patterns options is set.
 
 **Trace route:**
-- Remove old French eco-taxe option and feature.
-- Added new output structure called "event" can replace the old "detailed polyline".
+- Removed the old French eco-tax option and feature.
+- Added new output structure called "event", which can replace the old "detailed polyline".
 - Added elevation of route geometry exposed by the new event structure.
 - Added new options for routing, trace route, and rebuild route services: `EVENT`, `EVT_DUPLICATE_FILTER`, `EVT_ROAD_FEATURE`, `EVT_ELEVATION`, `EVT_SEGMENT_INFO`, `EVT_POLYLINE`, `EVT_CHARGING_STATION`.
 - Added support to search charging station when the electrical vehicle was out of range and returns the list in output.
-- Added new criteria `ECO_ENERGY`.
+- Added the new criterion `ECO_ENERGY`.
 
 **Rebuild route:**
-- Remove old French eco-taxe option and feature.
-- Added new output structure called "event" can replace the old "detailed polyline".
+- Removed the old French eco-tax option and feature.
+- Added new output structure called "event", which can replace the old "detailed polyline".
 - Added elevation of route geometry exposed by the new event structure.
 - Added new options for routing, trace route, and rebuild route services: `EVENT`, `EVT_DUPLICATE_FILTER`, `EVT_ROAD_FEATURE`, `EVT_ELEVATION`, `EVT_SEGMENT_INFO`, `EVT_POLYLINE`, `EVT_CHARGING_STATION`.
 - Added support to search charging station when the electrical vehicle was out of range and returns the list in output.
-- Added new criteria `ECO_ENERGY`.
+- Added the new criterion `ECO_ENERGY`.
 
 **Protocols:**
 - Added support of authentication by URL parameters, by default appid and appcode parameters can receive the login and password.
@@ -2463,7 +2463,7 @@ This version includes the following updates:
 - Update OpenLayers demo interface to display on get feature request only activated layers attributes, like traffic info or truck attributes.
 
 **Core:**
-- Added ACL geoservers constrains.
+- Added ACL geoserver constraints.
 - Update stored procedure for ACL Audit Logger.
 
 **Back-Office:**
@@ -2486,7 +2486,7 @@ This version includes the following updates:
 - Bug fix: Coverage bounding box, wrong minimal values.
 - Added Copyright URL, supplier terms and supplier terms URL.
 - Added statistics counters of coverage SVS files.
-- Sort coverage list by alphabetic order.
+- Sorted the coverage list in alphabetical order.
 
 **Traffic:**
 - Force Alert-C code value to 437 when jam percent is 100%.
@@ -2540,8 +2540,8 @@ This version includes the following updates:
 - Bugfix: Some icons never disappear on map with HERE MLIncident XML flux.
 - Bugfix: Change the "Jam section style" values of bean "traffic.objectIdHighlighterBean" to prevent from hole between two style.
 - Added support for the new version 3.1.2 of HERE MLRealtimer XML flux.
-- Added server configuration filter on low jam factor element, define a minimal value of jam factory, under this value the element will be ignored.
-- Added new parameter "minJamFactor" of traffic HTTP Rest API to define a minimal value of jam factory, under this value the element will be ignored.
+- Added server configuration filter on low jam factor element, define a minimum jam factor value, under this value the element will be ignored.
+- Added new parameter "minJamFactor" of traffic HTTP Rest API to define a minimum jam factor value, under this value the element will be ignored.
 
 **Layers Info:**
 - Added country names for coverage list.
@@ -2557,7 +2557,7 @@ This version includes the following updates:
 
 **Tools:**
 - POI converter:
-  - Bugfix: Cluster data replication issue, cause un-accessibility to the tool.
+  - Bugfix: Cluster data replication issue that made the tool inaccessible.
 
 **Core:**
 - Remove support of JSR94 and JDrools for mapping cache "validators". 
@@ -2575,11 +2575,11 @@ This version includes the following updates:
 ## 2015-03-24 2.1.0 (31693.31677.31677) ![Build passed](images/badge-build-released.svg)
 
 **Reverse geocoding:**
-- Added support of extended postal codes. The research of extended postal codes was only enable for country with the right class id in map data.
+- Added support of extended postal codes. Extended postal code search was only enabled for countries with the right class ID in the map data.
 - Added new field, distance from the request coordinate.
 
 **Batch reverse geocoding:**
-- Added support of extended postal codes. The research of extended postal codes was only enable for country with the right class id in map data.
+- Added support of extended postal codes. Extended postal code search was only enabled for countries with the right class ID in the map data.
 - Added new field, distance from the request coordinate.
 
 **LandFeature:**
@@ -2634,30 +2634,30 @@ This version includes the following updates:
 ## 2015-01-29 2.0.0 (31158.31150.31091) ![Build passed](images/badge-build-released.svg)
 
 **Mapping:**
-- Bugfix #1456: The accepted value of BGCOLOR parameter does't respect the standard WMS 1.1.1 or 1.3.0. Now the it's OK. Examples of possible values: FEFFFF, 0xFEFFFF, 0XFEFFFF, #FEFFFF, #0xFEFFFF, #0XFEFFFF.
+- Bugfix #1456: The accepted value of BGCOLOR parameter did not comply with the WMS 1.1.1 or 1.3.0 standard. This is now fixed. Examples of possible values: FEFFFF, 0xFEFFFF, 0XFEFFFF, #FEFFFF, #0xFEFFFF, #0XFEFFFF.
 - Added MappingSwitchService to select the mapping renderer by the layers name.
 
 **Reverse geocoding:**
-- Disable the test of longitude and latitude with zero values. The native SDK will not returns any exception when the longitude and latitude are set to zero.
+- Disable the test of longitude and latitude with zero values. The native SDK will not return any exception when the longitude and latitude are set to zero.
 - Added limitation of maximum radius value.
 - New algorithm for radius increment step-by-step when no item are found.
-- Change the behavior of maxResult parameter: If not defined the parameter maxResult is equals to 1. If maxResult is inferior to 1 no limits will be used.
+- Change the behavior of maxResult parameter: If not defined, maxResult defaults to 1. If maxResult is inferior to 1 no limits will be used.
 
 **Batch reverse geocoding:**
-- Disable the test of longitude and latitude with zero values. The native SDK will not returns any exception when the longitude and latitude are set to zero.
+- Disable the test of longitude and latitude with zero values. The native SDK will not return any exception when the longitude and latitude are set to zero.
 - Added limitation of maximum radius value.
 - New algorithm for radius increment step-by-step when no item are found.
-- Change the behavior of maxResult parameter: If not defined the parameter maxResult is equals to 1. If maxResult is inferior to 1 no limits will be used.
+- Change the behavior of maxResult parameter: If not defined, maxResult defaults to 1. If maxResult is inferior to 1 no limits will be used.
 
 **LandFeature:**
-- Bugfix: By default the all class superior to 1852 is used.
+- Bugfix: By default, all classes above 1852 are used.
 - Bugfix: Add CDATA to gml:name tag XML of BND protocol.
 - Ignore the non-numeric layers names for filter of SVS classes used by the Land Feature service.
 
 **Routing:**
 - Bugfix: taxSectionIdx data. Resolve the issue when the first index and last index are the same.
 - Bugfix #0001263: In mode 1 to N, N to 1, N to N: Catch the exceptions for inclusion in the list of results.
-- Disable the test of longitude and latitude with zero values. The native SDK will not returns any exception when the longitude and latitude are set to zero.
+- Disable the test of longitude and latitude with zero values. The native SDK will not return any exception when the longitude and latitude are set to zero.
 - Update limitation of maximum radius value.
 - Added support of ignore restrictions, u-turn, etc for routing destination (Waypoint).
 - Added support of ADR tunnel categories.
@@ -2667,7 +2667,7 @@ This version includes the following updates:
 - Added duplicates filter for detailed polyline points.
 - Added custom data field in destination and used destination.
 - Added polyline index for each routing instructions.
-- Added `REVGEO_STRICT_DISABLE` option to change the behavior when a coordinate (via) does't can be found for modes: 1 to n, n to 1, and n to n. The exception `ViaNotMatchException` is replace by the `exceptionMessage` field of the UsedDestinations.
+- Added `REVGEO_STRICT_DISABLE` option to change the behavior when a coordinate (via) cannot be found for modes: 1 to n, n to 1, and n to n. The exception `ViaNotMatchException` is replaced by the `exceptionMessage` field of the UsedDestinations.
 - Added support of way-points used by the embedded devices.
 - Added support of way-points polyline used by the embedded devices.
 
@@ -2691,7 +2691,7 @@ This version includes the following updates:
 - Added support of way-points polyline used by the embedded devices.
 
 **Traffic info:**
-- Skip a update process if the country coverage is not found in the source data-set.
+- Skip an update process if the country coverage is not found in the source data-set.
 
 **GeoServerInfo (new service for soap-rpc and json-rpc):**
 - Added list of service limit.
@@ -2715,7 +2715,7 @@ This version includes the following updates:
 **Core:**
 - Bug fix: When an image cannot be rendered an image with error message will be generated with the right output file format.
 - Bug fix: Dead lock on traffic info and other services.
-- Prevent from dead lock when Traffic info service is enable and massive request are called at same time.
+- Prevent from dead lock when Traffic info service is enable and a large number of requests are made at the same time.
 - Update configuration model.
 - Update all java libraries.
 - Update JVM to 1.7.x.
@@ -2751,19 +2751,19 @@ This version includes the following updates:
 
 **Routing:**
 - Mark as deprecated the euroEmiClass field. This field is replaced by a value of "vf" parameter (RoutingVehicleFeature).
-- The `ECO_TAX` option calculate the eco-tax only for French country.
+- The `ECO_TAX` option calculates the eco-tax only for France.
 - Added support of Tax cost.
 - Added support of satellites number for gps coordinates.
 
 **Trace route:**
 - Mark as deprecated the euroEmiClass field. This field is replaced by a value of "vf" parameter (RoutingVehicleFeature).
-- The `ECO_TAX` option calculate the eco-tax only for French country.
+- The `ECO_TAX` option calculates the eco-tax only for France.
 - Added support of Tax cost.
 - Added support of satellites number for gps coordinates.
 
 **Rebuild route:**
 - Mark as deprecated the euroEmiClass field. This field is replaced by a value of "vf" parameter (RoutingVehicleFeature).
-- The `ECO_TAX` option calculate the eco-tax only for French country.
+- The `ECO_TAX` option calculates the eco-tax only for France.
 - Added support of Tax cost.
 - Added support of satellites number for gps coordinates.
 
@@ -2801,7 +2801,7 @@ This version includes the following updates:
 - Bug fix: Coordinates inversion in `EX_GeographicBoundingBox` of WMS 1.1.1 and 1.3.0 protocols.
 - Bug fix: Issue #1016: GIF format with transparency color.
 - Bug fix: Wrong error message when the Crs/Srs are not found.
-- Bug fix: Add SRS and CRS tags in Layrs part of getCapabilities service for the protocols WMS 1.1.1 and WMS 1.3.0. 
+- Bug fix: Add SRS and CRS tags in the Layers section of getCapabilities service for the protocols WMS 1.1.1 and WMS 1.3.0. 
 - Bug fix #1128: fix the inversion of westBoundLongitude, eastBoundLongitude value of `EX_GeographicBoundingBox` tag. Add SRS and CRS tag for each layers in WMS 1.1.1 and 1.3.0 protocols.
 
 **Geocoding:**
@@ -2853,10 +2853,10 @@ This version includes the following updates:
 - Continue the research of address reverse geocoding on each styles if no address are found.
 
 **Layers Info:**
-- Added list of coverage with country code and bonding box for each entry.
+- Added list of coverage with country code and bounding box for each entry.
 
 **Demo pages:**
-- Bug fix: Wrong time of route. Fix the around bug in the timeFormat part of XSLT files (fr and en).
+- Bug fix: Wrong time of route. Fixed a rounding issue in the `timeFormat` part of XSLT files (fr and en).
 - Update javascript API to support Microsoft IE 10 for Windows 7.
 - Upgrade OpenLayers client.
 - Added Leaflet client.
@@ -2865,14 +2865,14 @@ This version includes the following updates:
 - Remove double quote for all numeric value in all JSON outputs.
 
 **Protocol WMS:**
-- Added a waring if REQUEST is forget.
+- Added a warning if REQUEST is missing.
 
 **Core:**
 - Bug fix: Fix correlation for type VT (`VEHICLE_TYPE`) of conditional speed limit.
 - Use default protocol version (1.1.1) for WMS if the "version" parameter is not set.
 - Rename DirictionFlow to DirectionFlow in class model.
 - Added possibility to change the filename of template for the WMS GetCapabilities service protocols. 
-- Added more precision on speed values when the unity is imperial system.
+- Added more precision on speed values when the unit system is imperial.
 - Added file (backend-geocore.cfg.xml) with list of country uses imperial system for speed limit.
 - Added right `ROLE_TRACEROUTE`.
 - Added support for HTTP POST with multi-part mime type.
@@ -2955,7 +2955,7 @@ This version includes the following updates:
 - Added support of the !& operator (ie bitwise NAND operator) for signed and unsigned attribute conditions (ie "1234 !& H0F").
 - Fixed core SDK issue #587: Multi-threading issue in Planner class (Planning routes from different threads could lead to a crash).
 - Fixed core SDK issue #582: In very rare cases the RouteSheet.build may return false.
-- Fixed core SDK issue #601: avoidUTurns argument of Planner.planRoute with waypoints is not welled handled.
+- Fixed core SDK issue #601: avoidUTurns argument of Planner.planRoute with waypoints is not handled well.
 - Fixed core SDK issue #616: The "toSI" field of a route instruction is sometimes invalid.
 - Fixed core SDK issue #615: Chained restrictions are sometimes ignored (Route may go through a chained restriction).
 - Fixed core SDK issue #635: Routing makes a useless detour (When start point and stop point are on two connected road elements with a gate in the middle and there is
@@ -3008,7 +3008,7 @@ This version includes the following updates:
 
 
 ## 2011-07-15 1.3.0
-- Replace OpenLayers 2.8 per OpenLayers 2.11RC1.
+- Replaced OpenLayers 2.8 with OpenLayers 2.11RC1.
 - Add OpenScales 1.2.1 sample.
 - Add compatibility with web browser cache.
 - Add Multi-output format support for the same protocol/service.
@@ -3020,9 +3020,9 @@ This version includes the following updates:
 - Add v-trafic protocol output (beta).
 - Add TmcId / ObjectId cache.
 - Add Junit Test for Traffic Info system.
-A- Add Junit Test for GeoCoding with Csv file support.
+- Added a JUnit test for geocoding with CSV file support.
 - Update Junit Test.
-- Bug fixing:- Memory leak in JSIV 3.3.0 replaced by JSIV 3.4.0.
+- Fixed a memory leak in JSIV 3.3.0 by upgrading to JSIV 3.4.0.
 
 
 

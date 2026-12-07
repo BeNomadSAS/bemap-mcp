@@ -235,7 +235,7 @@ are engine-level methods and exist on all three engines.
 
 ### Gotchas
 
-- **Registering `onMarker` per marker in a loop over a large set.** Thousands of individual listeners is slow. Use `onMarkers` once and branch on `evt.bemapObject`.
+- **Registering `onMarker` per marker in a loop over a large set.** Thousands of individual listeners are slow. Use `onMarkers` once and branch on `evt.bemapObject`.
 - **`queryRenderedFeatures` returning nothing where you can clearly see something.** It only sees *rendered* features — check the layer id, the zoom range, and any active filter. A feature hidden by `setFilter` is not there as far as this call is concerned.
 - **Using `queryRenderedFeatures` on Leaflet or OpenLayers.** MapLibre only; warns once and returns an empty array.
 - **Dragging with no callback.** The object moves and your model does not. The callback is where you persist the new position.

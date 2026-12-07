@@ -31,7 +31,7 @@ When the route is not feasible an text message is returned.
 
 #### Examples
 
-A matrix 4 x 4 (n x n):
+A 4 x 4 matrix (n x n):
 ```csv
 "";7.41059,43.73446;7.15376,43.72189;7.15092,43.66244;7.12901,43.62986
 7.41059,43.73446;0;2817;2004;2244
@@ -40,7 +40,7 @@ A matrix 4 x 4 (n x n):
 7.12901,43.62986;2167;1444;646;0
 ```
 
-The values depend to the optimization criteria (see `criterias` parameter for more details).
+The values depend on the optimization criteria (see `criterias` parameter for more details).
 
 * `FASTEST`: first value is duration (in seconds) of calculated route.
 * `SHORTEST`: first value is length (in meters) of calculated route.
@@ -58,7 +58,7 @@ A matrix 4 x 4 (n x n) with MATRIX_COMPLEMENT option:
 7.12901,43.62986;2167:268435455;1444:268435455;646:4784;0:0
 ```
 
-The complement value are separated by the `:` colon character. the values depend to the optimization criteria (see `criterias` parameter for more details).
+The complement values are separated by the `:` colon character. The values depend on the optimization criteria (see `criterias` parameter for more details).
 
 * `FASTEST`: first value is duration (in seconds) and second is length (in meters) of calculated route.
 * `SHORTEST`: first value is length (in meters) and second is duration (in seconds) of calculated route.

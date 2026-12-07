@@ -1,11 +1,11 @@
 # Weather
 
-Provide the current weather and forecast.
+Provides the current weather and forecast.
 
 
 
 ## Sample
-For more details, see the documentation API for [Weather](index.html#subpage-rest_1_0_0-weather-service.md).
+For more details, see the API documentation for [Weather](index.html#subpage-rest_1_0_0-weather-service.md).
 
 <style>
 #responseContainer {

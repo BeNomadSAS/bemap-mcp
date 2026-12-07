@@ -27,7 +27,7 @@ cost --> estimation
 Each box of the diagram is one call, and each arrow is data you carry from one call to the next:
 
 1. **Charging Station search** locates the stations around a coordinate. Pick the connector the driver is going to plug into: the answer holds both the identifiers naming that connector at the operator, and its technical characteristics.
-2. **Charging Station Tariffs** returns the prices of that exact connector. It is asked with the three identifiers of step 1, so it answers for one connector and not for the whole station.
+2. **Charging Station Tariffs** returns the prices of that exact connector. It is called with the three identifiers of step 1, so it returns the price for one connector and not for the whole station.
 3. **Vehicle** provides the vehicle key. It is a one-off call: get the key once and reuse it for every estimation.
 4. **Charging Cost** puts everything together. From the vehicle and the connector it works out how long the charge takes and how much energy it needs, then prices that energy with the tariff of step 2.
 
@@ -116,7 +116,7 @@ Response (only the fields used by this tutorial are shown, and one of the pool's
 - `connectorTypes[].operatorId` is the identifier of the physical connector at the operator, used to ask for its tariffs;
 - `connectorTypes[].id` is the **BeMap connector type** identifier (see the [connector glossary](index.html#page-glossary-chargingstation-connectors.md)), used to price the charge.
 
-💡 The `timeZone` is what makes a time based tariff (night rate, week-end rate…) resolve to the right local time. Always carry it over.
+💡 The `timeZone` is what makes a time-based tariff (night rate, week-end rate…) resolve to the right local time. Always carry it over.
 
 ---
 ## 💳 Step 2 – Get the tariffs (Charging Station Tariffs service)
@@ -212,7 +212,7 @@ This tariff carries no `minPrice` or `maxPrice`: they are sent only when the tar
 ---
 ## 🎯 Step 3 – Pick the tariff to apply
 
-One connector can be sold under several tariffs, so `items` may contain **several entries for the same link**. Several entries are not always several tariffs, though: for the link above the service answers nine items, three stored copies of one AD_HOC tariff, each repeated three times. The copies share their `providerTariffId` and differ in `id` and `updateDate` (here also in `chargePass` and in the order of `tariffItems`). Keep one entry per `providerTariffId`, the one with the latest `updateDate`.
+One connector can be sold under several tariffs, so `items` may contain **several entries for the same link**. Several entries are not always several tariffs, though: for the link above the service returns nine items, three stored copies of one AD_HOC tariff, each repeated three times. The copies share their `providerTariffId` and differ in `id` and `updateDate` (here also in `chargePass` and in the order of `tariffItems`). Keep one entry per `providerTariffId`, the one with the latest `updateDate`.
 
 Then pick one tariff, and only one, before computing a cost:
 
@@ -356,7 +356,7 @@ The timestamp `1781526600000` stands for 2026-06-15 14:30, local time of `Europe
 | `batChargeLvl`            | Battery level reached, in %                                     |
 | `chargingCost.currency`   | Currency of the amounts, after conversion into `cur` when needed |
 | `chargingCost.withoutVat` | Amount before taxes                                             |
-| `chargingCost.includeVat` | Amount taxes included                                           |
+| `chargingCost.includeVat` | Amount including taxes                                           |
 
 🔎 **Checking the numbers.** The session lasts 1765 s, which is below the `minDuration` of 3600 s, so the first tariff item never applies. The second item prices the whole energy, rounded up to its step of 1000 Wh (`minAmount`, see below):
 
@@ -406,7 +406,7 @@ If no item matches, the dimension is simply not billed.
 | `startDate` / `endDate`       | Date window, `yyyy-MM-dd`                                               |
 | `dayOfWeek`                   | `MONDAY` … `SUNDAY`                                                     |
 
-Time and date restrictions can only be resolved when `time` is provided. Without it, they are ignored rather than treated as unmatched, so that a purely time based tariff does not silently return a cost of zero.
+Time and date restrictions can only be resolved when `time` is provided. Without it, they are ignored rather than treated as unmatched, so that a purely time-based tariff does not silently return a cost of zero.
 
 ### `minAmount`, `minPrice` and `maxPrice`
 
@@ -426,9 +426,9 @@ When `cur` differs from `charges[].currency`, both amounts are converted with th
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
 | `Connector type ID is not found.`          | `cnnTypeId` is not a BeMap connector type id. Take it from `connectorTypes[].id`.                       |
 | `INVALID_ARGUMENT`, `Invalid request`      | A text value in a number field, such as an `operatorId` (`combo-ccs-eu_2`) sent as `cnnTypeId`.         |
-| `chargingTime` far longer than expected    | `cnnTypeId` was filled with a numeric `operatorId` (some operators use `1`, `2`…) instead of `connectorTypes[].id`. The service does not check `cnnTypeId` against `currentType` and `power`: it prices the charge on that connector type and answers `200`. In the example of step 6, `1` instead of `38` gives 20727 s instead of 1765 s, and 107.09 € instead of 18.67 €, because the time-based item then applies. |
+| `chargingTime` far longer than expected    | `cnnTypeId` was filled with a numeric `operatorId` (some operators use `1`, `2`…) instead of `connectorTypes[].id`. The service does not check `cnnTypeId` against `currentType` and `power`: it prices the charge on that connector type and returns `200`. In the example of step 6, `1` instead of `38` gives 20727 s instead of 1765 s, and 107.09 € instead of 18.67 €, because the time-based item then applies. |
 | `Vehicle '…' cannot be found.`             | The vehicle key is unknown or not granted to your account.                                              |
-| `Error found in one of charge object: the to battery level must superior to the current battery level.` | `toBatLvl` is lower than `curBatLvl`. A level outside 0–100 has its own message (`…the current battery level must be superior to 0.`, `…cannot be superior to 100.`). All are sent with the code `MissingParameterServiceException`, although no parameter is missing. |
+| `Error found in one of charge object: the to battery level must be greater than or equal to the current battery level.` | `toBatLvl` is lower than `curBatLvl`. A level outside 0–100 has its own message (`…the current battery level must be greater than or equal to 0.`, `…cannot be greater than 100.`). All are sent with the code `MissingParameterServiceException`, although no parameter is missing. |
 | `Temperature is out of range, -50 to 100.` | `temperature` must be given in °C.                                                                      |
 | No `chargingCost` in the estimation        | `tariffs` is empty or missing. The service still answers `200`, with the time and the energy but no cost, although the specification marks `tariffs` as required. |
 | Cost is `0`                                | The tariff was not active at `time` (`startDateTime` / `endDateTime`), or no item matched the session.  |

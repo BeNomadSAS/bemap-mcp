@@ -4,7 +4,7 @@
 Perform route computations through an inter-connected road network.
 
 ## Sample
-For more details see the documentation API of [Routing](index.html#subpage-rest_0_9_0-routing-bnd.md).
+For more details see the API documentation of [Routing](index.html#subpage-rest_0_9_0-routing-bnd.md).
 <style>
 .label-custom {
  display: block;
@@ -486,7 +486,7 @@ bemap.sample.init = function() {
 
 ## Code
 #### __Class initialization__
-Call `bemap.Geocoder` class and use context `bemapMainCtx` like a parameter.
+Call `bemap.Routing` class and use context `bemapMainCtx` as a parameter.
 
 See the context example creation [page](index.html#subpage-jsapi_1_0_0-js-authentication.md).
 
@@ -498,29 +498,29 @@ See the context example creation [page](index.html#subpage-jsapi_1_0_0-js-authen
 ```
 
 #### __Compute method__
-Call `compute` method and use `elements` like a parameter.
+Call `compute` method and use `elements` as a parameter.
 
-See below for more details how to create `elements` object:
+See below for more details on how to create `elements` object:
 
 ##### __geoserver__ : map geoserver (in example used `bemapMainCtx` object)
 
 ##### __request__ :  object with all request data
-For more details see the documentation API of [Routing](index.html#subpage-rest_0_9_0-routing-bnd.md).
+For more details see the API documentation of [Routing](index.html#subpage-rest_0_9_0-routing-bnd.md).
 
 * __``destinations``__: list (array) of ``bemap.Coordinate(longitude, latitude)`` is mandatory request parameter minimum 2
 
 
-* __``criterias``__: list (array) of criterias used to perform the routing calculation like shortest, fastest.
+* __``criterias``__: list (array) of criteria used to perform the routing calculation like shortest, fastest.
 
    * `AVOID_FERRIES`: Finds a route with no ferry.
-   * `AVOID_MOTORWAYS`: Finds a route with no motor way.
+   * `AVOID_MOTORWAYS`: Finds a route with no motorway.
    * `AVOID_TOLLS`: Finds a route with no toll.
    * `FASTER`: Optimization on time.
    * `FASTEST`: Optimization on time, same as FASTER.
    * `SHORTEST`: Optimization on distance.
    * `AVOID_UNPAVED`: Finds a route with no unpaved roads.
    * `AVOID_CROSSING_BORDER`: Finds a route without country border crossing (if possible).
-   * `CARPOOL`: Finds a route which may go through roads reserved to car-pooling.
+   * `CARPOOL`: Finds a route which may go through roads reserved for car-pooling.
    * `ECO_ENERGY`: Optimization on energy consumption.
 
 
@@ -532,18 +532,18 @@ For more details see the documentation API of [Routing](index.html#subpage-rest_
 * __``options``__: List (array) of one or more options.
 
   * `ROUTESHEET`: Return the route sheet.
-  * `ROUTESHEET_VERBOSE_LOW`: Low level of verbose for the route sheet (default).
-  * `ROUTESHEET_VERBOSE_MEDIUM`: Medium level of verbose for the route sheet.
-  * `ROUTESHEET_VERBOSE_HIGH`: High level of verbose for the route sheet.
+  * `ROUTESHEET_VERBOSE_LOW`: Low level of verbosity for the route sheet (default).
+  * `ROUTESHEET_VERBOSE_MEDIUM`: Medium level of verbosity for the route sheet.
+  * `ROUTESHEET_VERBOSE_HIGH`: High level of verbosity for the route sheet.
   * `POLYLINE`: Return the polyline (geometry) of itinerary (By default).
   * `DETAILED_POLYLINE`: Return the polyline (geometry) of itinerary with more information for each sub-segment.
-  * `POLYLINE_INDEX`: Enable the index calculation of used destination on the polyline.
+  * `POLYLINE_INDEX`: Enable the index calculation of used destinations on the polyline.
   * `TRAFFIC`: Use the traffic info for routing.
   * `TRAFFIC_PREDICTIVE`: Use the predictive traffic info for routing.
-  * `TRAFFIC_PATTERNS`: Use the traffic patterns for routing. Require the additional `departureTime` parameter.
+  * `TRAFFIC_PATTERNS`: Use the traffic patterns for routing. Requires the additional `departureTime` parameter.
   * `REVGEO_STRICT_DISABLE`: Disable the exception event when a coordinate entry is not found.
   * `REVGEO_POSTAL_ADDRESS`: Return the postal address of matched input coordinates.
-  * `EVENT`: Enable structure of events on road. See `EVT_` other values.
+  * `EVENT`: Enable the structure of events on the road. See `EVT_` other values.
   * `EVT_ROAD_FEATURE`: Add road feature information.
   * `EVT_ELEVATION`: Add elevation of road segments.
   * `EVT_ELEVATION2`: Add elevation of road segments (other representation of data).
@@ -559,7 +559,7 @@ For more details see the documentation API of [Routing](index.html#subpage-rest_
   * `EVT_TRAFFIC_SIGNS`: Enable the traffic sign information in event structure.
 
 
-* __``transportType``__: List (array) of one or more options.Define the transportation mode: Car, pedestrian, truck, etc.
+* __``transportType``__: List (array) of one or more options. Define the transportation mode: Car, pedestrian, truck, etc.
    * `PEDESTRIAN`: Pedestrian.
    * `BICYCLE`: Bicycle.
    * `MOTORCYCLE`: Motorcycle.
@@ -582,7 +582,7 @@ This parameter is comma-separated list, see below the details of parameter forma
 
 
 ##### __success__ : callback function to get response from server
-* `response`: ``bemap.Routing`` object, parsed response in form of object. Find the details of fields response on the [dedicated page](index.html#subpage-jsapi_1_0_0-js-routing-response.md).
+* `response`: ``bemap.Routing`` object, parsed response in the form of an object. Find the details of the response fields on the [dedicated page](index.html#subpage-jsapi_1_0_0-js-routing-response.md).
 * `doc`: not parsed response, find the details of fields doc on the [dedicated page](index.html#subpage-rest_0_9_0-routing-bnd-response.md).
 * `object`: not parsed BND response
 * `xhr`: request
@@ -614,17 +614,17 @@ bemap.rou.compute(elements);
 
 Method to place polyline on map
 
-Call `showOnMap` method (after `compute` method) and use `map` and `options` like a parameters, optionally use callback function to get data from polyline click.
+Call `showOnMap` method (after `compute` method) and use `map` and `options` as a parameters, optionally use callback function to get data from polyline click.
 
 ##### __map__ : bemap.map object
 
-##### __options__ (optionaly): See below for more details how to create `options` object:
+##### __options__ (optionally): See below for more details on how to create `options` object:
 
 *  __polylineStyle__ : ``polylineStyle`` custom style of polyline
 
-*  __changeColor__ : ``changeColor`` when `true` change the color of alternative road polyline
+*  __changeColor__: ``changeColor`` when `true`, changes the color of alternative road polyline
 
-*  __layer__ : ``layer`` object optionally, to add polyline on choosen layer
+*  __layer__ : ``layer`` object optionally, to add polyline on chosen layer
 
 Response `res` from callback you can see in JavaScript console
 
@@ -652,19 +652,19 @@ bemap.rou.showOnMap(map, options, function(res) {
 
 Method to place marker/markers on map
 
-Call `showOnMapMarkers` method and use `options` like a parameter, optionally use callback function to get data from marker click.
+Call `showOnMapMarkers` method and use `options` as a parameter, optionally use callback function to get data from marker click.
 `showOnMapMarkers` returns marker array
 
 
-See below for more details how to create `options` object:
+See below for more details on how to create `options` object:
 
 ##### __map__ : bemap.map object - mandatory
 
 ##### __response__ / __doc__ : parsed/not parsed response from `compute` method - mandatory
 
-##### __icone__ : bemap.Icon object
+##### __icon__ : bemap.Icon object
 
-##### __layer__ : ``layer`` object optionally, to add marker on choosen layer
+##### __layer__ : ``layer`` object optionally, to add marker on chosen layer
 
 Response `res` from callback you can see in JavaScript console
 
@@ -697,20 +697,20 @@ bemap.rou.showOnMapMarkers(optionsMarker, function(res) {
 
 Method to place marker on map
 
-Call `createMarker` method and use `options` like a parameter, optionally use callback function to get data from marker click.
+Call `createMarker` method and use `options` as a parameter, optionally use callback function to get data from marker click.
 `createMarker` returns marker array
 
-See below for more details how to create `options` object:
+See below for more details on how to create `options` object:
 
 ##### __map__ : bemap.map object - mandatory
 
 ##### __coord__ : `bemap.Coordinate` - mandatory
 
-##### __properties__ : the properties to stock in marker
+##### __properties__ : the properties to store in marker
 
-##### __icone__ : bemap.Icon object
+##### __icon__ : bemap.Icon object
 
-##### __layer__ : ``layer`` object optionally, to add marker on choosen layer
+##### __layer__ : ``layer`` object optionally, to add marker on chosen layer
 
 Response `res` from callback you can see in JavaScript console
 
@@ -755,13 +755,13 @@ bemap.rou.cleanMarkers();
 Method to get specific route
 
 
-Call `getRoute` method and use `index` like a parameter
+Call `getRoute` method and use `index` as a parameter
 
 
 ##### __index__ : route index
 
 
-Method return ``bemap.Route`` object
+Method returns ``bemap.Route`` object
 
 ```
 {"bemap":{"language":"javascript","hide":false}}
@@ -776,7 +776,7 @@ Method to get routes array
 Call `getRoutes` method
 
 
-Method return ``bemap.Routes`` array
+Method returns ``bemap.Routes`` array
 
 ```
 {"bemap":{"language":"javascript","hide":false}}
@@ -785,10 +785,10 @@ bemap.rou.getRoutes();
 
 #### __resetRoute method__
 
-Method to reset/clar specific route
+Method to reset/clear specific route
 
 
-Call `resetRoute` method and use `route` like a parameter
+Call `resetRoute` method and use `route` as a parameter
 
 
 ##### __route__ : ``bemap.Route`` object
@@ -809,7 +809,7 @@ bemap.rou.reset();
 ## Working examples
 
 #### Example using `Routing` methods to get routing object and show polyline and markers on map
-Please watch JavaScript console for on map, marker and polyline click events
+Please watch JavaScript console for map, marker and polyline click events
 
 ```
 {"bemap":{"language":"javascript"}}
@@ -817,11 +817,11 @@ Please watch JavaScript console for on map, marker and polyline click events
 var bemap = bemap || {};
 //for this example I used another subobject sample
 bemap.sample = bemap.sample || {};
-//initialize destinations array to stock list of destinations
+//initialize destinations array to store list of destinations
 bemap.sample.destinations = [];
 
 $(document).ready(function() {
-  //call init function - function created only for tis example
+  //call init function - function created only for this example
   bemap.sample.init();
 
   //initialize map see mapping documentation for more details
@@ -835,7 +835,7 @@ $(document).ready(function() {
 
   //create on map click event to get coordinates by geocoding
   map.on(bemap.Map.EventType.CLICK, function(mapEvent) {
-    //call reverseGeocoding function - function created only for tis example
+    //call reverseGeocoding function - function created only for this example
     bemap.sample.reverseGeocoding(mapEvent);
   });
 
@@ -868,7 +868,7 @@ bemap.sample.reverseGeocoding = function(mapEvent) {
       maxResult: "1"
     }),
     success: function(response, doc, object, xhr) {
-      //call reverseGeocodingParser function to parse data from revGeocode method - function created only for tis example
+      //call reverseGeocodingParser function to parse data from revGeocode method - function created only for this example
       bemap.sample.reverseGeocodingParser(mapEvent, doc, response);
     }
   }
@@ -888,7 +888,7 @@ bemap.sample.reverseGeocodingParser = function(mapEvent, jsonDoc, response) {
   popup = new bemap.Popup({
     coordinate: p,
     visible: true,
-    information: bemap.sample.buildPopup(elements)//function buildPopup used to build html of popup - function created only for tis example
+    information: bemap.sample.buildPopup(elements)//function buildPopup used to build html of popup - function created only for this example
   });
 
   map.addPopup(popup);
@@ -901,11 +901,11 @@ bemap.sample.reverseGeocodingParser = function(mapEvent, jsonDoc, response) {
     return;
   }
 
-  //call addPoi function to add destination to destinations array - function created only for tis example
+  //call addPoi function to add destination to destinations array - function created only for this example
   bemap.sample.addPoi(elements[0], container);
 };
 
-//function to clear all routes, clear destinations array and table structure - function created only for tis example
+//function to clear all routes, clear destinations array and table structure - function created only for this example
 bemap.sample.resetTable = function() {
   $('#myTable > tbody > tr').remove();
   //routing method to clear routes and markers from map
@@ -914,7 +914,7 @@ bemap.sample.resetTable = function() {
   bemap.sample.destinations = [];
 }
 
-//function buildPopup servees to create html of popup with result of reverse geocoding - function created only for tis example
+//function buildPopup servees to create html of popup with result of reverse geocoding - function created only for this example
 bemap.sample.buildPopup = function(e) {
   if (e.length == 0) {
     var html = '<p style="font-size:22px;color:red;"><span class=""></span> Address not found!</p>';
@@ -944,7 +944,7 @@ bemap.sample.buildPopup = function(e) {
   return html;
 }
 
-//function add destination to destinations array, put marker on map with createMarker Routing method and create html table with all destinations - function created only for tis example
+//function add destination to destinations array, put marker on map with createMarker Routing method and create html table with all destinations - function created only for this example
 bemap.sample.addPoi = function(element, container) {
   var p = element.PostalAddress;
   var c = element.Coordinate;
@@ -989,9 +989,9 @@ bemap.sample.addPoi = function(element, container) {
   });
 }
 
-//function run serves to get all data from html interface and from destinations array and create Routing element object - function created only for tis example
+//function run serves to get all data from html interface and from destinations array and create Routing element object - function created only for this example
 bemap.sample.run = function() {
-  //initialize elements object - for get more info read this dokumentation
+  //initialize elements object - for get more info read this documentation
   var elements = {};
   //initialize elements object request
   elements.request = {};
@@ -1066,7 +1066,7 @@ bemap.sample.run = function() {
       //changeColor : false
     };
 
-    //call Routing showOnMap method to show polylines on map - for more datails read this dokumentation
+    //call Routing showOnMap method to show polylines on map - for more details read this documentation
     bemap.sample.rou.showOnMap(bemap.sample.map, opts, function(data) {
       console.log("info after click on polyline");
       console.log(data);
@@ -1078,7 +1078,7 @@ bemap.sample.run = function() {
       icon: bemap.sample.markerIcon
     };
 
-    //call Routing showOnMapMarkers method to show markers on map - for more datails read this dokumentation
+    //call Routing showOnMapMarkers method to show markers on map - for more details read this documentation
     bemap.sample.rou.showOnMapMarkers(optionsMarker, function(res) {
       console.log("info after click on marker");
       console.log(res);
@@ -1088,7 +1088,7 @@ bemap.sample.run = function() {
   bemap.sample.rou.compute(elements);
 };
 
-//initialisation of click and some cosmetic manipulations - function created only for tis example
+//initialisation of click and some cosmetic manipulations - function created only for this example
 bemap.sample.init = function() {
 
   $('#criteriasFASTEST').click(function() {
@@ -1120,4 +1120,4 @@ bemap.sample.init = function() {
 
 ```
 
-See the [authentication page](index.html#page-authentication.md) for the login, password process.
+See the [authentication page](index.html#page-authentication.md) for the login and password process.

@@ -23,23 +23,23 @@ Sample:
 
 ##### __action__: Name of service (action), here is `chargingStation`.
 
-##### __radius__: Define the radius in meters of search, will be used with `xy` or `corridor` parameters.
+##### __radius__: Search radius, in meters; used with the `xy` or `corridor` parameter.
 
 ##### __version__: Version of BND protocol, here is `1.0.0`.
 
-##### __xy__: Coordinate of the search center, will be used with `radius` parameter.
+##### __xy__: Coordinate of the search center; used with the `radius` parameter.
 The `xy` parameter is optional if the `corridor` parameter is set.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: Longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 2. latitude: Latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
-3. altitude: Altitude in meter (optional).
+3. altitude: Altitude in meters (optional).
 
-##### __corridor__: List of coordinates in decimal degrees (WGS84) representing the search corridor, will be used with `radius` parameter.
+##### __corridor__: List of coordinates in decimal degrees (WGS84) representing the search corridor; used with the `radius` parameter.
 The `corridor` parameter is optional if the `xy` parameter is set.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: Longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 2. latitude: Latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
-3. altitude: Altitude in meter (optional).
+3. altitude: Altitude in meters (optional).
 
 Format:
 * URL format: `&xy=longitude,latitude,altitude`.
@@ -67,7 +67,7 @@ Format:
 * Available values:
  * `LOCAL`: Perform the search only in the local database or cache.
  * `REMOTE`: Forward the search request to the provider database.
- * `LOCAL_AND_REMOTE`: Perform the research on local database/cache and provider database, the results are merged into a single response.
+ * `LOCAL_AND_REMOTE`: Perform the search on local database/cache and provider database, the results are merged into a single response.
  * `LOCAL_OR_REMOTE`: Capability preference between local and remote request. If the provider supports the local capability mode, the request is executed locally only. If not, the remote mode will be used (if remote is available too).
  * `REMOTE_OR_LOCAL`: Capability preference between remote and local request. If the provider supports the remote capability mode, the request is sent to the remote provider. If not, the local mode will be used (if local is available too).
 * Default value is `LOCAL`.
@@ -101,14 +101,14 @@ Format:
 * version: version of protocol used.
 
 ##### __ConnectorTypes__: List of connector type.
-* count: number of connector type.
+* count: number of connector types.
 
 ##### __ConnectorType__: Information about connector type.
 * Available values:
  * id: BeMap unique identifier of connector.
  * name: Name of connector.
  * norm: Norm of connector.
- * bndSvsCodes: Array of BeNomad SVS unique identifier of connector.
+ * bndSvsCodes: Array of BeNomad SVS unique identifiers of connector.
  * ocmCodes: Array of Open Charge Map unique identifier of connector.
  * gireveCode: Array of Gireve unique identifier of connector.
 
@@ -134,7 +134,7 @@ Format:
  * `IN_SERVICE_BUSY`: In service but busy.
  * `IN_SERVICE_RESERVED`: In service but reserved.
  * `FUTURE`: Future.
-* longitude: Longitude of entrance gateway to pool access.
+* longitude: Longitude of the pool entrance.
 * latitude: Latitude of entrance gateway to pool access.
 * countryCode: ISO country code.
 * country: Country name.
@@ -146,7 +146,7 @@ Format:
 * roadNumber: Road number.
 * street: Street name.
 * streetNumber: House number.
-* addressComplement: Information about address.
+* addressComplement: Additional address information.
 * floorNumber: Floor number.
 * phoneNumber: Phone number.
 * open24x7: Pool is open 24/7.
@@ -231,7 +231,7 @@ Format:
  * `FAST`: Fast.
  * `VERY_FAST`: Very fast.
  * `ULTRA`: Ultra.
-* connectorTypeIds: List of connector type id, see the ConnectorTypes list for the mapping with name or norm of the connector.
+* connectorTypeIds: List of connector type IDs; see the ConnectorTypes list for the mapping to the connector name or standard.
 * currency: Currency ISO 4217 Code.
 * tariffs: List of tariffs.
 
@@ -321,7 +321,7 @@ XML Sample:
 				</Station>
 			</Stations>
 		</Pool>
-		<Pool id="8AEF7F36-C21C-402E-877B-678E8EBCC91C" providerName="Open Charge Map Contributors" sourceProvider="OpenChargeMap" brand="Auto Bleue" name="Saint FranÃ§ois de Paule" accessibility="NA" availabilityStatus="IN_SERVICE" longitude="7.27072290000001" latitude="43.6957202" countryCode="FR" country="France" city="NICE" postalCode="06300" street="11 rue Saint FranÃ§ois de Paule" numberOfParkingSpace="2" maxNominalPower="4.0" numberOfChargingPoint="1" >
+		<Pool id="8AEF7F36-C21C-402E-877B-678E8EBCC91C" providerName="Open Charge Map Contributors" sourceProvider="OpenChargeMap" brand="Auto Bleue" name="Saint François de Paule" accessibility="NA" availabilityStatus="IN_SERVICE" longitude="7.27072290000001" latitude="43.6957202" countryCode="FR" country="France" city="NICE" postalCode="06300" street="11 rue Saint François de Paule" numberOfParkingSpace="2" maxNominalPower="4.0" numberOfChargingPoint="1" >
 			<Stations count="1">
 				<Station id="8AEF7F36-C21C-402E-877B-678E8EBCC91C-Station1" bookable="false" >
 					<ChargingPoints count="1">

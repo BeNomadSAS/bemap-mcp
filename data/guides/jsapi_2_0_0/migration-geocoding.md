@@ -77,7 +77,7 @@ new bemap.ReverseGeocoder(ctx).revGeo(new bemap.ReverseGeocodingRequest({
 
 ### Use the helpers
 
-For the two operations 90 % of callers want, prefer the helpers over walking the structure:
+For the two operations 90% of callers want, prefer the helpers over walking the structure:
 
 ```js
 bemap.geocoderHelpers.toCoordinate(item)   // → bemap.Coordinate

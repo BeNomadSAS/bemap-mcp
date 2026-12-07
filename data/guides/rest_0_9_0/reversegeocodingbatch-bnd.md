@@ -30,7 +30,7 @@ See the details of this parameter on [reverse-geocoding](index.html#subpage-rest
 
 ### Response
 The response is the same as for the [reverse-geocoding](index.html#subpage-rest_0_9_0-reversegeocoding-bnd.md) service.
-But the fields `Extent` and `Elements` can be repeated in `XML` response format and encapsulated in `BatchResults` array for`JSON` format.
+But the fields `Extent` and `Elements` can be repeated in `XML` response format and encapsulated in `BatchResults` array for `JSON` format.
 [See the reverse-geocoding response here](index.html#subpage-rest_0_9_0-reversegeocoding-bnd.md).
 
 #### Response samples

@@ -21,7 +21,7 @@ bemap.miniweb.onChangeGeoserver(function(geoserver) {
 <button type="button" class="btn btn-primary" id="refresh"><span></span> Refresh</button>
 <button type="button" class="btn btn-primary" id="move"><span></span> Move to Paris</button>
 #### __Live traffic__
-Live traffic is a simple layer, create layer by calling `bemap.BemapLayer` method and create option object with:
+Live traffic is a simple layer: create the layer by calling the `bemap.BemapLayer` method and create an option object with:
 * `geoserver` : 'default'
 * `styles` : 'traffic'
 * `format` : 'image/png24'
@@ -73,7 +73,7 @@ bemap.map.addLayer(bemap.layers.trafficWms);
 
 
 #### __JavaScript examples__
-use `bemap.map.refreshLayer` method to refresh live traffic layer
+use the `bemap.map.refreshLayer` method to refresh the live traffic layer
 ```
 {"bemap":{"language":"javascript","run":false}}
 bemap.map.refreshLayer(bemap.layers.trafficWms);
@@ -95,12 +95,12 @@ setInterval(reloadTrafficLayer(), 60000);
 ## Working example
 
 
-Example with live traffic refreshed by on button click
+Example with live traffic refreshed on button click
 
 ```
 {"bemap":{"language":"javascript"}}
 var map = new bemap.LeafletMap(ctx, 'map1').defaultLayers().move(2.0, 47.0, 5);
-//is recommended to keep map and layers in object
+// it is recommended to keep map and layers in object
 bemap.map = map;
 bemap.layers = {}
 

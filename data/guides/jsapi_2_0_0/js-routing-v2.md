@@ -84,7 +84,7 @@ routing.calculate(new bemap.RoutingRequest({
 
 | Method | Returns | Notes |
 | --- | --- | --- |
-| `calculate(request, options?)` | `Promise<bemap.RoutingResponse>` | Generic entry point. `request.routingMode` discriminates. |
+| `calculate(request, options?)` | `Promise<bemap.RoutingResponse>` | Generic entry point. `request.routingMode` determines the request type. |
 | `matrix(originList, destinationList, options?)` | `Promise<bemap.RoutingResponse>` | Builds a `MODE_MATRIX` request internally. See [Matrix](index.html#subpage-jsapi_2_0_0-js-routing-matrix.md). |
 | `isochrone(origin, criterion, options?)` | `Promise<bemap.RoutingResponse>` | Builds a `MODE_ISOCHRONE` request internally. See [Isochrone](index.html#subpage-jsapi_2_0_0-js-routing-isochrone.md). |
 | `cancel(requestId)` | `Boolean` | Aborts the in-flight request whose `requestId` matches. Returns `true` if one was cancelled. |

@@ -1,6 +1,6 @@
 # Flutter API v1.0.0
 
-This flutter librairy was based and mapped on BeMap 3.40.
+This flutter library was based and mapped on BeMap 3.40.
 
 ## Sections
 
@@ -38,7 +38,7 @@ The Flutter BeMap library communicates with the BeMap APIs through HTTP requests
 ### Usage
 To use the Flutter BeMap API Library, follow the steps below:
 
-1. Add the following dependency to your `pubspec.yaml` file: (for this moment is only possible to do this by url)
+1. Add the following dependency to your `pubspec.yaml` file: (for the moment it is only possible to do this by url)
 <!-- ```be_map_flutter_api: <latest_version>``` -->
 ```be_map_flutter_api:```
     ```path: '../bemap-flutter-api'```
@@ -56,7 +56,7 @@ To use the Flutter BeMap API Library, follow the steps below:
 3. Call the desired BeMap API method by passing in the necessary parameters and retrieving the response
 
 ## Documentation
-To generate static documentation you can use command ```dart doc```
+To generate static documentation you can use the command ```dart doc```
 
 
 

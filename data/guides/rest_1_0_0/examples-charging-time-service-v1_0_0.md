@@ -28,7 +28,7 @@ For more details see the documentation API of [Charging Time service](index.html
             <select id="chargingCurrentType" title="Define the current type of charging point power." class="form-control checkOptionSelect">
               <option value="NA" selected>Not available</option>
               <option value="AC_SINGLE_PHASE">Alternating current (AC), single phase.</option>
-              <option value="AC_THREE_PHASES">Alternating current (AC), three phases.</option>
+              <option value="AC_THREE_PHASES">Alternating current (AC), three-phase.</option>
               <option value="DC">Direct current (DC).</option>
             </select>
         </div>
@@ -92,7 +92,7 @@ For more details see the documentation API of [Charging Time service](index.html
         <div class="row">
           <div class="col-md-6">
             <label class="control-label">Auxiliary consumption in W</label>
-            <input type="text" class="form-control" id="auxConsumption" value="300" placeholder="Vehicle's instantaneous auxiliary equipments consumption (in W)." />
+            <input type="text" class="form-control" id="auxConsumption" value="300" placeholder="Vehicle's instantaneous auxiliary equipment consumption (in W)." />
           </div>
           <div class="col-md-6">
             <label class="control-label">Maximum acceleration in m/s²</label>

@@ -44,7 +44,7 @@ err.getContext()   // → optional extra payload (validation details, etc.)
 | Code | Triggers on |
 | --- | --- |
 | `bemap.Error.UNAUTHORIZED` | HTTP 401. Bad credentials or expired session. |
-| `bemap.Error.FORBIDDEN` | HTTP 403 from BeNomad Tiles (map not entitled). BeMap services answer a missing right with HTTP 400 ("Access Denied", or a message naming the missing option or provider), which arrives as `bemap.Error.NETWORK` with `status` 400. |
+| `bemap.Error.FORBIDDEN` | HTTP 403: missing right on a BeMap service (service, geoserver, option or provider; code `ACCESS_DENIED`, message "Access denied."), or map not entitled on BeNomad Tiles. |
 | `bemap.Error.RATE_LIMITED` | HTTP 429. |
 | `bemap.Error.NETWORK` | Any other non-2xx, or transport failure. |
 | `bemap.Error.ABORTED` | `signal.abort()` or `service.cancel(requestId)` was called. |
@@ -76,6 +76,8 @@ err.getContext()   // → optional extra payload (validation details, etc.)
 | `CACHE_HOST_CONFLICT` | Consolidate to ≤ 4 tile hosts, or set `browserCache: false` for the secondary hosts. |
 
 <p data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES">For BeNomad Tiles specifics, see <a href="index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md">Web — PMTiles</a>.</p>
+
+<p data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES">Since 2.0.5, a BeNomad Tiles outage is not an error: the map switches to the WMS background and fires <code>tiles:fallback</code>. See <a href="index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md">Troubleshooting</a>.</p>
 
 ## Notes
 

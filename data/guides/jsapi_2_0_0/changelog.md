@@ -11,10 +11,85 @@
 ## At a glance
 
 <ul class="bemap-glance">
+<li><strong>2.0.6</strong> — WMS transparency works on Leaflet.</li>
+<li><strong>2.0.5</strong> — the map stays usable when BeNomad Tiles is down.</li>
+<li><strong>2.0.4</strong> — the default marker works, a geoserver with no vector map stays empty, and trace route is fixed.</li>
+<li><strong>2.0.3</strong> — OpenLayers 10 compatibility and cross-engine fixes.</li>
 <li><strong>2.0.2</strong> — keep your BeMap credentials out of the browser.</li>
 <li><strong>2.0.1</strong> — maps pick up new map data on their own.</li>
 <li><strong>2.0.0</strong> — the v2 release: modern JavaScript, vector maps, 3D, and every service in one library.</li>
 </ul>
+
+---
+
+## 2.0.6 — November 2026
+
+### WMS transparency works on Leaflet
+
+On a `bemap.LeafletMap`, a `bemap.BemapLayer` or `bemap.WmsLayer` created with `transparent: true` sent `transparent=false&TRANSPARENT=true`, and BeMap read the first value, so the layer was requested opaque. It now sends a single `transparent` parameter with the layer's value. OpenLayers and MapLibre already did.
+
+- A layer now also accepts the WMS spelling `TRANSPARENT: true`, on every engine.
+- No other change. Upgrading is a drop-in bundle swap.
+
+---
+
+## 2.0.5 — November 2026
+
+### The map stays usable when BeNomad Tiles is down
+
+If BeNomad Tiles cannot be reached, a `bemap.MapLibreMap` with `tilesHost` no longer stays blank. It shows the BeMap WMS background under your overlays, and goes back to the vector tiles by itself when they answer again. No page reload.
+
+```js
+map.on('tiles:fallback', function (e) { /* e.wms is false when no WMS could be shown */ });
+map.on('tiles:restored', function () { /* vector tiles are back */ });
+```
+
+The map switches when the tiles login or the first archive read gets no answer within `tilesFallbackDelayMs` (default 5000), when it fails with a network error or an HTTP 5xx (Cloudflare 520 to 526 included), or when 5 tile requests in a row fail. It never switches on 401, 403 or 429, and not when the browser is offline. The library retries after 10 s, then 20 s, 40 s… up to 5 min.
+
+- Two new Context options: `tilesFallbackToWms` (default `true`; `false` keeps the 2.0.4 behaviour) and `tilesFallbackDelayMs`. They are not `tilesFallbackToDefault`.
+- The WMS needs a `login` and `password`, or a `proxy`. With neither, you only get the event, with `wms: false`.
+- Leaflet and OpenLayers maps already use the WMS: they are not affected.
+
+See [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).
+
+### Also fixed
+
+- The `login` and `password` are now URL-encoded in service and WMS URLs. A password holding `&`, `<`, `|`, `{`, `+` or `%` broke the URL and BeMap answered 400.
+
+### Also changed
+
+- The library is delivered on [GitHub](https://github.com/BeNomadSAS/bemap-js-api) only. There is no zip on this portal any more.
+
+---
+
+## 2.0.4 — September 2026
+
+A drop-in bundle swap: no breaking change.
+
+- **The default marker renders.** `new bemap.Icon()` with no `src` pointed at a dead third-party URL, so the marker never appeared, and every clustered map without an icon was hit. The default is now an inline SVG pin.
+- **`switchBackgroundLayer` works on MapLibre.** It was a stub. It now re-points the map to the new geoserver's archive and keeps your overlays. On Leaflet and OpenLayers, an unnamed layer no longer leaves the switch half-applied.
+- **A geoserver with no vector map shows an empty basemap**, not another provider's data. Set `tilesFallbackToDefault: true` on the Context to get the old behaviour back.
+- **Leaflet no longer stays grey when the Context has no `geoserver`.** The parameter is left out of the URL and the server uses the account's default.
+- **Trace route.** `computeRnc` returns BeMap's answer as it is. `routingCriterias` are no longer sent. `TraceRouteOptions.EVT_OBJECTID_BASE64` is gone (the service refused it). `traceRouteQuality.score` reads the real distances.
+- **`EvVehicles.toRoutingProfile()`** now sends the vehicle height, width, length and weights, which were dropped before.
+- The text the library gives to AI assistants (`llms.txt`) and the tiles integration guide were corrected.
+
+---
+
+## 2.0.3 — August 2026
+
+### OpenLayers 10 compatibility
+
+A bug-fix release. No API addition, removal or rename: upgrading is a drop-in bundle swap. If you use **OpenLayers 10**, it is not optional: two features were broken.
+
+- `bemap.Circle.setRadius()` crashed on OpenLayers 10, and WMS click-to-query (`onGetFeatureInfo`) did nothing. Both work now.
+- Creating a `bemap.LeafletMap` no longer rewrites the shared `bemap.Map.EventType` values for the other maps on the page.
+- Leaflet popups: they respect `visible: false`, can be closed with `show()` / `hide()`, and `clearPopup()` no longer leaks.
+- Leaflet polygon edits and drags are no longer overwritten by the old coordinates.
+- On MapLibre, `clearPopup()` only removes the map's own popups, not those of other maps or of your page.
+- `bemap.Color` no longer produces an invalid colour from a negative channel.
+- Drag events report the real start coordinate on OpenLayers.
+- A method an engine does not implement now logs one warning and does nothing, instead of throwing.
 
 ---
 

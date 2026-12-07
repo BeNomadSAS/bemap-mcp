@@ -111,8 +111,8 @@ new bemap.EvVehicles(context)
 | `getConnectorTypes()` | `Array<Number>` | Supported connector type IDs. |
 | `getTransportType()` | String | |
 | `getDimensions()` | `{ height, width, length } \| null` | Metres. |
-| `getMaxWeight()` | Number (tenth of ton) | `440` = 44 t. |
-| `getMaxWeightPerAxle()` | Number (tenth of ton) | `115` = 11,5 t. |
+| `getMaxWeight()` | Number (tenths of a ton) | `440` = 44 t. |
+| `getMaxWeightPerAxle()` | Number (tenths of a ton) | `115` = 11.5 t. |
 | `getWltp()` | Object | WLTP consumption / range payload. |
 | `getConsumptionInWhPerKm()` | Number (Wh/km) | |
 | `getPlugAndAutoCharge()` | Object | |

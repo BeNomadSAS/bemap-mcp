@@ -231,7 +231,7 @@ When you send the request above, you receive a response containing a list of **c
 
 🔹 **Root Object: pools**
 
-The root object is a list of `pools`, each representing a group of charging stations at a physical location. In this example, only one pool was returned.
+The root object holds a list of `pools`, each representing a group of charging stations at a physical location. In this example, only one pool was returned.
 ---
 ## 🧾 Pool Information
 | Field                                         | Description                                                       |

@@ -27,17 +27,17 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * URL example `&acc=AUT,ITA`.
 * Possible exception is `NotValidAvoidCountryCodeParameterException`. 
 
-##### __action__: Name of service (action), here is `routing`.
+##### __action__: Name of service (action), here: `routing`.
 
 ##### __mode__: Define the mode of route calculation.
 * Available values:
- * `MODE_VIAS`: Computes a series of routes between successive couples of via points.
- * `MODE_1_TO_N`: Computes routes between from a starting point to a series of arrival locations.
+ * `MODE_VIAS`: Computes a series of routes between successive pairs of via points.
+ * `MODE_1_TO_N`: Computes routes from a starting point to a series of arrival locations.
  * `MODE_N_TO_1`: Computes a series of routes between several starting road locations and only one point of arrival.
  * `MODE_N_TO_N`: Computes a series of routes between n to n points.
- * `MODE_MATRIX`: Computes a matrix n x n or n x p with `matrixStartCount` optional parameter of path weights between every pairs of a set of points. path weights are defined in seconds if fastest mode, meters if shortest mode and kWh if eco mode. This mode only fill the length, duration and energyConsumption fields.
+ * `MODE_MATRIX`: Computes a matrix n x n or n x p with `matrixStartCount` optional parameter of path weights between every pair of a set of points. Path weights are defined in seconds if fastest mode, meters if shortest mode and kWh if eco mode. This mode only fill the length, duration and energyConsumption fields.
  * `MODE_ISOCHRONE`: Build the isochrone polygon around a set of locations.
-     * With 1 coordinate: Build the isochrone polygon around a set of locations situated at a given distance or time through the road network of a given center point. By default, isochrone is built in reverse direction of traffic flow. See the options `ISOCHRONE_FORWARD` and `ISOCHRONE_BACKWARD`.
+     * With 1 coordinate: Build the isochrone polygon around a set of locations situated at a given distance or time through the road network from a given center point. By default, isochrone is built in reverse direction of traffic flow. See the options `ISOCHRONE_FORWARD` and `ISOCHRONE_BACKWARD`.
      * With 2 coordinates: (beta) Build the isochrone polygon representing the area that can be reached through the road network starting from start, ending at stop and with a given limit of time or distance or energy.
 * By default `MODE_VIAS`.
 * URL example `&mode=MODE_1_TO_N`.
@@ -53,14 +53,14 @@ This parameter is comma-separated list, see below the details of parameter forma
 4. heading: (optional) heading angle in degrees. For BeNomad engine: If the angle is not available, set this field and speed field to `0`.
 5. speed: (optional) speed in km/h. For BeNomad engine: Use this field only if the heading is available. 
 6. time: (optional) time stamp of GPS coordinate. Unix Epoch in milliseconds.
-7. satellite: (optional) number of available GPS satellite when the coordinate is collected.
+7. satellite: (optional) number of available GPS satellites when the coordinate is collected.
 8. radius: (optional) radius in meters of the waypoint.
 9. ignorePoint: (optional) defines if this waypoint is ignored by the planner for its route calculation. Available values are `true` or `false`. `false` by default.
 10. ignoreTrafficDirections: (optional) Defines if traffic directions should be ignored by route planner between this waypoint and next one. Available values are `true` or `false`. `false` by default.
 11. ignoreRoadBlocks: (optional) Defines if road blocks should be ignored by route planner between this waypoint and next one. Available values are `true` or `false`. `false` by default.
 12. ignoreRestrictions (optional) Defines if forbidden maneuvers and blocked passages should be ignored by route planner between this waypoint and next one. Available values are `true` or `false`. `false` by default.
 13. avoidUTurn: (optional) Defines if a UTurn should be avoided (if possible) by route planner at this location. Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
-14. useStartAngle: (optional) If true and location is on a two-way road, location's angle will be used as a general direction for departure from location. Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
+14. useStartAngle: (optional) If YES and location is on a two-way road, location's angle will be used as a general direction for departure from location. Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
 15. useStopRoadSide: (optional) Defines if route planner must arrive on this waypoint on waypoint's side (if waypoint is on a 2 way road). Available values are `YES`, `NO` or `UNDEF`. `UNDEF` by default.
 16. mandatory: (optional) If mandatory is set to true, the coordinate will be kept in the way-points response array. Available values are `true` or `false`. `false` by default.
 17-n. customData: Custom data can be repeated and contains a key and value separated by `:`. URL format `[key]:[value],[key]:[value],[key]:[value]`. URL example `a_key:the_value_of_a,b_key:the_value_of_b,c_key:the_value_of_c`.
@@ -104,7 +104,7 @@ This parameter is comma-separated list.
  * `SHORTEST`: Optimization on distance.
  * `AVOID_UNPAVED`: Finds a route with no unpaved roads.
  * `AVOID_CROSSING_BORDER`: Finds a route without country border crossing (if possible).
- * `CARPOOL`: Finds a route which may go through roads reserved to car-pooling.
+ * `CARPOOL`: Finds a route which may go through roads reserved for car-pooling.
  * `ECO_ENERGY`: Optimization on energy consumption.
 * URL format `&criterias=[criteria 1],[criteria 2],etc`.
 * URL example `&criterias=AVOID_MOTORWAYS,AVOID_FERRIES`.
@@ -193,13 +193,13 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
  * `OPENLR`: Return the geometry of route as an encoded OpenLR base64 string.
  * `SEGMENTIDS`: Return the list of segment IDs of the itinerary.
  * `ROAD_SEGMENTS`: Return the list of road segments of itinerary.
- * `JUNCTION_NODES`: Return the junction notes of itinerary.
+ * `JUNCTION_NODES`: Return the junction nodes of itinerary.
  * `MINIMAL_WAYPOINTS`: Enable the minimal way-points algorithm.
  * `WAYPOINTS`: Return the way-points of itinerary.
  * `WAYPOINTS_POLYLINE`: Return the polyline of way-points of itinerary.
  * `TRAFFIC`: Use the traffic info for routing.
  * `TRAFFIC_PREDICTIVE`: Use the predictive traffic info for routing.
- * `TRAFFIC_PATTERNS`: Need the additional `DepartureTime` parameter to work. Use the traffic patterns for routing. Requires the additional DepartureTime parameter. This option does not have any effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases.
+ * `TRAFFIC_PATTERNS`: Use the traffic patterns for routing. Requires the additional `departureTime` parameter. This option does not have any effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases.
  * `OPTIMIZED_TRIP`: Computes an optimized travel through location points. Keep the start and stop points. An optional departure date and time (local time) can be set to take time-dependent restrictions and speeds into account.
  * `OPTIMIZED_TRIP_ROUND`: See `OPTIMIZED_TRIP` option. Keep the start and come back to the initial point, but don't close the route. To close the route, add the `OPTIMIZED_TRIP_CLOSE` option.
  * `OPTIMIZED_TRIP_UNDEFSTOP`: See `OPTIMIZED_TRIP` option. Trip from a start point to an undefined final point.
@@ -284,12 +284,12 @@ Format:
 * URL format `&pr=[factor],[routingRoadAttribute],[routingPonderationType]`.
 * URL example `&pr=0.1,TOLL_ROAD,CAL`.
 
-##### __rb__: List of road blocks. Specifies a location the route must not go through. As many road blocks as desired can be set. A ponderation can be set to define that location is not blocked but average speed is slow down on that location. For instance, a ponderation of 0.4 means that average speed is 40% of the usual average speed.
+##### __rb__: List of road blocks. Specifies a location the route must not go through. As many road blocks as desired can be set. A ponderation can be set to define that location is not blocked but average speed is slowed down on that location. For instance, a ponderation of 0.4 means that average speed is 40% of the usual average speed.
 This parameter can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: longitude in degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
 2. latitude: latitude in degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
-3. ponderation: The average speed ponderation in [0-255] of this location (0 will close the
+3. ponderation: Average speed weighting at this location, from 0 to 1 (0 closes the road).
 4. uniDirectional: If true, this road block will only apply in direction defined by a heading (optional).
 5. heading: Heading in degrees (optional).
 6. ponderationType: Defines if ponderation should be used for route calculation and/or for route time estimation (ETA) (default = ALL).
@@ -304,7 +304,7 @@ Format:
 * URL example `&rb=7.41537,43.73169,0,true,320,ALL`.
 
 ##### __sp__: Defines a new speed ponderation factor for the specified road network level.
-Note: since road attributes are non exclusive, ponderations are cumulated. They are also cumulated with ponderations defined on road levels and types.
+Note: since road attributes are non-exclusive, ponderations are cumulated. They are also cumulated with ponderations defined on road levels and types.
 This parameter can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. factor: Specifies a new ponderation factor for speeds, by default is `1`. A value below `1` reduces the speed, e.g. `0.8`. A value above `1` increases the speed, e.g. `1.3`.
@@ -330,7 +330,7 @@ Format:
 * URL format `&sp=[factor],[level],[routingRoadType],[routingPonderationType]`.
 * URL example `&sp=1,1,ALL,CAL&sp=0.7,2,ALL,CAL&sp=0.3,3,ALL,CAL&sp=0.1,4,ALL,CAL`.
 
-##### <s> __*speed*__ </s>: (Deprecated) Specifies a maximum speed for vehicles in range between `0` to `115` (km/h). Deprecated field, see `maxSpeed` field.
+##### <s> __*speed*__ </s>: (Deprecated) Specifies a maximum speed for vehicles in range between `0` and `115` (km/h). Deprecated field, see `maxSpeed` field.
 
 ##### <s> __*speedType*__ </s>: (Deprecated) Defines if max speed should be used for route calculation and/or for route time estimation (ETA). Deprecated field, see `maxSpeed` field.
 * By default is `ALL`.
@@ -339,7 +339,7 @@ Format:
  * `CAL`: Maximum speed applies only to route calculation.
  * `ETA`: Maximum speed applies only to route ETA.
 
-##### __maxSpeed__: Specifies a maximum speed for vehicles in range between `0` to `115` (km/h) and defines if max speed should be used for route calculation and/or for route time estimation (ETA).
+##### __maxSpeed__: Specifies a maximum speed for vehicles in range between `0` and `115` (km/h) and defines if max speed should be used for route calculation and/or for route time estimation (ETA).
 By default type is set to `ALL`.
 Available values of type:
 * `ALL`: Maximum speed applies to route calculation and to route ETA.
@@ -356,7 +356,7 @@ Format:
  * `PEDESTRIAN`: Pedestrian.
  * `BICYCLE`: Bicycle.
  * `MOTORCYCLE`: Motorcycle.
- * `CAR`: Passenger car, tourist car (By default).
+ * `CAR`: Passenger car (default).
  * `TAXI`: Taxi.
  * `PUBLIC_BUS`: Public bus.
  * `EMERGENCY`: Emergency vehicle.
@@ -369,14 +369,14 @@ This parameter is comma-separated list, see below the details of parameter forma
 1. height: height of vehicle in centimeters.
 2. width: width of vehicle in centimeters.
 3. length: length of vehicle in centimeters.
-4. weight: weight of vehicle in tenths of metric tons, e.i: 3.5t = `35`.
+4. weight: weight of vehicle in tenths of metric tons, i.e.: 3.5t = `35`.
 5. axleWeight: axle weight in tenths of metric tons, e.i: 1.2t = `12`.
 6. hazardousMaterials: (optional) hazardous materials carried by the vehicle. See the available values below.
 7. tollTransportCategory: (optional) vehicle category of toll. See the available values below.
-8. caravan: (optional) defines if trailer is a caravan for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
+8. caravan: (optional) defines if the trailer is a caravan, for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
 9. hybrid: (optional) defines if vehicle is hybrid for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
 10. disEquipped: (optional) defines if vehicle is equipped for disabled people for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
-11. pollMin: (optional) defines if vehicle has minimal pollution for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
+11. pollMin: (optional) defines if the vehicle has minimal pollution, for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
 12. hov: (optional) Defines if vehicle is a High Occupancy Vehicle (US) for the tolls. For more details see [High occupancy vehicle lane on Wikipedia](http://en.wikipedia.org/wiki/High-occupancy_vehicle_lane). Available values are `UNDEFINED`, `YES` and `NO`.
 13. cial: (optional) defines if vehicle is a commercial vehicle for the tolls. Available values are `UNDEFINED`, `YES` and `NO`.
 14. nbVehAxles: (optional) defines the number of axles of the vehicle.
@@ -469,7 +469,7 @@ The value in meter.
 ### Response
 
 #### Details of fields
-Please, find the details of fields response on:
+Please find the details of the response fields on:
 * For [routing mode](index.html#subpage-rest_0_9_0-routing-bnd-response.md).
 * For [matrix mode](index.html#subpage-rest_0_9_0-routing-bnd-matrix-response.md).
 

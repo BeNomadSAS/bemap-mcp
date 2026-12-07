@@ -165,6 +165,8 @@ console. See [Map errors](index.html#subpage-jsapi_2_0_0-js-map-events.md).
 
 **Credential-less: `proxy` (v2.0.2).** `new bemap.Context({ proxy: 'your-proxy.example.com', tilesHost: '…' })` routes the REST/WMS calls **and** the tiles login through your server, which injects the credentials; no `Authorization` ever leaves the browser. Tile bytes still go direct to `tilesHost`. Because the login response then comes from the proxy origin, the session cookie could never be sent to `tilesHost` — so the SDK forces the `header` wire, overriding an explicit `tilesAuth: 'cookie'` with a one-shot console warning (`'query'` is honoured). See [The Context](index.html#subpage-jsapi_2_0_0-the-context.md).
 
+**When BeNomad Tiles is down (v2.0.5).** A MapLibre map with `tilesHost` shows the BeMap WMS background and retries the login by itself (10 s, then 20 s, 40 s… up to 5 min). The WMS is authenticated with your BeMap `login` and `password`, or through your `proxy`: a tiles token cannot authenticate it. With neither (for example a token provider or a stored session, with no credentials), the map keeps its state and you only get the `tiles:fallback` event, with `wms: false`. See [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).
+
 ### Gotchas
 
 - **`tokenStorage` values are `'session'` / `'local'` / `'memory'`** — not `'sessionStorage'` / `'localStorage'`. An unrecognised value silently falls back to `sessionStorage`.

@@ -14,7 +14,7 @@
 | `bemap.Error.CHARGING_TIME_FAILED` | Server-side charging-time estimate failed. |
 | `bemap.Error.EV_FAILED` | EV routing failed on the server — bad request, vehicle unsupported by the geoserver, etc. |
 | `bemap.Error.EV_NO_JOURNEY` | EV routing succeeded but no viable journey with the supplied battery / charging constraints. Show a "tweak battery levels" affordance. |
-| `bemap.Error.FORBIDDEN` | HTTP 403 from BeNomad Tiles (map not entitled). A BeMap service without the right answers HTTP 400 (`bemap.Error.NETWORK`, `status` 400). Inspect your rights via [`bemap.AclService`](index.html#subpage-jsapi_2_0_0-js-acl-service.md). |
+| `bemap.Error.FORBIDDEN` | HTTP 403 from BeNomad Tiles (map not entitled). A BeMap service called without the right returns HTTP 400 (`bemap.Error.NETWORK`, `status` 400). Inspect your rights via [`bemap.AclService`](index.html#subpage-jsapi_2_0_0-js-acl-service.md). |
 | `bemap.Error.INVALID_ARGUMENT` | Client-side guard rejected the request before sending — missing required field, wrong argument type, etc. Developer-mistake category. |
 | `bemap.Error.MAPLIBRE_ONLY` | API surface requires the MapLibre engine — 3D, globe, vector tiles, heatmap, native clustering. |
 | `bemap.Error.MISSING_DEPENDENCY` | A required global is absent when the map is constructed — an engine or optional peer library was not loaded, or was loaded after `bemap-js-api.js`. **Thrown**, not emitted, so the stack points at the constructor. |

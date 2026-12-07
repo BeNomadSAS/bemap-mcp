@@ -82,4 +82,4 @@ bemap.snippet.requestSnippet('RoutingRequest', {
 ## See also
 
 - [The Context](index.html#subpage-jsapi_2_0_0-the-context.md)
-- Per-service demos in the ZIP — [the GitHub repository](https://github.com/BeNomadSAS/bemap-js-api) — each `examples/services-v2/*.html` demo's "Code example" panel uses these helpers live.
+- Per-service demos in the repository — [the GitHub repository](https://github.com/BeNomadSAS/bemap-js-api) — each `examples/services-v2/*.html` demo's "Code example" panel uses these helpers live.

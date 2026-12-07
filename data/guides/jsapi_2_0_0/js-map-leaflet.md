@@ -85,7 +85,7 @@ new bemap.LeafletMap(context, target, options?)
 | Option | Default | Notes |
 | --- | --- | --- |
 | `attribution` | `true` | Enable the BeMap `AttributionWidget` — see [Attribution widget](index.html#subpage-jsapi_2_0_0-js-map-attribution.md). |
-| `nativeAttribution` | `true` for Leaflet | Show / hide Leaflet's `.leaflet-control-attribution` flag. |
+| `nativeAttribution` | `true` for Leaflet | Show / hide Leaflet's `.leaflet-control-attribution` control. |
 | `zoomControl` | `'top-left'` | `false` / `true` / position string / `{ position }`. |
 
 ### Common methods (all map engines)

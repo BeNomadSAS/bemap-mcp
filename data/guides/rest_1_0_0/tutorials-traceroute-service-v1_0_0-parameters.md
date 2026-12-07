@@ -1352,7 +1352,7 @@ ISO 8601 with time zone, e.g., `2025-07-09T10:00:00+02:00[Europe/Paris]`
 
 Epoch time in milliseconds (UTC), e.g., `1752048000000`
 
-A value it cannot parse answers `400` with the code `INTERNAL_ERROR` and a message that does not name the field, e.g. *"Text 'not-a-date' could not be parsed at index 0"*.
+A value it cannot parse returns `400` with the code `INTERNAL_ERROR` and a message that does not name the field, e.g. *"Text 'not-a-date' could not be parsed at index 0"*.
 
 🔧 **How to Enable**
 Add the `departureTime` field at the root of your request object.

@@ -16,7 +16,7 @@ Performs route computations through the road network. Also performs isochrone an
 The request must be sent with the HTTP method `POST` and the HTTP header `Content-Type` set to `application/json`. 
 
 Sample:
-URI: `/bgis/service/routing/1.0` for JSON default format.
+URI: `/bgis/service/routing/1.0` for the default JSON format.
 Or URI: `/bgis/service/routing/1.0.csv` for CSV output format.
 
 POST data:

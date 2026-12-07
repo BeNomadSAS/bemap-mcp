@@ -31,12 +31,12 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 ##### __action__: Name of service (action), here is `geofencing`.
 
 ##### __fence__: Define a fence shape to perform an intersection test between the coordinates and the fence.
-This parameters can be repeated.
+This parameter can be repeated.
 * Example: `fence=1,POLYGON,7.07863,43.61533,7.07863,43.61533,7.08136,43.61156,7.0786,43.6153`.
 * Possible exception is `NotValidFenceParameterException`.
 
 Main fields: `fence=id,type`.
-* id: your fence id. if negate value the server set it with an auto-incrementing number.
+* id: your fence id. If the value is negative, the server sets it to an auto-incrementing number.
 * type: define the type of geometric shape of fence, like CIRCLE or POLYGON.
 
 Geometric fields for CIRCLE type: `fence=id,type,longitude,latitude,radius`.
@@ -51,7 +51,7 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
 
 ##### __version__: Version of BND protocol, here is `1.0.0`.
 
-##### __xy__: Coordinates to compare with the fences. This parameters can be repeated.
+##### __xy__: Coordinates to compare with the fences. This parameter can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 2. latitude: latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
@@ -76,7 +76,7 @@ Format:
 
 ##### __options__: Comma-separated list of one or more geo-fencing options.
 * Available values:
- * `SEARCH`: Enable to search the fences with the `xy` coodinates, in this case the `xy` parameter can be use the radius, like `&xy=7.41692,43.73223,150`.
+ * `SEARCH`: Enable to search the fences with the `xy` coordinates, in this case the `xy` parameter can use the radius, like `&xy=7.41692,43.73223,150`.
 * Possible exception is `NotValidOptionsParameterException`.
 
 ##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
@@ -97,7 +97,7 @@ Returns a list in the same order as the `xy` parameters (list of coordinates), w
 * action: performed action (the name of called service).
 * version: version of protocol used.
 
-##### __Geofencing__: List of geo-fencing.
+##### __Geofencing__: List of geo-fences.
 
 ##### __Fence__: Fence compared.
 * id: unique identification number of the fence. By default the value is a number auto-incremented in order of the `fence` input parameters.
@@ -115,11 +115,11 @@ Returns a list in the same order as the `xy` parameters (list of coordinates), w
 ##### __CircleShape__: Circle geometry information of fence.
 * longitude: longitude of center of circle ([WGS84](index.html#page-glossary-coordinate_system.md)).
 * latitude:	latitude of center of circle ([WGS84](index.html#page-glossary-coordinate_system.md)).
-* radius: radius of circle in meter.
-* radiusUnity: used unit. `m` for meter.
+* radius: radius of circle in meters.
+* radiusUnity: unit used: `m` (meters).
 
 ##### __PolygonShape__: Polygon geometry of fence.
-* points: number of vertex coordinate.
+* points: number of vertex coordinates.
 * x: longitude [WGS84](index.html#page-glossary-coordinate_system.md).
 * y: latitude [WGS84](index.html#page-glossary-coordinate_system.md).
 

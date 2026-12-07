@@ -34,7 +34,7 @@ Everything that makes this request work — and that makes a hand-written one fa
 | Geo-server | `herehlp` |
 | Credentials | An account allowed to use the `herehlp` geo-server |
 
-Authentication is the standard BeMap one (HTTP `Authorization: Basic`, `X-Auth-ID`, `SESSION` cookie, or the deprecated `appid` / `appcode` URL parameters). See the [authentication page](index.html#page-authentication.md).
+Authentication is the standard BeMap one (HTTP `Authorization: Basic`, `X-Auth-ID` or `SESSION` cookie). See the [authentication page](index.html#page-authentication.md).
 
 > 📌 `herehlp` must be named explicitly: send the `geoserver=herehlp` parameter on every request.
 
@@ -253,7 +253,7 @@ L.tileLayer.wms('/bgis/wms', {
 }).addTo(map);
 ```
 
-> 📌 From outside the BeMap host, each tile request must be authenticated: send the `Authorization: Basic` header (a custom tile loader in OpenLayers or Leaflet), or, on a public page, fetch the tiles through your own back end so that the key never reaches the browser. The `appid` / `appcode` URL parameters are deprecated and put the key in every tile URL.
+> 📌 From outside the BeMap host, each tile request must be authenticated: send the `Authorization: Basic` header (a custom tile loader in OpenLayers or Leaflet), or, on a public page, fetch the tiles through your own back end so that the key never reaches the browser.
 
 
 

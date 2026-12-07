@@ -8,11 +8,11 @@ For more details see the documentation API of [Geofencing](index.html#subpage-re
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
-    <div class="panel-heading">Simulation of fence</div>
+    <div class="panel-heading">Fence simulation</div>
       <div class="panel-body">
         <div class="row form-group">
           <div class="col-md-6">
-            <label for="inputType" class="control-label">Geometry type of tested xy (xyType):</label>
+            <label for="inputType" class="control-label">Geometry type of tested xy (positionType):</label>
             <select id="shape" class="selectpicker">
               <option>CIRCLE</option>
               <option>POLYGON</option>

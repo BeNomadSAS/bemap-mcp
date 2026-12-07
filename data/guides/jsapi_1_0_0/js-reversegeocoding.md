@@ -167,7 +167,7 @@ See below for more details how to create `elements` object:
 
 ##### __geoserver__ : map geoserver (in example used `bemapMainCtx` object)
 
-##### __searchType__ : `bemap.GeoSearchInfo` object with all request data
+##### __searchInfo__ : `bemap.RevGeoSearchInfo` object with all request data
 
 ##### __success__ : callback function to get response from server
 * `response`: parsed response
@@ -192,12 +192,12 @@ var elements = {
   }
 }
 
-bemap.geo.geocode(elements);
+bemap.geo.revGeocode(elements);
 ```
 
 #### __createTable method__
 
-Method to create table with all geocode results
+Method to create a table with all geocode results
 
 Call `createTable` method and use `options` like a parameter, optionally use callback function to get data from table click.
 
@@ -232,7 +232,7 @@ geo.createTable(options, function(res) {
 ```
 #### __showOnMap method__
 
-Method to place marker/markers on map
+Method to place marker/markers on the map
 
 Call `showOnMap` method and use `options` like a parameter, optionally use callback function to get data from marker click.
 
@@ -243,9 +243,9 @@ See below for more details how to create `options` object:
 
 ##### __response__ : parsed response from `geocode` method or from `createTable` method
 
-##### __icone__ : icone object
+##### __icone__: icone object
 
-##### __layer__ : ``layer`` object optionally, to add marker on choosen layer
+##### __layer__: ``layer`` object optionally, to add marker on chosen layer
 
 Response `res` from callback you can see in JavaScript console
 
@@ -290,7 +290,7 @@ geo.cleanMarkers()
 
 ## Working examples
 
-#### Example using `RevGeocoder` methods to build table and show markers
+#### Example using `RevGeocoder` methods to build a table and show markers
 
 
 ```
@@ -365,4 +365,4 @@ $('#find').click(function() {
 
 
 
-See the [authentication page](index.html#page-authentication.md) for the login, password process.
+See the [authentication page](index.html#page-authentication.md) for the login and password process.

@@ -25,14 +25,18 @@ POST data:
 {"bemap":{"language":"javascript"}}
 {
  "coordinate": {
-  "longitude": 2.40552,
-  "latitude": 48.85342
+  "lon": 2.40552,
+  "lat": 48.85342
  },
  "distance": 70,
  "transportType": "PEDESTRIAN",
  "orderBy": "DISTANCE_ASC"
 }
 ```
+
+`longitude` and `latitude` are also accepted in the request. The response always uses `lon` and `lat`.
+
+The transport types available depend on the map data of the geoserver: a `transportType` missing from these data (for example `MOTORCYCLE`) is refused with HTTP `400` and the error code `ServiceInternalException.TRANS_MODE_NOT_SUPPORTED`.
 
 #### __Parameters__
 
@@ -43,7 +47,7 @@ POST data:
 ```
 
 ### Response
-Return the list of POI around the input coordinate.
+Return the list of POIs around the input coordinate.
 
 #### Details of fields
 
@@ -61,8 +65,8 @@ JSON Sample:
 {
 	"pois": [{
 			"coordinate": {
-				"longitude": 2.40595,
-				"latitude": 48.85328
+				"lon": 2.40595,
+				"lat": 48.85328
 			},
 			"distance": 54,
 			"duration": 61,
@@ -71,8 +75,8 @@ JSON Sample:
 			"telephone": "+(33)-1-43675352"
 		}, {
 			"coordinate": {
-				"longitude": 2.40577,
-				"latitude": 48.85382
+				"lon": 2.40577,
+				"lat": 48.85382
 			},
 			"distance": 64,
 			"duration": 67,
@@ -81,8 +85,8 @@ JSON Sample:
 			"telephone": "+(33)-1-44649320"
 		}, {
 			"coordinate": {
-				"longitude": 2.40598,
-				"latitude": 48.85316
+				"lon": 2.40598,
+				"lat": 48.85316
 			},
 			"distance": 68,
 			"duration": 66,
@@ -91,8 +95,8 @@ JSON Sample:
 			"telephone": "+(33)-1-43792928"
 		}, {
 			"coordinate": {
-				"longitude": 2.40575,
-				"latitude": 48.85386
+				"lon": 2.40575,
+				"lat": 48.85386
 			},
 			"distance": 68,
 			"duration": 71,

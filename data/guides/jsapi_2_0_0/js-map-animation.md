@@ -50,9 +50,9 @@ $(document).ready(function() {
                 if (running) running.stop();
                 running = map.cameraTour({
                     waypoints: [
-                        { center: [2.2945, 48.8584], zoom: 15, duration: 2000 },
-                        { center: [2.3376, 48.8606], zoom: 15, duration: 2000 },
-                        { center: [2.3499, 48.8530], zoom: 15, duration: 2000 }
+                        { lon: 2.2945, lat: 48.8584, zoom: 15, duration: 2000 },
+                        { lon: 2.3376, lat: 48.8606, zoom: 15, duration: 2000 },
+                        { lon: 2.3499, lat: 48.8530, zoom: 15, duration: 2000 }
                     ],
                     loop: true
                 });
@@ -132,9 +132,9 @@ map.animateAlongRoute({
 ```js
 var tour = map.cameraTour({
     waypoints: [
-        { center: [2.35, 48.85], zoom: 12, duration: 3000 },
-        { center: [4.83, 45.76], zoom: 12, duration: 3000 },
-        { center: [5.37, 43.30], zoom: 12, duration: 3000 }
+        { lon: 2.35, lat: 48.85, zoom: 12, duration: 3000 },
+        { lon: 4.83, lat: 45.76, zoom: 12, duration: 3000 },
+        { lon: 5.37, lat: 43.30, zoom: 12, duration: 3000 }
     ],
     loop:       true,
     onComplete: function() { console.log('tour finished'); }
@@ -215,7 +215,7 @@ map.onEffectChange(function(e) { console.log(e.name, e.active); });
 | `map.animateAlongRoute(options)` | `coordinates`, `speed`, `loop`, `sourceId` (**required on MapLibre**), `onUpdate`, `onComplete` | `{ stop, resume }` |
 | `map.cameraTour(options)` | `waypoints`, `loop`, `onComplete` | `{ stop, resume }` |
 
-Waypoints take `{ center: [lon, lat], zoom, duration }`.
+Waypoints take `{ lon, lat, zoom, duration }`.
 
 ### MapLibre only
 

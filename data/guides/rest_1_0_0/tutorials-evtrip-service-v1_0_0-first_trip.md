@@ -3,7 +3,7 @@
 
 This tutorial is about how to perform a simple routing trip calculation dedicated to electric vehicles.
 
-When the autonomy of the vehicle is not sufficient to reach the final destination, this service returns a route which includes detours via charging stations (also called step points).
+When the range of the vehicle is not sufficient to reach the final destination, this service returns a route which includes detours via charging stations (also called step points).
 
 In this tutorial, the trip goes from Paris to Lyon.
 To do this, the tutorial is divided into chapters:
@@ -19,7 +19,7 @@ To do this, the tutorial is divided into chapters:
 
 ## How to get the vehicle key
 
-The first step is to get the brand of vehicle. The second is to get the vehicle key id.
+The first step is to get the vehicle brand. The second is to get the vehicle key id.
 The vehicle key id will be used by the EV Smart Routing API to perform the trip computation with the selected vehicle.
 
 
@@ -82,7 +82,7 @@ To compute the trip, the EV Smart Routing API needs to know which vehicle to use
 
 
 
-To do this selection we have two main APIs:
+To make this selection we have two main APIs:
 
 - A helper API to fill a drop-down list. See the chapter `Select the vehicle from a drop-down list` below.
 - An API to find or list the vehicles. See the `Find vehicle` chapter below.
@@ -300,7 +300,7 @@ If you have the [coordinates (longitude and latitude)](index.html#page-glossary-
 
 
 
-The EV Smart Routing API runs with [coordinates (longitude and latitude)](index.html#page-glossary-coordinate_system.md): if you have a postal address, you need to find the coordinate of this address.
+The EV Smart Routing API runs with [coordinates (longitude and latitude)](index.html#page-glossary-coordinate_system.md): if you have a postal address, you need to find the coordinates of this address.
 
 To do this, 2 APIs are available:
 
@@ -315,9 +315,9 @@ This API can take the postal address in categorized fields and returns the [coor
 
 - The `address` field contains subfields like `country`, `city` and `street`. More fields are available.
 
-- The `language` field defines the language in search and response.
+- The `language` field defines the language of the search and of the response.
 
-- The `maximumResults` field defines the maximum results to be returned in the response.
+- The `maximumResults` field defines the maximum number of results to be returned in the response.
 
 For more details, see the [API reference](index.html#subpage-rest_1_0_0-geocoding-service.md).
 

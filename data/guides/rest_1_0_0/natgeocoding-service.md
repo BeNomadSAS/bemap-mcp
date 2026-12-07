@@ -70,7 +70,7 @@ JSON Sample:
                 "lat": 48.85339
             },
             "distanceFromRequest": 0.0,
-            "postalCode": {
+            "postalAddress": {
                 "countryCode": "FRA",
                 "country": "France",
                 "state": "Île-de-France",

@@ -90,7 +90,7 @@ Rendering with MapLibre and BeNomad Tiles? Add two more Context fields:
 </div>
 
 ### Mapping
-- [Choosing an engine](index.html#subpage-jsapi_2_0_0-js-map-engines.md) — the capability matrix, and the 24 MapLibre-only methods
+- [Choosing an engine](index.html#subpage-jsapi_2_0_0-js-map-engines.md) — the capability matrix, and the 34 MapLibre-only methods
 - [Display map (Leaflet)](index.html#subpage-jsapi_2_0_0-js-map-leaflet.md)
 - [Display map (OpenLayers)](index.html#subpage-jsapi_2_0_0-js-map-openlayers.md)
 - [Display map (MapLibre)](index.html#subpage-jsapi_2_0_0-js-map-maplibre.md) — 3D, globe, vector tiles, heatmap, native clustering

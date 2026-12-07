@@ -4,7 +4,7 @@ The `BeMapConexion` class is used to manage the connection to the BeMap service.
 
 ## Class Usage
 
-To use the `BeMapConexion` class, you need to create an instance of it. However, since all the methods in this class are static, you can call them directly on the class itself without creating an instance.
+To use the `BeMapConexion` class, you do not need to create an instance of it. Since all the methods in this class are static, you can call them directly on the class itself without creating an instance.
 
 ```dart
 // No need to create an instance

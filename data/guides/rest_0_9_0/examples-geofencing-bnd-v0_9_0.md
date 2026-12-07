@@ -4,7 +4,7 @@ A geofence is a virtual perimeter for a real-world geographic area. A geofence c
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geo-fence)_
 
 ## Sample
-For more details see the documentation API of [Geofencing](index.html#subpage-rest_0_9_0-geofencing-bnd.md).
+For more details see the API documentation of [Geofencing](index.html#subpage-rest_0_9_0-geofencing-bnd.md).
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">

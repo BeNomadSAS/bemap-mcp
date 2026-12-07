@@ -239,7 +239,7 @@ JSON Sample:
 
 
 #### ErrorResponse object
-If an error occurs during the process on server side, only an error object will be returned in the response. See the Error example section below.
+If an error occurs during the process on the server side, only an error object will be returned in the response. See the Error example section below.
 * `code`: error code. See the Error codes section below.
 * `message`: error message.
 * `coordinate`: coordinate of error (optional).
@@ -259,8 +259,8 @@ List of all possible error codes:
 | CHARGING\_STATION\_NOT\_FOUND     | Cannot find any charging station.                            |
 | CANNOT\_GET\_CONNECTOR\_TYPES     | Unable to get the list of connector types.                   |
 | COORDINATE\_NOT\_MATCH            | One of the input coordinates cannot be matched on a road.    |
-| INTERNAL\_ERROR                   | The server cannot perform the routing calculation for internal service reason. |
-| NO\_REACHABLE\_STEP\_POINT        | No charging stations found are reachable.                    |
+| INTERNAL\_ERROR                   | The server cannot perform the routing calculation for internal service reasons. |
+| NO\_REACHABLE\_STEP\_POINT        | None of the charging stations found is reachable.                    |
 | OVER\_ALLOWED\_DISTANCE           | Too many charges required (maximum charges = 16)             |
 | RouteNotFoundException            | The initial route cannot be found.                           |
 | TooMuchViaException               | Too many via coordinates in the request.                    |

@@ -19,10 +19,10 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * action: performed action (the name of called service).
 * version: version of protocol used.
 
-##### __UsedDestinations__: List of destinations are used by the routing calculation to found the route(s).
+##### __UsedDestinations__: List of destinations used by the routing calculation to find the route(s).
 * count: number of used destinations.
 
-##### __UsedDestination__: Destination used by the routing calculation to found the route.
+##### __UsedDestination__: Destination used by the routing calculation to find the route.
 * used: if the coordinate is used in the routing calculation or not. Available values are `true` and `false`.
 * usedOrder: order used by the routing calculation.
 * usedX: longitude coordinate of road match performed by the reverse-geocoding to snap the input coordinate to the road.
@@ -33,26 +33,26 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * y: latitude coordinate of input (`xy` parameters).
 * z: altitude in meters of input (`xy` parameters).
 * zIsSet: set to true if the altitude is used.
-* heading: heading angle in degrees . For BeNomad engine: If the angle is not available, set this field and speed field to `0`.
+* heading: heading angle in degrees. For BeNomad engine: If the angle is not available, set this field and speed field to `0`.
 * headingIsSet: set to true if the heading is used.
 * speed: speed in km/h. For BeNomad engine: Use this field only if the heading is available.
 * speedIsSet: set to true if the speed is used.
 * time: GPS time in milliseconds.
-* sat: number of satellite available.
+* sat: number of satellites available.
 * radius: radius (in meters) of the waypoint.
 * ignorePoint: set to true if this waypoint is ignored by the planner for its route calculation.
 * ignoreTrafficDirections: set to true if traffic directions should be ignored by route planner between this waypoint and next one.
 * ignoreRoadBlocks: set to true if road blocks should be ignored by route planner between this waypoint and next one.
 * ignoreRestrictions: set to true if forbidden maneuvers and blocked passages should be ignored by route planner between this waypoint and next one.
 * avoidUTurn: set to true if a UTurn should be avoided (if possible) by route planner at this location.
-* useStartAngle: set to true if true and location is on a two-way road, location's angle will be used as a general direction for departure from location.
+* useStartAngle: if set to true and the location is on a two-way road, location's angle will be used as a general direction for departure from location.
 * useStopRoadSide: set to true if route planner must arrive on this waypoint on waypoint's side (if waypoint is on a 2 way road).
 * mandatory: set to true if mandatory is set to true, the coordinate will be kept in the way-points response array.
 * distanceFromRequest: distance in meters from the input coordinate (if available).
 * distanceUnity: measure unit of distanceFromRequest field. By default `m` (meters).
 * polylineIndex: index of the coordinate returned in the table of polyline coordinates (if available). See `POLYLINE` and `POLYLINE_INDEX` options.
 * length: length in meters from start point of the used destination (`xy` parameter).
-* duration: duration time (ETA) in second from start point of the used destination (`xy` parameter).
+* duration: duration time (ETA) in seconds from start point of the used destination (`xy` parameter).
 * exceptionMessage: exception message returned for this destination (`xy` parameter).
 * customData: Data passed in input.
 
@@ -68,7 +68,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * AverageSpeed: average speed in km/h.
 * MaximumSpeed: maximum speed in km/h.
 * StartUTurnThreshold: threshold of start U-Turn parameter (used by BeNomad embedded device).
-* EnergyConsumption: energy needed to travel route, in kilos Watt per hour.
+* EnergyConsumption: energy needed to travel route, in kilowatt-hours.
  * unity: measure unit, by default `kWh` (kilos Watt per hour).
 
 ##### __StartStopInfo__: Information about the start and stop coordinates of a route found by the routing calculation.
@@ -83,9 +83,9 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 ##### __TollCost__: Toll cost data.
 
 ##### __TollCost__ -> __Tolls__: List of toll.
-* count: number of tool.
+* count: number of tolls.
 
-##### __TollCost__ -> __Tolls__ -> __Toll__: Tool found on the route.
+##### __TollCost__ -> __Tolls__ -> __Toll__: Toll found on the route.
 * type: type of toll. Available values:
  * `TOLL_FIXED_FEE`: Fixed fee (does not depend on origin).
  * `TOLL_OBTAIN_TICKET`: Obtain ticket (no fee).
@@ -106,10 +106,10 @@ Comma-separated list. Available values:
 * `PAYMENT_TRANSPONDER`: Transponder.
 * `PAYMENT_VIDEO_TOLL_CHARGE`: Video toll charge.
 * `PAYMENT_EXACT_CASH`: Exact cash.
-* `PAYMENT_TRAVEL_CARD`:Travel card.
+* `PAYMENT_TRAVEL_CARD`: Travel card.
 
 ##### __TollCost__ -> __Tolls__ -> __Toll__ -> __TollCharges__: List of toll charges.
-* count: number of tool charge for a tool.
+* count: number of toll charges for a toll.
 
 ##### __TollCost__ -> __Tolls__ -> __Toll__ -> __TollCharges__ -> __TollCharge__: Toll charge.
 * category: a textual definition of vehicle category.
@@ -117,10 +117,10 @@ Comma-separated list. Available values:
 * price: price.
 
 ##### __TollCost__ -> __SumFees__: List of sum fees.
-* count : number of sum fee.
+* count: number of sum fees.
 
 ##### __TollCost__ -> __SumFees__ -> __SumFee__: Sum fee.
-The minimum and maximum fee values depends on the vehicle feature parameter (`vf`).
+The minimum and maximum fee values depend on the vehicle feature parameter (`vf`).
 * currency: currency in norm ISO 4217, more details on Wikipedia [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
 * feeMin: minimum fee.
 * feeMax: maximum fee.
@@ -162,10 +162,10 @@ Comma-separated list. Available values:
 * price: price.
 
 ##### __TaxCost__ -> __SumFees__: List of sum fees.
-* count : number of sum fee.
+* count: number of sum fees.
 
 ##### __TaxCost__ -> __SumFees__ -> __SumFee__: Sum fee.
-The minimum and maximum fee values depends on the vehicle feature parameter (`vf`).
+The minimum and maximum fee values depend on the vehicle feature parameter (`vf`).
 * currency: currency in norm ISO 4217, more details on Wikipedia [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217).
 * feeMin: minimum fee.
 * feeMax: maximum fee.
@@ -186,7 +186,7 @@ The minimum and maximum fee values depends on the vehicle feature parameter (`vf
  * `LEAVE_FERRY`: Leave ferry.
  * `STOP_VIA`: Stop on via destination.
  * `STOP`: Stop.
-* geoElementType: type of geometry on the instruction is apllied.
+* geoElementType: type of geometry on which the instruction is applied.
  * `PEDESTRIAN`: pedestrian path.
  * `ROUNDABOUT`: roundabout.
  * `SLIP_ROAD`: slip-road.
@@ -255,10 +255,10 @@ The bounding box contains a couple of coordinates that represent the bottom left
 
 
 ##### __Corridor__: Corridor around the route (geometry).
-The corridor can be composed of several polygons, the first is the main geometry of the corridor. the next is the extrusion hole.
+The corridor can be composed of several polygons. The first geometry is the main corridor; subsequent geometries represent holes.
 
 ##### __CorridorPolygon__: Geometry of the route corridor.
-In XML output is a string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+In XML output, it is a string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
  * points: number of coordinate.
 
 In JSON output is an array of coordinate of polyline.
@@ -278,7 +278,7 @@ In JSON output is an array of coordinate of polyline.
 * longitude: longitude of center of circle ([WGS84](index.html#page-glossary-coordinate_system.md)).
 * latitude:	latitude of center of circle ([WGS84](index.html#page-glossary-coordinate_system.md)).
 * radius: radius of circle in meter.
-* radiusUnity: measure unit, by default `m` (metters).
+* radiusUnity: measure unit, by default `m` (meters).
 
 ##### __GeoFencing__ -> __PolygonShape__: Polygon geometry of fence.
 * points: number of vertex coordinate.
@@ -292,7 +292,7 @@ In JSON output is an array of coordinate of polyline.
 * timestamp: The estimated time stamp of this intersection in milliseconds.
 
 ##### __Polyline__: Geometry of route.
-In XML output is a string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+In XML output, it is a string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
  * points: number of coordinate.
 
 In JSON output is an array of coordinate of polyline.
@@ -329,12 +329,12 @@ Common fields:
 
 __Fields returned if some option(s) are defined in request__: 
 
-For _event road feature_ option is set:
+If the _event road feature_ option is set:
 * maxSpeed: Speed limit in km/h (`0` if not available).
 * maxSpeedVerified: Max speed verified flag, `true`: verified, `false`: calculated.
 * averageSpeed: Average speed in km/h (`0` if not available).
 * transTypSpdLimit:Speed limit in compliance with the transport type (car, truck, etc).
-* freeFlowSpeed: Speed available if road have no jam or traffic.
+* freeFlowSpeed: Speed available if the road has no jam or traffic.
 * usedSpeed: Speed used during the calculation of route.
 * usedSpeedWithoutTraffic: Speed used in calculation but without real-time traffic info.
 * nbLaneNeg: Get the number of lanes in negative direction. `0` if traffic closed in negative direction or if lane information is not available.
@@ -357,12 +357,12 @@ For _event road feature_ option is set:
  - `1` toll in positive direction.
  - `2` toll in negative direction
  - `3` toll in both directions.
-* offRoad: Route element's is on a off-road.
+* offRoad: Route element is off-road.
 
 
 For _event prohibited driving_ option is set:
 * againstTrafficDir: Checks if a given route element is traveled against its traffic direction.
-* prohibitedTurn: true if trespasses a turn restriction, false otherwise.
+* prohibitedTurn: true if it violates a turn restriction, false otherwise.
 * prohibitedBlockedPassage: true if trespasses a blocked passage, false otherwise.
 
 
@@ -419,12 +419,12 @@ Type equals to `EnergySample`:
 * altitude: altitude in meters.
 
 Type equals to `Geometry` and name equals to `polyline`: Geometry of route.
-A string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+A string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
 
 Type equals to `String` and name equals to `encodedPolyline`: Geometry of route.
 A string contains the [Encoded Polyline Algorithm Format](https://developers.google.com/maps/documentation/utilities/polylinealgorithm).
 
-Type equals to `ChargingStationPool`:
+Type equal to `ChargingStationPool`:
 * id: unique identifier.
 * providerName: provider name used by BeMap (bgis).
 * sourceProvider: name of the original provider.
@@ -445,17 +445,17 @@ Type equals to `ChargingStationPool`:
 * roadNumber: road number.
 * street: street name.
 * streetNumber: house number.
-* addressComplement: pool complement of address.
+* addressComplement: Additional address information of the pool.
 * floorNumber: address floor number.
 * phoneNumber: phone number.
 * openingHours: List of opening hours.
-* connectorType: summary of connecter type, used as cache of different connector types present in pool.
+* connectorType: summary of connector type, used as cache of different connector types present in pool.
 * maxNominalPower: nominal power in kW.
 * numberOfChargingPoint: number of charging points in the pool.
 * comment: Comment.
 
 Type equals to `ChargingStationStep`:
-Same as `ChargingStationPool`, but have some extra fields described below.
+Same as `ChargingStationPool`, but has some extra fields described below.
 * consumedFromPreviousStop: energy needed to come from the previous stop (in kWh).
 * batteryChargeLevel: battery charge level (in %) of the vehicle at the given charge point.
 * chargingTime: estimated charging time, based on energy vehicle profile (in seconds) or `-1` in case of error (that is, if battery capacity = 0, or Connector power <= 0, or Maximum charge power <= 0).
@@ -467,7 +467,7 @@ Type equals to `TaxCost`:
 See the `TaxCost` section.
 
 Type equals to `TrafficElement`:
-Contains a list of `Traffic` element that are describe on [Traffic service page](index.html#subpage-rest_0_9_0-traffic-bnd.md).
+Contains a list of `Traffic` elements that are described on [Traffic service page](index.html#subpage-rest_0_9_0-traffic-bnd.md).
 
 Type equals to `TrafficSign`:
 * text: text of the traffic sign.
@@ -543,17 +543,17 @@ Type equals to `TrafficSign`:
 Type equals to `Routesheet`:
 Contains the route-sheet instruction. See the previous chapter of `Instructions (List of route sheet instruction)`.
 
-##### __DetailedPolylines__: Geometry of route with information. The route geometry is divided in sub sections.
+##### __DetailedPolylines__: Geometry of route with information. The route geometry is divided into subsections.
 This feature will be deprecated and replaced by the `Events` structure.
 * polylines: number of polyline.
 
 ##### __DetailedPolylines__ -> __DetailedPolyline__: The route geometry with information.
-* length: Length of rout segment in meters.
+* length: Length of route segment in meters.
 * lengthUnity: Measure unit, by default `m`.
 * data: information about the route segment.
 * points: number of coordinate that compose the polyline.
 
-In XML output is a string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+In XML output, it is a string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
  * points: number of coordinate.
 
 In JSON output is an array of coordinate of polyline.
@@ -564,7 +564,7 @@ In JSON output is an array of coordinate of polyline.
 ##### __SegmentIds__: Segment IDs of route.
 points: number of ID.
 
-In XML output is a string contains a list of ID.
+In XML output, it is a string containing a list of ID.
 
 In JSON output is an array of ID.
  * Ids: array of ID.
@@ -577,13 +577,13 @@ In JSON output is an array of ID.
 * countryCode: ISO country code.
 * id: ID of road segment. `-1` if information is not available.
 * reverseDirection: `true` if this segment has been reversed, `false` otherwise.
-* from: Coordinate of first point.
-* to: Coordinate of last point.
+* from: Coordinate of first point. Not available in isochrone mode: the isochrone calculation does not give the coordinates of the segments.
+* to: Coordinate of last point. Not available in isochrone mode: the isochrone calculation does not give the coordinates of the segments.
 * duration:  the duration in seconds to travel through this route segment. `-1` if information is not available.
 * weight: the weight in seconds or meters to travel through this route, used by isochrone calculation. `-1` if information is not available.
 
 ##### __JunctionNodes__: List of junction node.
-In XML output is a string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+In XML output, it is a string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
  * points: number of junction node.
 
 In JSON output is an array of coordinate of polyline.
@@ -612,10 +612,10 @@ In JSON output is an array of coordinate of polyline.
 * useStartAngle: If `true` and location is on a two-way road, location's angle will be used as a general direction for departure from location. Available values are `true` and `false`.
 * useStopRoadSide: set to `true` if route planner must arrive on this waypoint on waypoint's side (if waypoint is on a 2 way road). Available values are `true` and `false`.
 
-##### __Waypoints__ -> __Waypoint__ -> __OffRoad__: Off-road, describe a geometry are not available in the map data.
+##### __Waypoints__ -> __Waypoint__ -> __OffRoad__: Off-road, describes a geometry that is not available in the map data.
 
 ##### __Waypoints__ -> __Waypoint__ -> __OffRoad__ -> __Geometry__: Geometry of the off-road.
-In XML output is a string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+In XML output, it is a string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
  * points: number of coordinate to describe the polyline of the off-road.
 
 In JSON output is an array of coordinate of polyline.
@@ -645,7 +645,7 @@ In JSON output is an array of coordinate of polyline.
 * value: string value of attribute.
 
 ##### __WaypointPolyline__: Way-points polyline (geometry) of route. the way-point polyline contains the coordinates of way-point element to match the index field `polylineIndex`.
-In XML output is a string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+In XML output, it is a string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
  * points: number of coordinate.
 
 In JSON output is an array of coordinate of polyline.

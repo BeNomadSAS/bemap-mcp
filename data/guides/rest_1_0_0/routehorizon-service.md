@@ -2,7 +2,7 @@
 
 
 ## Route Horizon service
-Return the information about immediate or nearly event on road.
+Return the information about immediate or near events on the road.
 
 
 ### Summary

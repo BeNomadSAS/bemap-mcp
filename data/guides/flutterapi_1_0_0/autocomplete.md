@@ -1,10 +1,10 @@
 # AutocompleteServer Class Documentation
 
-The `AutocompleteServer` class is used to perform geographical research based on a textual address and suggest some textual postal addresses.
+The `AutocompleteServer` class is used to perform geographical searches based on a textual address and suggest some textual postal addresses.
 
 ## Class Usage
 
-To use the `AutocompleteServer` class, you need to create an instance of it. However, since all the methods in this class are static, you can call them directly on the class itself without creating an instance.
+To use the `AutocompleteServer` class, you do not need to create an instance of it. Since all the methods in this class are static, you can call them directly on the class itself without creating an instance.
 
 ```dart
 // No need to create an instance

@@ -89,7 +89,7 @@ var map = new bemap.MapLibreMap(ctx, 'map', {
     tilesHost: 'mptiles-api.benomad.net'
 ```
 
-<blockquote><p><strong>Portal note.</strong> The portal's <code>bemapMainCtx</code> ships <strong>without</strong> <code>tilesHost</code> / <code>login</code> / <code>password</code> because adding Basic-auth creds would log the user out of the BGIS session. The MapLibre demos on this site render the WMS fallback rather than BeNomad vector tiles. Customers deploying their own app see the full vector-tile experience by setting the three fields above.</p></blockquote>
+<blockquote><p><strong>Portal note.</strong> The portal's <code>bemapMainCtx</code> ships <strong>without</strong> <code>tilesHost</code> / <code>login</code> / <code>password</code> because adding Basic-auth credentials would log the user out of the BGIS session. The MapLibre demos on this site render the WMS fallback rather than BeNomad vector tiles. Customers deploying their own app see the full vector-tile experience by setting the three fields above.</p></blockquote>
 
 </div>
 
@@ -138,6 +138,7 @@ new bemap.MapLibreMap(context, target, options?)
 <tr><td><code>zoomControl</code></td><td><code>'top-left'</code></td><td><code>false</code> / <code>true</code> / position string / <code>{ position }</code>.</td></tr>
 <tr><td><code>attribution</code></td><td><code>true</code></td><td>Enable <code>bemap.AttributionWidget</code>.</td></tr>
 <tr><td><code>browserCache</code></td><td><code>'auto'</code></td><td>Service-Worker tile cache.</td></tr>
+<tr data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES"><td><code>tilesFallbackToWms</code> (on <code>Context</code>)</td><td><code>true</code></td><td>2.0.5. Shows the BeMap WMS background while BeNomad Tiles is unreachable, then switches back. See <a href="index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md">Troubleshooting</a>.</td></tr>
 <tr><td><code>serviceWorkerPath</code></td><td><code>'/bemap-sw-tiles.js'</code></td><td></td></tr>
 </tbody>
 </table>
@@ -173,7 +174,7 @@ new bemap.MapLibreMap(context, target, options?)
 <li><strong>Engine events translated for you</strong> — <code>bemap.Map.EventType.CLICK</code> maps to MapLibre <code>'click'</code>, OL <code>'singleclick'</code>, Leaflet <code>'click'</code>.</li>
 </ul>
 
-### Live demos in the ZIP
+### Live demos in the repository
 
 The full set ships with the library — see [the GitHub repository](https://github.com/BeNomadSAS/bemap-js-api):
 
@@ -183,7 +184,7 @@ The full set ships with the library — see [the GitHub repository](https://gith
 <tr><td><code>examples/example-maplibre-00.html</code></td><td>Markers, polylines, popups, click events.</td></tr>
 <tr><td><code>examples/example-maplibre-3d.html</code></td><td>Globe ↔ mercator, pitch, bearing, sun-position.</td></tr>
 <tr><td><code>examples/example-maplibre-animation.html</code></td><td><code>animateAlongRoute()</code> Paris → Monaco.</td></tr>
-<tr><td><code>examples/example-maplibre-clustering.html</code></td><td>2 000-point native GeoJSON clustering.</td></tr>
+<tr><td><code>examples/example-maplibre-clustering.html</code></td><td>2,000-point native GeoJSON clustering.</td></tr>
 <tr><td><code>examples/example-maplibre-heatmap.html</code></td><td>500-point heatmap, radius / intensity sliders.</td></tr>
 <tr data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES"><td><code>examples/example-maplibre-satellite.html</code></td><td>BeNomad Tiles + Esri imagery overlay.</td></tr>
 </tbody>

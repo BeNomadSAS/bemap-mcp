@@ -1968,7 +1968,7 @@ You need real-time traffic information around the given coordinates.
   "options": ["TRAFFIC"]
 }
 ```
-**Response**
+**Response (truncated)**
 ```
 {
   "extent": {
@@ -2175,7 +2175,7 @@ The time is `coordinateSat.time`, in milliseconds since 1 January 1970, UTC: a p
   ]
 }
 ```
-**Response**
+**Response (truncated)**
 ```
 {
   "extent": {
@@ -2360,7 +2360,7 @@ You need **predicted traffic** for a **future time** provided in `coordinateSat.
 ```
 The time is `coordinateSat.time`, in milliseconds since 1 January 1970, UTC: an instant ahead of now — a departure a few hours ahead, for instance. Compute it when you send the request (`Date.now() + 3 * 3600 * 1000` in JavaScript); the example's `1811836800000` is 1 June 2027, 08:00 UTC.
 
-> ⚠️ **Measured on production (29 September 2026), the answer is the live traffic.** The same `jamFactor` and `releaseDate` as `TRAFFIC`, whatever `time` holds: a past instant, an hour ahead, a week ahead or this example's.
+> ⚠️ **Measured on production (29 September 2026), the answer is the live traffic.** The same `jamFactor` and `releaseDate` as `TRAFFIC`, whatever value `time` holds: a past instant, an hour ahead, a week ahead or this example's.
 
 **Example**
 ```

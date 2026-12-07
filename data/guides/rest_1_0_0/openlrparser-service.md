@@ -2,7 +2,7 @@
 
 
 ## OpenLR Parser service
-Can parse and extract the route information from an OpenLR code.
+Parses and extracts the route information from an OpenLR code.
 
 
 ### Summary
@@ -37,7 +37,7 @@ POST data:
 ```
 
 ### Response
-Return the list of POI around the input coordinate.
+Return the list of routes decoded from the OpenLR codes.
 
 #### Details of fields
 

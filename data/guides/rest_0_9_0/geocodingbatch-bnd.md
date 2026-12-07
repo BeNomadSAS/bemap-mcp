@@ -29,9 +29,9 @@ See below for more details of parameters.
 ##### __action__: Name of service (action), here is `geocodingBatch`.
 
 ##### __query__: Postal address split by commas. 
-This parameters can be repeated.
+This parameter can be repeated.
 Below the details of sub-parameters:
-* `country`: Country name will be researched.
+* `country`: Country name will be searched.
 * `state`: State name will be researched.
 * `county`: County name will be researched.
 * `postalCode`: Postal code (ZIP code) will be researched.
@@ -39,12 +39,12 @@ Below the details of sub-parameters:
 * `district`: District name will be researched.
 * `street`: Street name, place or POI will be researched.
 * `streetNumber`: The house number will be researched.
-* `minimalX`: Minimal longitude of bounding box (in WGS84 format) to restrict the geocoding search.
+* `minimalX`: Minimum longitude of the bounding box (in WGS84 format) to restrict the geocoding search.
 * `minimalY`: Minimal latitude of bounding box (in WGS84 format) to restrict the geocoding search.
 * `maximalX`: Maximal longitude of bounding box (in WGS84 format) to restrict the geocoding search.
 * `maximalY`: Maximal latitude of bounding box (in WGS84 format) to restrict the geocoding search.
 * URL Format: `&query=country,state,county,postalCode,city,district,street,streetNumber,minimalX,minimalY,maximalX,maximalY`.
-* Example: `&query=france,,,,paris,,villa%20de,2,1.13342,40.75561,6.51123,46.13342`.
+* Example: `&query=france,,,,paris,,villa%20de,2,2.22420,48.81557,2.46992,48.90215`.
 
 ##### __version__: Version of BND protocol, here is `1.0.0`.
 

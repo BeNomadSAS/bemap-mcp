@@ -20,12 +20,12 @@ WMS services:
 ### Mapping
 For more details see the [documentation of mapping](index.html#page-mapping-bnd.md).
 
-Tiles coordinate systems:
+Tiles request methods:
 * [Bounding box](/bgis/bnd?geoserver=default&version=1.0.0&action=mapping&projection=epsg:900913&bbox=1.077978,40.979898,22.500000,55.776573&width=256&height=256&format=png)
 * [Radius](/bgis/bnd?geoserver=default&version=1.0.0&action=mapping&projection=epsg:900913&center=7.202222,43.761058&radius=5000&width=256&height=256&format=png)
 * [XYZ](/bgis/bnd?geoserver=default&version=1.0.0&action=mapping&projection=epsg:900913&tileX=8&tileY=5&tileZ=4&reverseTileY=true&width=256&height=256&format=png)
 
-Supported output file format:
+Supported output file formats:
 * [PNG (8bit)](/bgis/bnd?geoserver=default&version=1.0.0&action=mapping&bbox=1.13342,40.75561,6.51123,46.13342&width=512&height=512&format=png)
 * [PNG (24bit + alpha)](/bgis/bnd?geoserver=default&version=1.0.0&action=mapping&bbox=1.13342,40.75561,6.51123,46.13342&width=512&height=512&format=png24)
 * [GIF](/bgis/bnd?geoserver=default&version=1.0.0&action=mapping&bbox=1.13342,40.75561,6.51123,46.13342&width=512&height=512&format=gif)
@@ -127,7 +127,7 @@ Specific options:
 * [Polygon](/bgis/bnd?geoserver=default&version=1.0.0&action=feature&xy=2.29489,48.85803&radius=50&viewBbox=7.2660000000000045,43.702,7.268000000000004,43.704&viewWidth=872&viewHeight=512&options=REVGEOCODING_SEARCH,POLYGON_SEARCH,OTHER_SEARCH,POLYGON&language=fr&format=json)
 * [Filter on visible layers](/bgis/bnd?geoserver=default&version=1.0.0&action=feature&xy=2.29489,48.85803&radius=50&viewBbox=7.2660000000000045,43.702,7.268000000000004,43.704&viewWidth=872&viewHeight=512&options=REVGEOCODING_SEARCH,POLYGON_SEARCH,OTHER_SEARCH,VISIBLE_FILTER&language=fr&format=json)
 
-Specific research:
+Specific search:
 * [Complex research with specific layer](/bgis/bnd?geoserver=default&version=1.0.0&action=feature&xy=2.29489,48.85803&radius=500&language=fr&format=json&options=OTHER_SEARCH,POLYGON&layers=2000)
 * [Complex research with attributes](/bgis/bnd?geoserver=default&version=1.0.0&action=feature&xy=2.3538198,48.754084&radius=50000&language=fr&format=json&options=OTHER_SEARCH,POLYGON&layers=4816&attributes=21332&attCompares=21332%3C50)
 * [Searching by polygon geometry](/bgis/bnd?geoserver=default&version=1.0.0&action=feature&xyShape=POLYGON&xy=2.29489,48.85803&xy=2.29789,48.85803&xy=2.29689,48.85950&language=fr&format=json)

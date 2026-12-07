@@ -2198,7 +2198,7 @@ On this route, the truck crosses four Belgian tax sections, 16.93 EUR in all.
 ## 🛣️ `EVT_TOLL_COST` – Toll cost calculation  
 ✅ **Use case**  
 
-Estimate toll costs per road segment, especially for trucks or paid highways.
+Estimate toll costs per road segment, especially for trucks or toll roads.
 
 📦 **Example**
 ```
@@ -2479,7 +2479,7 @@ Display visual and contextual traffic signs along the route segments to enhance 
 
 **💡 What it does**  
 
-Adds traffic sign data to the event structure for each segment, with the following fields:
+Adds traffic sign data to the event structure of each segment that has a traffic sign in the map data, with the following fields:
 - `text` (optional): descriptive text below the sign.
 - `matchedCoordinate`: WGS84 location of the traffic sign.
 - `category`: classification of the sign.

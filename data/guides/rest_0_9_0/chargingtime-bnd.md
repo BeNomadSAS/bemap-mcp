@@ -2,7 +2,7 @@
 
 
 ## Charging Time service
-Computes an estimated charging time, based on energy vehicle feature (evf), connector power and charge need.
+Computes an estimated charging time, based on the energy vehicle feature (`evf`), connector power, and required charge level.
 
 ### Summary
 1. Request
@@ -86,10 +86,10 @@ The calculated charging time for an electric vehicle.
 #### Details of fields
 
 ##### __BND__: Header of BND format response.
-* action: performed action (the name of called service).
+* action: performed action (the name of the called service).
 * version: version of protocol used.
 
-##### __ChargingTime__: Estimated charging time (in second).
+##### __ChargingTime__: Estimated charging time (in seconds).
 
 ##### __OptimumBatteryChargeLevel__: The optimal charge level (in %) of the vehicle at the given charge point. Above this level, the power delivered by the charge point decreases, and the charge takes more time.
 

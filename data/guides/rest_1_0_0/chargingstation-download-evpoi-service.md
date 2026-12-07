@@ -26,7 +26,7 @@
 ### Specific file generation
 
 #### Charging station export to SVS
-The export of charging stations into SVS is triggered once a week. The stations are separated into distinct files depending on the provider and country. Country files bigger than 10Mo are split (potentially multiple times).
+The export of charging stations into SVS is triggered once a week. The stations are separated into distinct files depending on the provider and country. Country files bigger than 10 MB are split (potentially multiple times).
 
 
 
@@ -132,8 +132,8 @@ The response is sent through a byte stream. File order is the same as in the req
 
 | Offset | Bytes | Example    | Description                                                  |
 | ------ | ----- | ---------- | ------------------------------------------------------------ |
-| 7      | 1     | 0          | `errorCode`: 0 successful. 1 File not found on server side. IF the value is superior to 0 then all fields below will be avoided. |
-| 8      | 4     | 1656409370 | `lastModified`: Last modification date and time of file. The value is an EPOCH format in seconds, the time zone must be GMT. The binary value is big-endian. |
+| 7      | 1     | 0          | `errorCode`: 0 successful. 1 File not found on server side. If the value is greater than 0 then all fields below will be omitted. |
+| 8      | 4     | 1656409370 | `lastModified`: Last modification date and time of file. The value is in EPOCH format in seconds; the time zone must be GMT. The binary value is big-endian. |
 | 12     | 16    | -          | `hash`: (Optional) Hash of file data in MD5 format. This field is only available when the parameter `hash` is set to `true` in request. |
 | 28     | 8     | 27539      | `size`: File size. Binary value in big-endian.               |
 | 36     | -     | -          | Data of file. The number of bytes will be send is mentioned in previous field `size`. |

@@ -75,7 +75,7 @@ JSON Sample:
                 "lat": 43.64775
             },
             "distanceFromRequest": 0.11,
-            "postalCode": {
+            "postalAddress": {
                 "countryCode": "FRA",
                 "country": "France",
                 "state": "Provence-Alpes-Côte d'Azur",
@@ -112,7 +112,7 @@ JSON Sample:
                 "lat": 43.64784
             },
             "distanceFromRequest": 12.01,
-            "postalCode": {
+            "postalAddress": {
                 "countryCode": "FRA",
                 "country": "France",
                 "state": "Provence-Alpes-Côte d'Azur",
@@ -149,7 +149,7 @@ JSON Sample:
                 "lat": 43.64783
             },
             "distanceFromRequest": 12.64,
-            "postalCode": {
+            "postalAddress": {
                 "countryCode": "FRA",
                 "country": "France",
                 "state": "Provence-Alpes-Côte d'Azur",
@@ -186,7 +186,7 @@ JSON Sample:
                 "lat": 43.64783
             },
             "distanceFromRequest": 12.64,
-            "postalCode": {
+            "postalAddress": {
                 "countryCode": "FRA",
                 "country": "France",
                 "state": "Provence-Alpes-Côte d'Azur",
@@ -223,7 +223,7 @@ JSON Sample:
                 "lat": 43.64767
             },
             "distanceFromRequest": 13.07,
-            "postalCode": {
+            "postalAddress": {
                 "countryCode": "FRA",
                 "country": "France",
                 "state": "Provence-Alpes-Côte d'Azur",

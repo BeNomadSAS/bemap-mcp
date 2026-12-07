@@ -1,20 +1,20 @@
 # Charging Time service
-Computes an estimated charging time, based on energy vehicle feature (evf), connector power and charge need.
+Estimates charging time based on the energy vehicle feature (`evf`), connector power, and required charge level.
 
 ## Sample
-For more details see the documentation API of [Charging Time service](index.html#subpage-rest_0_9_0-chargingtime-bnd.md).
+For more details see the API documentation of [Charging Time service](index.html#subpage-rest_0_9_0-chargingtime-bnd.md).
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
     <ul class="nav nav-tabs">
       <li class="nav-item"><a class="nav-link active" data-toggle="tab" role="tab" href="#tab-1">Basic parameters</a></li>
-      <li class="nav-item"><a class="nav-link" data-toggle="tab" role="tab" href="#tab-2">Energetic vehicle profile</a></li>
+      <li class="nav-item"><a class="nav-link" data-toggle="tab" role="tab" href="#tab-2">Energy vehicle profile</a></li>
     </ul>
     <div class="tab-content panel-body">
       <div class="tab-pane fade in active" id="tab-1" role="tabpanel">
         <div class="row form-group">
           <div class="col-md-6">
-            <label class="control-label">Nominal power of researched station in kW</label>
+            <label class="control-label">Nominal power of searched station in kW</label>
             <input type="text" class="form-control" id="chargingPointPower" value="55" placeholder="Parameter chargingPointPower" />
           </div>
           <div class="col-md-6">

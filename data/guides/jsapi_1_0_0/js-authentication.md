@@ -3,7 +3,7 @@
 ## Authentication process
 
 
-#### __JavaScript context :__
+#### __JavaScript context:__
 
 ```
 {"bemap":{"language":"javascript"}}
@@ -26,7 +26,7 @@ var bemapMainCtx = new bemap.Context({
 Include
 * `ol`
 * `leaflet`
-* `MarkerCluster.Default` if you will use cluster marker method
+* `MarkerCluster.Default` if you use the cluster marker method
 * `bemap-js-api`
 
 

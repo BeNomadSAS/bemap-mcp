@@ -5,7 +5,7 @@ Charge passes can be used with the [Charging Stations](index.html#subpage-rest_1
 and the [EV Smart Routing](index.html#subpage-rest_2_0_0-examples-evsmartrouting-service-v2_0_0.md) service (see the [API EV Smart Routing](index.html#subpage-rest_2_0_0-evsmartrouting-service-v2_0_0.md)).
 
 ## Sample
-For more details see the documentation API of [Charge Pass service](index.html#subpage-rest_1_0_0-chargingstation-chargepass-service.md).
+For more details, see the API documentation of [Charge Pass service](index.html#subpage-rest_1_0_0-chargingstation-chargepass-service.md).
 
 <form class="form-horizontal" role="form">
   <div class="row form-group">
@@ -23,7 +23,7 @@ __Request__
 
 <span id="requestComment"></span>
 <div id="request" class="CodeMirror"></div>
-<i>To change the parameters values, please, use selectors "Geo-server" and "Charging station" of the left menu.</i>
+<i>To change the parameter values, please, use selectors "Geo-server" and "Charging station" of the left menu.</i>
 
 <p>&nbsp;</p>
 

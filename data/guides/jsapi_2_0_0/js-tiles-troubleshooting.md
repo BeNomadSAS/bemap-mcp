@@ -5,7 +5,7 @@
 <p class="bemap-tagline">Symptom, cause, fix — the HTTP status codes, typed error codes and visual failures that bite BeNomad Tiles integrations, ordered by how often they happen.</p>
 
 <div class="bemap-callout">
-<strong>Read the status code before anything else.</strong> The tiles worker is deliberately strict, and three of its rejections look like authentication failures without being one: a <code>403</code> is far more often a malformed <code>Range</code> header than an expired token, and a <code>204</code> is not an error at all. Open the Network tab, sort by status, and start from the table below.
+<strong>Read the status code before anything else.</strong> The tiles worker is deliberately strict, and three of its rejections look like authentication failures without being any: a <code>403</code> is far more often a malformed <code>Range</code> header than an expired token, and a <code>204</code> is not an error at all. Open the Network tab, sort by status, and start from the table below.
 </div>
 
 ## At a glance
@@ -17,6 +17,7 @@
 <li><code>429</code> means you crossed <strong>100 req/s</strong> per user &mdash; cap your concurrency.</li>
 <li><code>206</code> is the <code>Range</code> wire, <code>200</code> is the cacheable slice wire. Both return the same bytes.</li>
 <li>The SDK builds a typed <code>bemap.Error</code> for every failure &mdash; <strong>22 codes</strong> at v2.0.2, 11 concerning tiles. Service calls hand it to you via promise rejection; map-level failures currently surface in the console only.</li>
+<li>Since 2.0.5, a MapLibre map with <code>tilesHost</code> shows the BeMap <strong>WMS</strong> background when BeNomad Tiles is unreachable, and comes back by itself. See <a href="#whenbenomadtilesisdown">When BeNomad Tiles is down</a>.</li>
 <li>Coordinates are <strong>lon, lat</strong> &mdash; longitude first, everywhere in the API.</li>
 <li>BeNomad PMTiles use the underscore convention <code>name_fr</code>, never the colon form <code>name:fr</code>.</li>
 </ul>
@@ -116,6 +117,7 @@ Where you receive a `bemap.Error` — a rejected service promise, or your own `b
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
+| The vector map is replaced by a flat background image | BeNomad Tiles was unreachable, so the 2.0.5 WMS fallback took over | Nothing: the map comes back by itself. See [When BeNomad Tiles is down](#whenbenomadtilesisdown). Set `tilesFallbackToWms: false` to turn it off. |
 | Blank or grey map, no tile requests at all | `pmtiles.js` not loaded — it is **required** whenever `ctx.tilesHost` is set | Add the `pmtiles.js` `<script>` before `bemap-js-api.js`. Signature: `MISSING_DEPENDENCY` thrown from the `bemap.MapLibreMap` constructor. |
 | Map renders, but no labels anywhere | Glyph server unreachable, or the style asks for the wrong localized-name field | Verify `GET /fonts/{fontstack}/{range}.pbf` returns `200` with the token. BeNomad PMTiles use **`name_fr` with an underscore**, not `name:fr` — the colon convention silently resolves to nothing. |
 | Nothing renders on Leaflet or OpenLayers | PMTiles is **MapLibre-only** | Use `bemap.MapLibreMap`. Signature: `MAPLIBRE_ONLY`. |
@@ -128,6 +130,67 @@ Where you receive a `bemap.Error` — a rejected service promise, or your own `b
 | MVT decode error, or "not in gzip format" | gzip double-decompression | Browsers transparently decompress `Content-Encoding: gzip` — parse the bytes directly, do **not** gunzip. Conversely, a native or server client that did not negotiate encoding receives raw gzip (magic bytes `1f 8b`) and **must** gunzip before decoding. |
 | Tile request hangs forever, fixed by panning | Stalled in-flight connection (saturation, or a Worker/CDN read stall) | Check `getTilesConfig().tileGate` — the gate caps concurrency and applies TTFB and body timeouts. If the hang reproduces from `curl` too, escalate to BeNomad. |
 | `ETag` missing in browser JS on the `200` slice | `ETag` is not in `Access-Control-Expose-Headers` cross-origin | The header exists server-side; it is simply not exposed to JS. Rely on the HTTP cache rather than reading `ETag` yourself. |
+
+### When BeNomad Tiles is down
+
+What if BeNomad Tiles cannot be reached (a Cloudflare incident, a network cut between your users and `mptiles-api.benomad.net`)? A `bemap.MapLibreMap` with `tilesHost` does not stay blank. It shows the BeMap WMS background and comes back to the vector tiles by itself, with no page reload.
+
+**When the map switches to the WMS**
+
+- The tiles login takes longer than `tilesFallbackDelayMs` (default 5000 ms).
+- The login, or the archive header, fails with a network error or an HTTP 5xx (Cloudflare 520 to 526 included).
+- 5 tile requests in a row fail like this. One failed tile alone does not switch.
+- No archive answers within the delay, even when a stored token skips the login.
+
+The WMS is drawn under your overlays, in the same map. Markers, routes, position and zoom are kept. It **never** switches on `401`, `403` or `429`: the host answered, so this is not an outage. It does not switch when the browser is offline either. A map opened in a hidden tab waits until the tab is visible before it decides.
+
+**Coming back.** The library retries the login after 10 s, then 20 s, 40 s… up to 5 min between two tries. When the browser fires `online`, it retries at once. Each try also reads one byte of the map archive, so the map only comes back when the tiles really answer. Then the WMS is removed.
+
+**Console.** One line per step. The first is a warning, the others are info. With `tilesFallbackToWms: false` nothing is written.
+
+```
+[bemap] BeNomad Tiles unreachable — showing the BeMap WMS background. Next try in 10 s.
+[bemap] BeNomad Tiles still unreachable — next try in 20 s.
+[bemap] BeNomad Tiles back — vector tiles restored after 42 s.
+```
+
+**Events.** `tiles:fallback` fires once per outage, with `{ wms: boolean }`. `tiles:restored` fires when the vector tiles are back. See [Events](index.html#subpage-jsapi_2_0_0-js-map-events.md).
+
+```js
+map.on('tiles:fallback', function(e) {
+    showBanner(e.wms ? 'Map in degraded mode (background image).' : 'Map tiles unavailable.');
+});
+map.on('tiles:restored', hideBanner);
+```
+
+**Options** (on `bemap.Context`)
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `tilesFallbackToWms` | `true` | `false` keeps the 2.0.4 behaviour: no switch, no event. |
+| `tilesFallbackDelayMs` | `5000` | How long the tiles login may take before the switch, in ms. |
+
+These are not `tilesFallbackToDefault`. That option is about a geoserver with no vector map; this one is about BeNomad Tiles being unreachable.
+
+**Which Context gets the WMS**
+
+| Context | WMS background | Event |
+| --- | --- | --- |
+| `login` + `password` | Yes | `tiles:fallback` with `wms: true` |
+| `proxy` | Yes, through your proxy (`<proxy>/bgis/wms`) | `tiles:fallback` with `wms: true` |
+| Neither `login`/`password` nor `proxy` | **No** | `tiles:fallback` with `wms: false`, and one console warning |
+
+The BeMap WMS cannot be authenticated with a tiles token, only with your BeMap credentials. With neither, the map keeps its state and you only get the event: use it to show a message. To get the WMS there too, set a `proxy` on the Context.
+
+**Known limits**
+
+- Each failed login try may also fire `error:auth` or `error:network` on the map.
+- If Cloudflare hangs (no answer at all), the way back can be slower: a try waits for the browser's own login timeout.
+- With `recoverableCache: false`, the vector tiles may need a page reload to come back.
+- An explicit `style` URL on `tilesHost` that hangs while the map is built leaves no style to draw the WMS in.
+- If the browser is offline when the page loads, reload the page after the connection is back.
+- If your own `proxy` also runs on Cloudflare, a full Cloudflare incident stops the WMS through it too. The fallback then only helps when BeNomad Tiles alone is down.
+- Leaflet and OpenLayers maps already use the WMS: they are not affected.
 
 ## Notes
 
@@ -145,7 +208,7 @@ The tiles worker returns `403` for malformed requests rather than `400`. This is
 - **The Service Worker cannot be bundled.** It runs in its own global scope and must be served as a standalone same-origin file, at or above your application path so its scope covers the page.
 - **`getTilesConfig()` shows the resolved values, not your inputs.** If `tilesAuth.mode` is not what you passed, something overrode it — check for a `proxy` or a per-map option.
 
-**Before you file a bug**, collect: the exact HTTP status and response headers from the Network tab; the console output from the failing load; the output of `map.getTilesConfig()`; the four `curl` probes above with their status codes; the environment (prod, preprod or beta); the browser and version; and whether the failure reproduces outside the browser. A report without a status code and a `curl` reproduction cannot be triaged.
+**Before you file a bug**, collect: the exact HTTP status and response headers from the Network tab; the console output from the failing load; the output of `map.getTilesConfig()`; the five `curl` probes above with their status codes; the environment (prod, preprod or beta); the browser and version; and whether the failure reproduces outside the browser. A report without a status code and a `curl` reproduction cannot be triaged.
 
 ## See also
 

@@ -9,16 +9,14 @@ Software and technology used in the BeMap server.
 * [BeNomad JSIV SDK](http://www.benomad.com/).
 * [FreeType](http://www.freetype.org/license.html).
 * [GD](http://www.libgd.org/).
-* [GPXParser](http://gpxparser.alternativevision.ro/pages/index.html).
+* [JPX](https://github.com/jenetics/jpx).
 * [GeoTools](http://docs.geotools.org/latest/userguide/welcome/license.html).
-* [jsonrpc4j](http://code.google.com/p/jsonrpc4j/).
 * [Jackson](http://jackson.codehaus.org/).
 * [Janino](http://www.janino.net/licensing.html).
 * [Jasypt](http://www.jasypt.org/).
 * [Java CSV](http://sourceforge.net/projects/javacsv/).
 * [Jhlabs Proj](http://www.jhlabs.com/java/maps/proj/").
 * [jQuery](http://jquery.org/license/).
-* [jQuery Json RPC](https://github.com/datagraph/jquery-jsonrpc).
 * [jQuery UI](http://layout.jquery-dev.net/).
 * [Logback](http://logback.qos.ch/license.html).
 * [Leaflet](http://leafletjs.com/).
@@ -36,7 +34,7 @@ Software and technology used in the BeMap server.
 * [DejaVu fonts](https://dejavu-fonts.github.io/License.html):
  * *Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved*.
  * *Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved*.
- * *DejaVu changes are in public domain*.
+ * *DejaVu changes are in the public domain*.
 * [Font Awesome](https://fontawesome.com/license).
 * [Weather icons](https://erikflowers.github.io/weather-icons/).
 

@@ -69,7 +69,7 @@ $("#remove").click(function(){
 })
 ```
 #### __Click on marker event__
-Click on marker and find the result in JavaScript console
+Click on the marker and find the result in the JavaScript console
 ```
 {"bemap":{"language":"javascript","run":true}}
 
@@ -81,7 +81,7 @@ marker.on(bemap.Map.EventType.CLICK, function(mapEvent) {
 });
 ```
 #### __Add marker__
-Example where we add marker on map and specific layer
+Example where we add a marker on the map and a specific layer
 ```
 {"bemap":{"language":"javascript","run":false}}
 

@@ -6,7 +6,7 @@ Autocomplete, or word completion, is a feature in which an application predicts 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Autocomplete)_
 
 ## Sample
-For more details see the documentation API of [Autocomplete](index.html#page-autocompletegeocoding.md).
+For more details see the API documentation of [Autocomplete](index.html#page-autocompletegeocoding.md).
 
 
 See the JavaScript console to get examples of responses.
@@ -18,7 +18,7 @@ See the JavaScript console to get examples of responses.
 </style>
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
-    <div class="panel-heading">Please enter valid address elements: Country | City | Street .</div>
+    <div class="panel-heading">Please enter valid address elements: Country | City | Street.</div>
 
 ```
 {"bemap":{"language":"javascript","mapid":"map1","run":true,"hide":true}}
@@ -134,7 +134,7 @@ $('#autoInput3').keyup(function() {
 
 ## Code
 #### __Class initialization__
-Call `bemap.Autocomplete` class and use context `bemapMainCtx`, `options` object (optionally for changing geoserver) like a parameter.
+Call `bemap.Autocomplete` class and use context `bemapMainCtx`, `options` object (optionally for changing geoserver) as a parameter.
 
 * `geoserver`: 'geoserver'
 
@@ -152,10 +152,10 @@ Call `autocomp` method and use `options`, `callback` like a parameter.
 
 See below for more details how to create `options` object:
 
-##### __options__ : `options` object
+##### __options__: `options` object
 
 * `map`: bemap.map
-* `id`: ``id`` from input where you want your autocomplete to be
+* `id`: ``id`` of the input where you want your autocomplete to be
 * `animation`: bool
 
 ##### __callback__ : callback function to get response from server
@@ -175,7 +175,7 @@ bemap.ac.autocomp(options, function(result) {
 
 #### __showOnMap method__
 
-Method to show marker on map from selected autocomplete result
+Method to show a marker on the map from the selected autocomplete result
 
 Call `showOnMap` method and use `map`, `coordinates` and `options` like a parameter .
 
@@ -185,7 +185,7 @@ Call `showOnMap` method and use `map`, `coordinates` and `options` like a parame
 
 See below for more details how to create `options` object:
 
-##### __src__ : marker icon adress required
+##### __src__ : marker icon address required
 
 ##### __layer__ : ``layer`` object optionally, to add marker on choosen layer
 
@@ -207,7 +207,7 @@ Call `query` method and use `map`, ``query`` and `callback` like a parameter .
 
 ##### __map__ : bemap.map object
 
-##### __query__ : searching string
+##### __query__: search string
 
 ##### __callback__ : function to get result from server
 
@@ -282,7 +282,7 @@ $('#autoInput').keyup(function() {
 })
 
 ```
-### __HTML__ : example
+### __HTML__: example
 ```
 {"bemap":{"language":"xml","hide":false}}
 <style media="screen">
@@ -294,7 +294,7 @@ $('#autoInput').keyup(function() {
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
-    <div class="panel-heading">Please enter valid address elements: Country | City | Street .</div>
+    <div class="panel-heading">Please enter valid address elements: Country | City | Street.</div>
       <div class="panel-body">
 
         <div class="row">
@@ -336,4 +336,4 @@ $('#autoInput').keyup(function() {
 ```
 
 
-See the [authentication page](index.html#page-authentication.md) for the login, password process.
+See the [authentication page](index.html#page-authentication.md) for the login and password process.

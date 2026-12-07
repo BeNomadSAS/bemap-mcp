@@ -29,7 +29,7 @@ POST data:
 {
     "fenceShapes": [
         {
-            "id": "1",
+            "id": 1,
             "type": "CIRCLE",
             "center": {
                 "lon": 7.42806,
@@ -79,7 +79,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 Returns a list in the same order as the `positions` parameter, with the state INSIDE, OUTSIDE or INTERSECT.
 
 #### Result of compare test
-* positionStates: The status of result. Available values below.
+* positionStates: The status of the result. Available values below.
 
 | Values     | Illustration | Description |
 |:----------:|:------------:|-------------|

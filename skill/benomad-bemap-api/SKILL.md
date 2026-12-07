@@ -1,7 +1,7 @@
 ---
 name: benomad-bemap-api
 metadata:
-  version: 0.0.1-dev
+  version: 0.0.2-dev
 description: >
   Judgment layer for consuming the BeNomad BeMap REST API: which service to
   pick for a given need, the unit and naming traps that silently produce wrong
@@ -15,7 +15,7 @@ description: >
 
 # BeMap REST API — practical guidance
 
-**Skill version 0.0.1-dev.** `bemap_status` reports the version the MCP server
+**Skill version 0.0.2-dev.** `bemap_status` reports the version the MCP server
 ships. If the two differ, the copy you are reading is stale — say so before
 answering, because the newer one exists precisely to correct something this one
 gets wrong.

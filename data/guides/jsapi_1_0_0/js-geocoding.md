@@ -6,7 +6,7 @@ Geocoding is the process of converting a textual postal address into geographic 
 _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 
 ## Sample
-For more details see the documentation API of [Geocoding](index.html#subpage-rest_0_9_0-geocoding-bnd.md).
+For more details see the API documentation of [Geocoding](index.html#subpage-rest_0_9_0-geocoding-bnd.md).
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
@@ -215,9 +215,9 @@ $('#find').click(function() {
 
 ## Code
 #### __Class initialization__
-Call `bemap.Geocoder` class and use context `bemapMainCtx` like a parameter.
+Call `bemap.Geocoder` class and use context `bemapMainCtx` as a parameter.
 
-See the context example creation [page](index.html#subpage-jsapi_1_0_0-js-authentication.md).
+See the context creation example [page](index.html#subpage-jsapi_1_0_0-js-authentication.md).
 
 ```
 {"bemap":{"language":"javascript","hide":false}}
@@ -231,13 +231,13 @@ Call `geocoding` method and use `elements` like a parameter.
 
 See below for more details on how to create `elements` object:
 
-##### __geoserver__ : map geoserver (in example used `bemapMainCtx` object)
+##### __geoserver__: map geoserver (the example uses the `bemapMainCtx` object)
 
 ##### __searchInfo__ : `bemap.GeoSearchInfo` object with all request data
 
 
-Examples : `searchType` ,`country`, `postalCode`, `city`, `street`, `language`, `maxResult`
-Defines all the possible types of research (`searchType`) that can be applied to a textual pattern :
+Examples: `searchType`, `country`, `postalCode`, `city`, `street`, `language`, `maxResult`.
+Defines all the possible types of search (`searchType`) that can be applied to a textual pattern:
 
 * ``CONTAINS``: Means that the pattern must be contained in the required strings.
 * ``FUZZY``: Means that the pattern will be used to perform a fuzzy search based on the pattern. (Fuzzy searching can be useful when you are searching text that may contain misspelled words).
@@ -249,7 +249,7 @@ Defines all the possible types of research (`searchType`) that can be applied to
 ##### __success__ : callback function to get response from server
 * `response`: parsed response
 * `doc`: response from server
-* `object`: this object of context
+* `object`: this object of the context
 * `xhr`: request
 
 See the JavaScript console to get examples of responses
@@ -282,7 +282,7 @@ Method to create a table with all geocoding results
 Call `createTable` method and use `options` like a parameter, optionally use callback function to get data from table click.
 
 
-See below for more details how to create `options` object:
+See below for more details on how to create the `options` object:
 
 ##### __map__ : bemap.map object
 
@@ -290,7 +290,7 @@ See below for more details how to create `options` object:
 
 ##### __container__ : div where table must be created
 
-Response `res` from callback you can see in JavaScript console
+You can see the response `res` from the callback in the JavaScript console
 
 ```
 {"bemap":{"language":"javascript","hide":false}}
@@ -317,17 +317,17 @@ Method to place marker/markers on map
 Call `showOnMap` method and use `options` like a parameter, optionally use callback function to get data from marker click.
 
 
-See below for more details how to create `options` object:
+See below for more details on how to create the `options` object:
 
 ##### __map__ : bemap.map object
 
 ##### __response__ : parsed response from `geocoding` method or from `createTable` method
 
-##### __icone__ : icon object
+##### __icone__: icon object
 
-##### __layer__ : ``layer`` optional object, to add marker on chosen layer
+##### __layer__: ``layer`` optional object, to add marker on chosen layer
 
-Response `res` from callback you can see in JavaScript console
+You can see the response `res` from the callback in the JavaScript console
 
 
 ```
@@ -551,4 +551,4 @@ $('#find').click(function() {
 
 
 
-See the [authentication page](index.html#page-authentication.md) for the login, password process.
+See the [authentication page](index.html#page-authentication.md) for the login and password process.

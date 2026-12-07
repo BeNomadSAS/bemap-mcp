@@ -2,7 +2,7 @@
 
 ## Layer display
 
-This example show cluster layer with markers on it:
+This example shows cluster layer with markers on it:
 ```
 {"bemap":{"language":"javascript","mapid":"map1","run":true,"hide":true}}
 var map = new bemap.LeafletMap(bemapMainCtx, 'map1').backgroundLayers(bemap.miniweb.getGeoservers()).move(-73.896794, 40.696767, 12);
@@ -139,7 +139,7 @@ $("#hide").click(function(){
 #### __Default layers__
 
 
-created on the initialization of map
+created on the initialization of the map
 ```
 {"bemap":{"language":"javascript"}}
 bemap.Map.DEFAULT_LAYER.MARKER
@@ -180,7 +180,7 @@ bemap.map.removeLayer(bemap.layers.nameOfLayerObj);
 ```
 
 #### __Is visible__
-Check if layer is visible return `true`
+Check if layer is visible: returns `true` if it is.
 ```
 {"bemap":{"language":"javascript","run":false}}
 

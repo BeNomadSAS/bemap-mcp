@@ -31,7 +31,7 @@ See below for more details of parameters.
 
 ##### __action__: Name of service (action), here is `geocoding`.
 
-##### __countryCode__: ISO Code of country will be researched.
+##### __countryCode__: ISO Code of country will be searched for.
 
 ##### __country__: Country name will be researched.
 
@@ -43,11 +43,11 @@ See below for more details of parameters.
 
 [comment]: <> (##### __district__: District name will be researched.)
 
-##### __postalCode__: Postal code (ZIP code) will be researched.
+##### __postalCode__: Postal code (ZIP code) will be searched for.
 
-##### __street__: Street name, place or POI will be researched.
+##### __street__: Street name, place or POI will be searched for.
 
-##### __streetNumber__: The house number will be researched.
+##### __streetNumber__: The house number will be searched for.
 
 ##### __version__: Version of BND protocol, here is `1.0.0`.
 
@@ -55,7 +55,7 @@ See below for more details of parameters.
 
 ##### __bbox__: Define a bounding box (in WGS84 format) to restrict the geocoding search.
 The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn.
-First couple of coordinates is composed of minimal values of longitude (X axis) and latitude (Y axis).
+The first pair of coordinates contains the minimum values of longitude (X axis) and latitude (Y axis).
 Second couple of coordinates is composed of maximal values of longitude (X axis) and latitude (Y axis).
 * URL Format: `&bbox=minimal X,minimal Y,maximal X,maximal Y`.
 * Example: `&bbox=1.13342,40.75561,6.51123,46.13342`.
@@ -99,7 +99,7 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
 
 ##### __Extent__: Bounding box extent of all elements in [WGS84](index.html#page-glossary-coordinate_system.md) format.
 
-##### __Elements__: List of element.
+##### __Elements__: List of elements.
 * count: the number of elements found.
 
 ##### __Element__: The response element of geocoding.
@@ -124,7 +124,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * CountryCode: ISO code of country.
 * Country: name of country.
 * State: name of state, 1st administrative level's name, empty if no such administrative level.
-* County: name of county, Returns 2nd administrative level's name, empty if no such administrative level.
+* County: name of county, returns 2nd administrative level's name, empty if no such administrative level.
 * City: name of city.
 * District: name of district.
 * PostalCode: the postal code (Zip code).

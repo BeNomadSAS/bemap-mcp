@@ -2,7 +2,7 @@
 
 ## Different graphic styles with BeMap Map
 
-Current available graphic styles are
+Currently available graphic styles are:
 * `default`: default graphic style.
 * `alternative`: alternative style is also used by the BeNomad embedded devices.
 * `alternative2`: A simple alternative style.
@@ -11,7 +11,7 @@ Current available graphic styles are
 * `roadsTruckAttributes`:
 * `darkblue`:
 
-__Alternative__ `style` example :
+__Alternative__ `style` example:
 ```
 {"bemap":{"language":"javascript","run":false,"hide":false}}
 var map = new bemap.LeafletMap(bemapMainCtx, 'map').defaultLayers({

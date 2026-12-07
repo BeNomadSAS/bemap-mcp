@@ -2,9 +2,9 @@
 
 
 
-## Get all
+## Get brand logo
 
-Returns the logo picture of brand and details in JSON format.
+Returns the logo picture of the brand and details in JSON format.
 
 HTTP method `GET`.
 URI: `/bgis/service/vehicle/1.1/getbrandlogo`

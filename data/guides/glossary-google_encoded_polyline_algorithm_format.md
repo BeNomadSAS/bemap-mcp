@@ -10,7 +10,7 @@ The encoding process converts a binary value into a series of character codes fo
 characters using the familiar base64 encoding scheme: to ensure proper display of these 
 characters, encoded values are summed with 63 (the [ASCII](https://en.wikipedia.org/wiki/ASCII) character '?') before converting 
 them into [ASCII](https://en.wikipedia.org/wiki/ASCII). The algorithm also checks for additional character codes for a given point by 
-checking the least significant bit of each byte group; if this bit is set to 1, the point is not yet 
+checking the 0x20 bit of each 6-bit group (see step 8 below); if this bit is set to 1, the point is not yet 
 fully formed and additional data must follow. 
  
 Additionally, to conserve space, points only include the offset from the previous point (except 

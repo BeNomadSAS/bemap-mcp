@@ -211,7 +211,7 @@ preference but a requirement.
 
 ### Gotchas
 
-- **Leaving `clusterStyle.icon` unset.** It defaults to `new bemap.Icon()`, whose default `src` is `http://openlayers.org/en/v3.18.2/examples/data/icon.png`; third-party, plain HTTP, blocked as mixed content on an HTTPS page. Pass your own icon. See [Helpers and value types](index.html#subpage-jsapi_2_0_0-js-helpers.md).
+- **Leaving `clusterStyle.icon` unset before 2.0.4.** It defaults to `new bemap.Icon()`. Before 2.0.4, its default `src` was `http://openlayers.org/en/v3.18.2/examples/data/icon.png`; third-party, plain HTTP, blocked as mixed content on an HTTPS page. On those versions, pass your own icon. See [Helpers and value types](index.html#subpage-jsapi_2_0_0-js-helpers.md).
 - **`bemap.ClusterLayer` capital C, `bemap.clusterStyle` lower-case c.** An inconsistency in the library, and an easy `undefined is not a constructor`.
 - **`addClusterPoints` on Leaflet or OpenLayers.** MapLibre-only; warns once, does nothing, and you see an empty map. Add markers to the layer instead.
 - **Forgetting `{ layer: clusterLayer }`.** The marker goes to the default marker layer and does not cluster.

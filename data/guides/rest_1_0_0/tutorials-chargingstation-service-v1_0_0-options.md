@@ -19,204 +19,21 @@ Each section includes:
 
 <a name="chargingstation_options_availableConnectorTypes_tutorial"></a>
 
-## 🔌 AVAILABLE_CONNECTOR_TYPES – Get the list of supported connector types
-✅ **Use case**
+## 🔌 AVAILABLE_CONNECTOR_TYPES – Deprecated
 
-You want to **retrieve all connector types supported by the server** to dynamically populate filters, dropdowns, or analytics in your application — ensuring that your UI always reflects up-to-date connector options.
+⚠️ **Deprecated**: this option has no effect on this search. The response holds the usual `pools` list only, with or without it. The option is still accepted so that existing requests keep working.
 
-💡 **What it does**
+✅ **Use instead**
 
-When you include `AVAILABLE_CONNECTOR_TYPES` in the `options` array, the API response is meant to include a **dedicated list of all connector types** known and supported by the server or selected provider(s).
+Call the [connector list service](index.html#subpage-rest_1_0_0-chargingstation-connector-service.md), `GET /bgis/service/chargingstation/connector/list/1.0`, to get the connector types known by the server. Add `?deprecatedConnector=true` to include the deprecated ones.
 
-⚠️ Measured on production (29 September 2026): this search does **not** return that list. The response holds `pools` only — the one field its specification (`ChargingStationSearchResponse`) declares — as the example below shows. To get the connector types, call `GET /bgis/service/chargingstation/connector/list/1.0` (add `?deprecatedConnector=true` to include the deprecated ones).
+Use that list to:
 
-These connectors can then be reused for:
+- Build connector filters (`connectorIdFilters`)
 
-- Custom filters (`connectorIdFilters`)
+- Fill form inputs
 
-- Form inputs
-
-- Compatibility checks
-
-🔧 **How to enable**
-```
-"options": ["AVAILABLE_CONNECTOR_TYPES"]
-```
-📦 **Example**
-```
-{
-  "geoserver": "osm",
-  "providers": ["ecoMovement"],
-  "mode": "LOCAL_OR_REMOTE",
-  "radius": 300,
-  "coordinate": {
-    "lat": 48.85693,
-    "lon": 2.3412
-  },
-  "options": ["AVAILABLE_CONNECTOR_TYPES"]
-}
-```
-**Response**
-```
-{
-  "pools": [
-    {
-      "providerName": "ecoMovement",
-      "providerMode": "LOCAL",
-      "id": "8f709a26-466d-11e9-8601-42010a840003",
-      "sourceProvider": "Tesla Destination",
-      "updateDate": 1753672005588,
-      "brand": "Tesla Destination",
-      "nameOfPool": "Tesla Destination Charger Relais Christine",
-      "accessibility": "RESTRICTED",
-      "availabilityStatus": "NA",
-      "longitude": 2.34014219,
-      "latitude": 48.8543694,
-      "countryCode": "FRA",
-      "country": "FRA",
-      "postalCode": "75006",
-      "city": "6e Arrondissement",
-      "street": "3 Rue Christine",
-      "siteCategory": "ON_STREET",
-      "phoneNumber": "+(33)-(9)-70730850",
-      "chargingStations": [
-        {
-          "nature": "VGROUP",
-          "availabilityStatus": "NA",
-          "chargePasses": [
-            {
-              "title": "Tesla",
-              "networkName": "Tesla"
-            }
-          ],
-          "bookable": false,
-          "chargingPoints": [
-            {
-              "id": "491848_1",
-              "availabilityStatus": "NA",
-              "type": 32,
-              "connectorTypes": [
-                {
-                  "id": 32,
-                  "key": "TYPE_2-ATTACHED_CABLE",
-                  "operatorId": "491848_1_0",
-                  "deprecated": false,
-                  "name": "Type 2",
-                  "norm": "IEC 62196 Type 2 (Mennekes)",
-                  "maxPower": 43,
-                  "power": 11,
-                  "voltage": 230,
-                  "ampere": 16,
-                  "acSingle": false,
-                  "acThree": true,
-                  "dc": false,
-                  "cable": true
-                }
-              ],
-              "currentType": "AC_THREE_PHASES",
-              "voltage": 230,
-              "ampere": 16,
-              "power": 11
-            }
-          ]
-        },
-        {
-          "nature": "VGROUP",
-          "availabilityStatus": "NA",
-          "chargePasses": [
-            {
-              "title": "Tesla",
-              "networkName": "Tesla"
-            }
-          ],
-          "bookable": false,
-          "chargingPoints": [
-            {
-              "id": "491848_0",
-              "availabilityStatus": "NA",
-              "type": 32,
-              "connectorTypes": [
-                {
-                  "id": 32,
-                  "key": "TYPE_2-ATTACHED_CABLE",
-                  "operatorId": "491848_0_0",
-                  "deprecated": false,
-                  "name": "Type 2",
-                  "norm": "IEC 62196 Type 2 (Mennekes)",
-                  "maxPower": 43,
-                  "power": 11,
-                  "voltage": 230,
-                  "ampere": 16,
-                  "acSingle": false,
-                  "acThree": true,
-                  "dc": false,
-                  "cable": true
-                }
-              ],
-              "currentType": "AC_THREE_PHASES",
-              "voltage": 230,
-              "ampere": 16,
-              "power": 11
-            }
-          ]
-        },
-        {
-          "nature": "VGROUP",
-          "availabilityStatus": "NA",
-          "chargePasses": [
-            {
-              "title": "Tesla",
-              "networkName": "Tesla"
-            }
-          ],
-          "bookable": false,
-          "chargingPoints": [
-            {
-              "id": "491848_2",
-              "availabilityStatus": "NA",
-              "type": 32,
-              "connectorTypes": [
-                {
-                  "id": 32,
-                  "key": "TYPE_2-ATTACHED_CABLE",
-                  "operatorId": "491848_2_0",
-                  "deprecated": false,
-                  "name": "Type 2",
-                  "norm": "IEC 62196 Type 2 (Mennekes)",
-                  "maxPower": 43,
-                  "power": 11,
-                  "voltage": 230,
-                  "ampere": 16,
-                  "acSingle": false,
-                  "acThree": true,
-                  "dc": false,
-                  "cable": true
-                }
-              ],
-              "currentType": "AC_THREE_PHASES",
-              "voltage": 230,
-              "ampere": 16,
-              "power": 11
-            }
-          ]
-        }
-      ],
-      "summaryOfConnectorTypeIds": [
-        32
-      ],
-      "maxNominalPower": 11,
-      "numberOfChargingPoint": 3
-    }
-  ]
-}
-```
-📝 **Notes**
-
-- The search answers the regular `pools` list only, with or without this option; the connector list comes from `GET /bgis/service/chargingstation/connector/list/1.0`.
-
-- Use that list to **build a compatible UI**, or to **validate connector IDs** dynamically.
-
-- This is especially useful when the provider list (`providers`) or geoserver (`geoserver`) may change.
+- Check compatibility with a vehicle
 ---
 <a name="chargingstation_options_deprecatedConnector_tutorial"></a>
 
@@ -829,7 +646,7 @@ However, **individual charging point details** (connectors, power, status) are *
 ## 🗺️ PATH_POOL_MAP – Minimal pool data for fast map display
 ✅ **Use case**
 
-You want to **display charging pools on a map quickly**, with **minimal data** for each, focusing on location and basic identifiers — and you don’t need detailed filtering.
+You want to **display charging pools on a map quickly**, with **minimal data** for each, focusing on location and basic identifiers.
 
 💡 **What it does**
 
@@ -841,7 +658,7 @@ The `PATH_POOL_MAP` option limits the API response to **only essential informati
 
 - Availability status, `open24x7`, maximum power (`maxNominalPower`) and number of charging points
 
-This allows **fast loading on maps**, especially for wide areas or zoomed-out views. However, **filtering capabilities are limited** at the station and charging point level (see the notes).
+This allows **fast loading on maps**, especially for wide areas or zoomed-out views. Filters on other fields are slower (see the notes).
 
 🔧 **How to enable**
 
@@ -884,7 +701,7 @@ This allows **fast loading on maps**, especially for wide areas or zoomed-out vi
 
 - Best used when showing **many stations** at once (e.g., in large-scale overviews).
 
-- **Filtering is limited.** `connectorIdFilters` and `filters` on these pool fields apply: `pool.brand`, `pool.open24x7`, `pool.availabilityStatus`, `pool.maxNominalPower`, `pool.numberOfChargingPoint`. A `filters` pattern on **another pool field** (e.g. `pool.countryCode`), a **station** or a **charging point** does not: measured on production, `"station.available == true"` or `"chargingPoint.nominalPower >= 20"` within 500 m of this coordinate answer `200` with `{"pools": []}`, where `PATH_POINT_MAP` returns 11 and 4 pools. Use `PATH_POINT_MAP` for those filters.
+- **Filters**: `connectorIdFilters` and `filters` apply to every field, and the response stays the minimal pool data. Filters on `pool.brand`, `pool.open24x7`, `pool.availabilityStatus`, `pool.maxNominalPower` and `pool.numberOfChargingPoint` keep the fast map loading. A filter on another field (e.g. `pool.countryCode`, a station or a charging point) needs the full pools, so the search is as slow as with `PATH_POINT_MAP`. With `filtersVersion: 2`, the filters applied by the database keep the fast map loading whatever their field.
 ---
 <a name="chargingstation_options_path_station_tutorial"></a>
 

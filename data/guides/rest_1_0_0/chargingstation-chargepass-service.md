@@ -69,3 +69,24 @@ JSON Sample:
   ]
 }
 ```
+
+
+## Charge pass autocomplete service
+The service returns the charge passes matching a text typed by the user, with the same fields as the charge pass list. It requires the `ROLE_CHARGINGSTATION` or `ROLE_EVSMARTROUTING` right.
+
+### Request
+The request must be sent with the HTTP method `GET`.
+
+URI: `/bgis/service/chargingstation/chargepass/1.0/autocomplete`
+
+Example: `/bgis/service/chargingstation/chargepass/1.0/autocomplete?providerName=ecoMovement&input=ionity`
+
+#### __Parameters__
+
+- `providerName`: name of the charge pass provider whose charge passes are searched.
+- `input`: text typed by the user, compared with the charge passes.
+- `geoServer`: optional, define the geoserver to use (see the charge pass list).
+
+### Response
+
+The response has the same structure as the charge pass list (`ChargingStationChargePassResponse`), restricted to the charge passes matching `input`.

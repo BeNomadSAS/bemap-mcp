@@ -88,7 +88,7 @@ JSON Sample (truncated):
 
 
 #### ErrorResponse object
-If an error occurs during the process on server side, only an error object will be returned in the response. See the Error example section below.
+If an error occurs during the process on the server side, only an error object will be returned in the response. See the Error example section below.
 * `code`: error code. See the Error codes section below. 
 * `message`: error message. 
 * `coordinate`: coordinate of error (optional). 

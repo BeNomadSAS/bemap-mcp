@@ -229,11 +229,17 @@ A third-party WMS.
 
 ## Notes
 
-**MapLibre works differently.** There is no WMS background. The basemap is the vector
+**MapLibre works differently.** There is no WMS background to choose. The basemap is the vector
 tile style, changed with `map.setStyle(...)` or centrally in BeMaputnik. `defaultLayers()`
 still creates the overlay layers, and `backgroundLayers()` / `switchBackgroundLayer()`
 have no WMS to switch. If you are on MapLibre, [Styles &amp; BeMaputnik](index.html#subpage-jsapi_2_0_0-js-tiles-styles.md)
 is the page you want.
+
+**Automatic WMS fallback on MapLibre (2.0.5).** With `tilesHost` set, a MapLibre map shows
+the BeMap WMS background, under your overlays, when BeNomad Tiles cannot be reached. It
+goes back to the vector tiles by itself. This is automatic, not a background you choose:
+`switchBackgroundLayer()` still does not switch to it. It needs a `login` and `password`,
+or a `proxy`. See [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).
 
 **Hillshade.** `map.setHillshade(options)` adds a relief-shading raster overlay, and
 `map.removeHillshade()` takes it away. Implemented on **Leaflet and OpenLayers only** —

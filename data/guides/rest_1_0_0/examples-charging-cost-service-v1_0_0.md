@@ -2,7 +2,7 @@
 Computes an estimated charging cost and time, based on vehicle, connector power, charge need and price list.
 
 ## Sample
-For more details see the documentation API of [Charging Cost service](index.html#subpage-rest_1_0_0-chargingcost-service.md).
+For more details, see the API documentation of [Charging Cost service](index.html#subpage-rest_1_0_0-chargingcost-service.md).
 See the [tutorial of the full services process](index.html#subpage-rest_1_0_0-tutorials-chargingcost_from_charging_station_tariffs-v1_0_0.md) to build a request from the Charging Station and Tariffs services.
 
 

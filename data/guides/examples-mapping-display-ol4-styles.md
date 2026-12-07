@@ -12,7 +12,7 @@ Current available graphic styles are
 * `darkblue`: Graphics style.
 
 
-To change the graphic style in OpenLayer you can used the `STYLES` parameter. See the complete OpenLayer [example](index.html#page-examples-mapping-display-ol4.md).
+To change the graphic style in OpenLayer you can use the `STYLES` parameter. See the complete OpenLayer [example](index.html#page-examples-mapping-display-ol4.md).
 
 See the API of [WMS 1.1.1](index.html#page-mapping-wms-1-1-1-getmap.md), [WMS 1.3.0](index.html#page-mapping-wms-1-3-0-getmap.md) or [BND 1.0.0](index.html#page-mapping-bnd.md) for more details on the protocols parameters.
 
@@ -35,7 +35,7 @@ var mapDefault = new ol.Map({
 
 var layerDefault = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -69,7 +69,7 @@ var mapDefaultGmapPoi = new ol.Map({
 
 var layerDefaultGmapPoi = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -103,7 +103,7 @@ var mapDefaultNoPoi = new ol.Map({
 
 var layerDefaultNoPoi = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -137,7 +137,7 @@ var mapDefaultPoi = new ol.Map({
 
 var layerDefaultPoi = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -172,7 +172,7 @@ var mapAlt = new ol.Map({
 
 var layerAlt = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -206,7 +206,7 @@ var mapAlt2 = new ol.Map({
 
 var layerAlt2 = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -240,7 +240,7 @@ var mapRoads = new ol.Map({
 
 var layerRoads = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -275,7 +275,7 @@ var mapRoadsTruackAtt = new ol.Map({
 
 var layerRoadsTruackAtt = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -310,7 +310,7 @@ var mapBenomadLight = new ol.Map({
 
 var layerBenomadLight = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -344,7 +344,7 @@ var mapBenomadGrayLevel = new ol.Map({
 
 var layerBenomadGrayLevel = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.
@@ -378,7 +378,7 @@ var mapDarkblue = new ol.Map({
 
 var layerDarkblue = new ol.layer.Tile({
   source: new ol.source.TileWMS({
-    // If an authentication is required use this URL url: 'https://[BeMap host]/bgis/wms?appid=[your BeMap login]&appcode=[your BeMap password]',
+    // From outside BeMap, load the tiles with the Authorization header (see the page Map display with OpenLayers)
     url: '/bgis/wms',
     params: {
       'geoserver': bemap.miniweb.getGeoserver(), // You can set the geoserver with a simple String value like 'default'.

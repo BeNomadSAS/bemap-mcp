@@ -103,7 +103,7 @@ new bemap.ReverseGeocoder(context)
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `coordinate` **R** | `bemap.Coordinate \| bemap.CoordinateSat` | The point to resolve. |
+| `coordinate` **R** | `bemap.Coordinate` or `bemap.CoordinateSat` | The point to resolve. |
 | `radius` | Number (m) | Max snap distance. |
 | `transportMode` | `bemap.TransportMode.*` | Drives which road network is consulted. |
 | `maxResult` | Number | |

@@ -30,7 +30,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 ##### __radius__: Maximum search radius around GPS point. The value is in meters.
 * Possible exceptions are `MissingRadiusParameterException`.
 
-##### __version__: Version of BND protocol, here is `1.0.0`.
+##### __version__: BND protocol version: `1.0.0`.
 
 ##### __xy__: Coordinate of request.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
@@ -39,8 +39,8 @@ This parameter is comma-separated list, see below the details of parameter forma
 3. altitude: Altitude in meters (optional).
 4. heading: heading angle in degrees (optional).
 5. speed: speed in km/h (optional). For BeNomad engine: Use this field only if the heading is available.
-6. time: time stamp of GPS coordinate in millisecond (optional).
-7. satellite: number of satellite (optional).
+6. time: time stamp of GPS coordinate in milliseconds (optional).
+7. satellite: number of satellites (optional).
 
 Format:
 * URL format: `&xy=longitude,latitude,altitude,heading,speed,time,satellite`.
@@ -49,7 +49,7 @@ Format:
 
 #### __Optional parameters__
 
-##### __angle__: Define to the GPS angle (in degrees).
+##### __angle__: Define the GPS angle (in degrees).
 
 ##### __callback__: Define the JSONP callback name.
 
@@ -81,7 +81,7 @@ Format:
  * `URBAN_AREA`: Add this option if you need to know if the resulting matched point is in an urban area.
 * Possible exception is `NotValidOptionsParameterException`.
 
-##### __speed__: Accessor to the GPS speed measure (in km/h).
+##### __speed__: GPS speed (in km/h).
 
 ##### __transportType__: Transportation mode: car, pedestrian, truck, etc.
 * Available values:
@@ -137,7 +137,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * City: name of city.
 * District: name of district.
 * PostalCode: the postal code (Zip code).
-* RoadNumber: the administrative street number.
+* RoadNumber: the administrative road number.
 * Street: name of street.
 * StreetNumber: the house number.
 * OppositeStreetNumber: the opposite street number.
@@ -153,7 +153,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * City: name of city.
 * District: name of district.
 * PostalCode: the postal code (Zip code).
-* RoadNumber: the administrative street number.
+* RoadNumber: the administrative road number.
 * Street: name of street.
 * StreetNumber: the house number.
 
@@ -163,7 +163,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 
 ##### __RelevanceScore__: Scoring of last (deepest) item found. Range value is a double between 0 to 1. the best matching is 1. 
 
-##### __RoadFeature__: Information about the road segment where the coordinate are matched.
+##### __RoadFeature__: Information about the road segment where the coordinate is matched.
 * AverageSpeed: Average speed in km/h.
 * Bridge: flag that indicates if road is part of a bridge or not.
 * CarPool: A flag that indicates whether the road is reserved for carpooling.
@@ -243,7 +243,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
  * `BLOCKED_ROAD`: Blocked road.
  * `ROAD_UNDER_CONTRUCTION`: Road under construction.
 
-##### __ReasonComment__: Contains a textual comment of reason field.
+##### __ReasonComment__: Text comment about the reason.
 * language: language code of text.
 
 

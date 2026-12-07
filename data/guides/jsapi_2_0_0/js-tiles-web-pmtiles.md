@@ -144,7 +144,7 @@ pmtiles://https://<tilesHost>/<map>
 
 The map name is **bare** — `.pmtiles` is optional and the `default` alias is resolved server-side, so the client never pins a build. Precedence for `<map>`: `ctx.tilesFile` → `ctx.geoserver` → the literal `'default'`. Use the alias; a raw dated filename (`OSM_250901_WORLD.pmtiles`) breaks the moment the archive is rebuilt.
 
-`bemap.TilesStyle.resolvePlaceholders()` performs the substitution: it replaces the style's `metadata.source_placeholder` source (default `TILES_SOURCE`) with a `pmtiles://` source pointing at the resolved archive, repoints every layer at it, absolutises a root-relative `glyphs` against the tiles host, and expands `__BILINGUAL_PLACE__` into a bilingual label expression.
+`bemap.TilesStyle.resolvePlaceholders()` performs the substitution: it replaces the style's `metadata.source_placeholder` source (default `TILES_SOURCE`) with a `pmtiles://` source pointing at the resolved archive, repoints every layer at it, resolves a root-relative `glyphs` URL against the tiles host, and expands `__BILINGUAL_PLACE__` into a bilingual label expression.
 
 ### Constructor options
 
@@ -185,10 +185,10 @@ map.getTilesConfig();         // synchronous: tilesHost, tilesSliceMode, tilesAu
 
 ## Notes
 
-- The JWT lives ~1 h. On Path A the SDK refreshes it proactively and re-applies the current style; on Path B you re-login yourself.
+- The JWT lives ~1 h. On Path A the SDK refreshes it proactively and re-applies the current style; on Path B you log in again yourself.
 - HTTPS only. The Service Worker additionally requires HTTPS or `localhost`.
 - Discovery endpoints are exempt from the 100 req/s tile budget — poll them freely at startup.
-- A `403` on tiles can mean the account lacks the role for that tileset — that is provisioning, not integration. Check the `Range` header first, though: three of the five `403` causes listed on the Troubleshooting page are malformed range requests. (`400 "Access Denied"` is a **BeMap service** entitlement response, not something the tiles worker returns; see [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).)
+- A `403` on tiles can mean the account lacks the role for that tileset — that is provisioning, not integration. Check the `Range` header first, though: three of the five `403` causes listed on the Troubleshooting page are malformed range requests. (`403 ACCESS_DENIED` with a JSON body is a **BeMap service** entitlement response, not something the tiles worker returns; see [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md).)
 
 ### Gotchas
 

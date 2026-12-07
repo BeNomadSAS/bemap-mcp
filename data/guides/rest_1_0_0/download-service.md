@@ -76,7 +76,7 @@ You can get the list of stored files by using the `/bgis/service/download/1.0/li
 
 ### To download a single file
 
-An SVS file can be downloaded by using the `/bgis/service/download/1.0/file?vpath=VIRTUAL_PATH` URI, where `VIRTUAL_PATH` is the `virtualPath` value for the desired file. The request must be sent with the HTTP method `GET`.
+An SVS file can be downloaded by using the `/bgis/service/download/1.0/file?vpath=VIRTUAL_PATH` URI, where `VIRTUAL_PATH` is the `vpath` value for the desired file. The request must be sent with the HTTP method `GET`.
 
 
 
@@ -104,7 +104,7 @@ In the case of SVS files, the `vpath` must match `evpoi/SCALE/PROVIDER` where `S
 ```
 
 #### Response format
-The response is sent through a byte stream. File order is the same as in the request. Data from each file is preceded with metadata:
+The response is sent through a byte stream. File order is the same as in the request. Data from each file is preceded by metadata:
 
 ##### Header
 
@@ -117,9 +117,9 @@ The response is sent through a byte stream. File order is the same as in the req
 
 | Offset | Bytes | Example    | Description                                                  |
 | ------ | ----- | ---------- | ------------------------------------------------------------ |
-| 7      | 1     | 0          | `errorCode`: 0 successful. 1 File not found on server side. IF the value is superior to 0 then all fields below will be avoided. |
-| 8      | 4     | 1656409370 | `lastModified`: Last modification date and time of file. The value is an EPOCH format in seconds, the time zone must be GMT. The binary value is big-endian. |
+| 7      | 1     | 0          | `errorCode`: 0 successful. 1 File not found on server side. If the value is greater than 0 then all fields below will be omitted. |
+| 8      | 4     | 1656409370 | `lastModified`: Last modification date and time of file. The value is in EPOCH format in seconds; the time zone must be GMT. The binary value is big-endian. |
 | 12     | 16    | -          | `hash`: (Optional) Hash of file data in MD5 format. This field is only available when the parameter `hash` is set to `true` in request. |
 | 28     | 8     | 27539      | `size`: File size. Binary value in big-endian.               |
-| 36     | -     | -          | Data of file. The number of bytes will be send is mentioned in previous field `size`. |
+| 36     | -     | -          | Data of file. The number of bytes that will be sent is mentioned in the previous field `size`. |
 

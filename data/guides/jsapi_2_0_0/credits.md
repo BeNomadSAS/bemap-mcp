@@ -4,15 +4,15 @@
 
 <p class="bemap-tagline">Open-source components redistributed with <code>bemap-js-api</code>, with their copyright notices and licence disclaimers reproduced as required.</p>
 
-Proprietary BeNomad code remains under the BeNomad proprietary licence — see `LICENSE.md` inside the downloaded ZIP.
+Proprietary BeNomad code remains under the BeNomad proprietary licence — see `LICENSE.md` inside the [GitHub repository](https://github.com/BeNomadSAS/bemap-js-api).
 
 ---
 
 ## Leaflet
 
-- **Licence :** BSD 2-Clause License
-- **Site :** <https://leafletjs.com/>
-- **Source :** <https://github.com/Leaflet/Leaflet>
+- **Licence:** BSD 2-Clause License
+- **Site:** <https://leafletjs.com/>
+- **Source:** <https://github.com/Leaflet/Leaflet>
 
 ```
 Copyright (c) 2010-2024, Volodymyr Agafonkin
@@ -43,8 +43,8 @@ OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### Leaflet.draw
 
-- **Licence :** MIT License
-- **Site :** <https://github.com/Leaflet/Leaflet.draw>
+- **Licence:** MIT License
+- **Site:** <https://github.com/Leaflet/Leaflet.draw>
 
 ```
 The MIT License (MIT)
@@ -71,8 +71,8 @@ DEALINGS IN THE SOFTWARE.
 
 ### Leaflet.markercluster
 
-- **Licence :** MIT License
-- **Site :** <https://github.com/Leaflet/Leaflet.markercluster>
+- **Licence:** MIT License
+- **Site:** <https://github.com/Leaflet/Leaflet.markercluster>
 
 ```
 The MIT License (MIT)
@@ -100,9 +100,9 @@ DEALINGS IN THE SOFTWARE.
 
 ## OpenLayers
 
-- **Licence :** BSD 2-Clause License
-- **Site :** <https://openlayers.org/>
-- **Source :** <https://github.com/openlayers/openlayers>
+- **Licence:** BSD 2-Clause License
+- **Site:** <https://openlayers.org/>
+- **Source:** <https://github.com/openlayers/openlayers>
 
 ```
 Copyright (c) 2005-present OpenLayers Contributors
@@ -135,9 +135,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## MapLibre GL JS
 
-- **Licence :** BSD 3-Clause License
-- **Site :** <https://maplibre.org/>
-- **Source :** <https://github.com/maplibre/maplibre-gl-js>
+- **Licence:** BSD 3-Clause License
+- **Site:** <https://maplibre.org/>
+- **Source:** <https://github.com/maplibre/maplibre-gl-js>
 
 ```
 Copyright (c) 2020, MapLibre contributors
@@ -176,9 +176,9 @@ POSSIBILITY OF SUCH DAMAGE.
 
 ## pmtiles
 
-- **Licence :** BSD 3-Clause License
-- **Site :** <https://protomaps.com/>
-- **Source :** <https://github.com/protomaps/PMTiles>
+- **Licence:** BSD 3-Clause License
+- **Site:** <https://protomaps.com/>
+- **Source:** <https://github.com/protomaps/PMTiles>
 
 ```
 Copyright (c) 2021-present, Protomaps LLC

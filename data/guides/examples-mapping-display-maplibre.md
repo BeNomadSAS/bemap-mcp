@@ -223,6 +223,7 @@ Also copy `dist/bemap-sw-tiles.js` to the **root of the page that serves your ma
 | `browserCache` | `'auto'` | `true` / `false` / `'auto'` (enabled on HTTPS or localhost). |
 | `serviceWorkerPath` | `'/bemap-sw-tiles.js'` | Path to the SW. Override when the file isn't at the server root. |
 | `tilesHost` (on `Context`) | — | Required for BeNomad PMTiles. Sets the host for tile range requests. |
+| `tilesFallbackToWms` (on `Context`) | `true` | 2.0.5. Shows the BeMap WMS background while BeNomad Tiles is unreachable, then switches back. `false` turns it off. See [Troubleshooting](index.html#subpage-jsapi_2_0_0-js-tiles-troubleshooting.md). |
 | `tokenStorage` (on `Context`) | `'sessionStorage'` | JWT cache backend: `'sessionStorage'` / `'localStorage'` / `'memory'`. |
 | `tiles` / `tilesStyle` | — | Custom PMTiles URL + paired style. See [Web — PMTiles](index.html#subpage-jsapi_2_0_0-js-tiles-web-pmtiles.md). |
 | `style` | (server default — tiny fallback first, then the live style from the Worker) | Pass a custom style spec or URL to replace the default. |

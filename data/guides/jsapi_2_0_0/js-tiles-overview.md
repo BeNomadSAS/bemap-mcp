@@ -115,7 +115,7 @@ Migration is opt-in and non-breaking — a v1 app that never sets `tilesHost` ke
 - **Never patch `window.fetch` yourself to inject the token.** The SDK already installs its own scoped fetch interceptor alongside MapLibre's `transformRequest`; raw integrations use `transformRequest` or `?token=`.
 - **A `403` from a non-browser client is usually the User-Agent.** The gateway filters bot-like agents (`Python-urllib` and friends) — send an explicit, realistic `User-Agent`.
 - **Tiles are gzipped by content negotiation.** Browsers negotiate and decompress transparently — do not gunzip again. Native and server clients that set `Accept-Encoding: gzip` themselves receive raw gzip (`1f 8b`) and must decompress it once before parsing the MVT.
-- **A `400 "Access Denied"` on a service is an entitlement issue, not a bug.** Roles are provisioned per account; ask BeNomad rather than debugging your code.
+- **A `403 ACCESS_DENIED` on a service is an entitlement issue, not a bug.** Roles are provisioned per account; ask BeNomad rather than debugging your code.
 
 ## See also
 

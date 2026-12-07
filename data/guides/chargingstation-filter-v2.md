@@ -8,9 +8,9 @@ The charging station filters parameter is a list of `String` values representing
 
 Filters support the OR operator `||`. For example, `Filter pattern 1 || Filter pattern 2` means a charging station will be accepted if it matches any of the two filter patterns. Can be used for two or more filter patterns.
 
-A filter pattern is an exclusion rule: any object that does not comply with all of the filters will not be included in the response. **In version 2 an action does not change this**: a filter with an action excludes the objects that do not match its condition, like a filter without action, and applies the action on the matching objects. `pool.brand == NOSUCHBRAND -> prefCoeff=5.0;` returns no pool, where version 1 returns every pool of the area; in EV Smart Routing it answers `400 NO_REACHABLE_STEP_POINT`. To specify an action, the filter must follow the following pattern: `Filter pattern -> ACTION`. The filter pattern definition supports the OR operator.
+A filter pattern is an exclusion rule: any object that does not comply with all of the filters will not be included in the response. **In version 2 an action does not change this**: a filter with an action excludes the objects that do not match its condition, like a filter without action, and applies the action to the matching objects. `pool.brand == NOSUCHBRAND -> prefCoeff=5.0;` returns no pool, where version 1 returns every pool of the area; in EV Smart Routing it answers `400 NO_REACHABLE_STEP_POINT`. To specify an action, the filter must follow the following pattern: `Filter pattern -> ACTION`. The filter pattern definition supports the OR operator.
 
-⚠️ **Version 2 ignores a field it does not know**, where version 1 refuses it (`400 "Unsupported filter field"`). A filter naming one answers `200` and filters nothing: `pool.nameOfPool == x`, or the special field of version 1 `station.available == false`, returns every pool of the area. Check each path against the list of supported filter fields below.
+⚠️ **Version 2 ignores a field it does not know**, where version 1 refuses it (`400 "Unsupported filter field"`). A filter naming one returns `200` and filters nothing: `pool.nameOfPool == x`, or the special field of version 1 `station.available == false`, returns every pool of the area. Check each path against the list of supported filter fields below.
 
 #### Filter pattern syntax:
 - __PATH__: `pool.` followed by the path to the field, through the objects of the pool:
@@ -28,7 +28,7 @@ A filter pattern is an exclusion rule: any object that does not comply with all 
   - `!=`: for not equals tests.
   - `<`, `>`, `<=` or `>=`: for numeric tests.
   - `IN`: for a list of possible values separated by `;`.
-  - `/=`: for a regular expression delimited by `/` at beginning and end of string. `/i` can be used as the end delimiter instead if the match should be case insensitive. The expression must match the whole value, and without `/i` it is case-sensitive: `pool.brand /= /Tesla/` and `pool.brand /= /tesla.*/` find no `Tesla Destination` pool, `/Tesla.*/` and `/tesla.*/i` find it.
+  - `/=`: for a regular expression delimited by `/` at the beginning and end of the string. `/i` can be used as the end delimiter instead if the match should be case insensitive. The expression must match the whole value, and without `/i` it is case-sensitive: `pool.brand /= /Tesla/` and `pool.brand /= /tesla.*/` find no `Tesla Destination` pool, `/Tesla.*/` and `/tesla.*/i` find it.
 - __VALUE__: the value you want to be compared with the selected field value.
 - __ACTION__: Action to be executed if the filter pattern is matched. Formatted as `-> ACTION_KEY = ACTION_VALUE;`. The available actions are:
   - `prefCoeff`: Represents the preference coefficient to apply (1 neutral value, >1 preferred, <1 to avoid) if the filter condition is met. The value must be a double. To prioritize a network, set the `prefCoeff` value greater than 1 up to 10 ( ]1, 10] ). To avoid a network set `prefCoeff` value between 0.1 and 0.999999 ( [0.1, 1[ ).

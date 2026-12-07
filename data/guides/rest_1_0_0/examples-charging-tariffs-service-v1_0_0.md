@@ -1,10 +1,10 @@
 # Charging Station Tariffs service
 Returns the list of tariffs of charging stations.
 
-The list of available charge passes can be get from the [Charge Pass](index.html#subpage-rest_1_0_0-examples-charging-chargepass-service-v1_0_0.md),
-See the [API Charge Pass](index.html#subpage-rest_1_0_0-chargingstation-chargepass-service.md).
+The list of available charge passes can be obtained from the [Charge Pass](index.html#subpage-rest_1_0_0-examples-charging-chargepass-service-v1_0_0.md)
+service; see the [Charge Pass API](index.html#subpage-rest_1_0_0-chargingstation-chargepass-service.md).
 
-The IDs of pool, charging station and connector can be get from the [Charging Stations](index.html#subpage-rest_1_0_0-examples-charging-station-service-v1_0_0.md),
+The IDs of pool, charging station and connector can be obtained from the [Charging Stations](index.html#subpage-rest_1_0_0-examples-charging-station-service-v1_0_0.md),
 see the [API Charging Stations](index.html#subpage-rest_1_0_0-chargingstation-search-service.md).
 
 

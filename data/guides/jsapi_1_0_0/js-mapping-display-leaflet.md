@@ -9,17 +9,17 @@ JavaScript source code:
 
 #### __JavaScript source code:__
 Create Leaflet map of France
-##### __Leaflet map__ : call bemap.LeafletMap() and use
-* `bemapMainCtx` from your [context.js](index.html#subpage-jsapi_1_0_0-js-authentication.md) authentification page
+##### __Leaflet map__: call bemap.LeafletMap() and use
+* `bemapMainCtx` from your [context.js](index.html#subpage-jsapi_1_0_0-js-authentication.md) authentication page
 * `mapid`: id from div where you want your map to be
-like a parameter
-then all defaults layers
-##### __Defaults layers__ : call all defaultLayers() [example](index.html#subpage-jsapi_1_0_0-js-mapping-display-layers.md)
+as a parameter
+then all default layers
+##### __Default layers__ : call all defaultLayers() [example](index.html#subpage-jsapi_1_0_0-js-mapping-display-layers.md)
 and move map to the center of France with `move` method
 ```
 {"bemap":{"language":"javascript","run":true, "hide":true}}
-var map = new bemap.LeafletMap(bemapMainCtx, 'map1').backgroundLayers(bemap.miniweb.getGeoservers()).defaultLayers().move(-73.896794, 40.696767, 12);
-//is recommended to keep map in object
+var map = new bemap.LeafletMap(bemapMainCtx, 'map1').backgroundLayers(bemap.miniweb.getGeoservers()).defaultLayers().move(2.0, 47.0, 5);
+// it is recommended to keep map in object
 //bemap.miniweb.moveMapToDefault(map);
 map.switchBackgroundLayer(bemap.miniweb.getGeoserver());
 
@@ -28,14 +28,13 @@ map.refresh();
 bemap.map = map;
 
 bemap.miniweb.onChangeGeoserver(function(geoserver) {
-  console.log('ja pierodlejihi')
   bemap.map.switchBackgroundLayer(geoserver);
 });
 ```
 ```
 {"bemap":{"language":"javascript","run":false, "hide":false}}
-var map = new bemap.LeafletMap(bemapMainCtx, 'map1').defaultLayers().move(-73.896794, 40.696767, 12);
-//is recommended to keep map in object
+var map = new bemap.LeafletMap(bemapMainCtx, 'map1').defaultLayers().move(2.0, 47.0, 5);
+// it is recommended to keep map in object
 
 bemap.map = map;
 ```
@@ -67,7 +66,7 @@ Put a ``div`` element with a certain ``id`` where you want your map to be:
 ```
 
 #### __CSS source code "sample.css":__
-Make sure the map container has a defined height and width for example by setting it in CSS:
+Make sure the map container has a defined height and width, for example by setting it in CSS:
 ```
 {"bemap":{"language":"css"}}
 body, html {
@@ -83,7 +82,7 @@ body, html {
 ```
 
 #### __JavaScript source code "sample.js":__
-Make sure the map container has a defined height and width for example by setting it in CSS:
+Make sure the map container has a defined height and width, for example by setting it in CSS:
 ```
 {"bemap":{"language":"javascript"}}
 // See the authentication documentation page to set the Context object.
@@ -91,7 +90,7 @@ Make sure the map container has a defined height and width for example by settin
 // the Context object is stored into the context.js file.
 // example:
 // var bemapMainCtx = new bemap.Context({
-//   "login": '<your login or set to null if not need>',
+//   "login": '<your login or set to null if not needed>',
 //   "password": '<your password or set to null if not need>',
 //   "secure": true,
 //   "host": '<your host name or IP address>',
@@ -99,11 +98,11 @@ Make sure the map container has a defined height and width for example by settin
 
 // Run when all documents are loaded.
 window.addEventListener("DOMContentLoaded", (event) => {
-  // Initialize the map1 HTML element with BeMap JS API and Leaflet map browser.
+  // Initialize the map1 HTML element with the BeMap JS API and Leaflet.
   // Also, define the default layers and make a map move and zoom.
   var map = new bemap.LeafletMap(bemapMainCtx, 'map1').defaultLayers().move(-73.896794, 40.696767, 12);
 
-  // Save map object into bemap package to re-use after (optional).
+  // Save map object into bemap package to re-use later (optional).
   bemap.map = map;
 
   // Here you can add your source code.
@@ -111,14 +110,14 @@ window.addEventListener("DOMContentLoaded", (event) => {
 ```
 
 #Examples
-Click/scroll/move on map or click on buttons and find the result in JavaScript console
+Click/scroll/move on the map or click on the buttons and find the result in the JavaScript console
 
 ```
 {"bemap":{"language":"javascript","mapid":"map2","run":true, "hide":true}}
 var map1 = new bemap.LeafletMap(bemapMainCtx, 'map2').backgroundLayers(bemap.miniweb.getGeoservers(), {
   styles: 'darkblue'
 }).move(-73.896794, 40.696767, 12);
-//is recommended to keep map in object
+// it is recommended to keep map in object
 map1.switchBackgroundLayer(bemap.miniweb.getGeoserver());
 
 map1.refresh();
@@ -370,4 +369,4 @@ bemap.map.on(bemap.Map.EventType.CLICK, function(mapEvent) {
   console.log(mapEvent);
 });
 ```
-See the complete feature of [OpenLayers](https://leafletjs.com//).
+See the complete features of [Leaflet](https://leafletjs.com/).

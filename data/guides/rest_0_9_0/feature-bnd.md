@@ -28,13 +28,13 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 ##### __version__: Version of BND protocol, here is `1.0.0`.
 
 ##### __xy__: coordinate of request. This parameter can be repeated.
-This parameter is comma-separated list, see below the details of parameter format in order of fields value:
+This parameter is a comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: Longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 2. latitude: Latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 3. altitude: Altitude in meter (optional).
 4. heading: heading angle in degrees (optional). For BeNomad engine: If the angle is not available, set this field and speed field to 0.
 5. speed: speed in km/h (optional). For BeNomad engine: Use this field only if the heading is available. 
-6. time: time stamp of GPS coordinate in millisecond (optional).
+6. time: time stamp of GPS coordinate in milliseconds (optional).
 7. satellite: number of satellite (optional).
 
 Format:
@@ -44,7 +44,7 @@ Format:
 
 #### __Optional parameters__
 
-##### __attributes__: Comma-separated list of one or more BeNomad's attribute number to be queried.
+##### __attributes__: Comma-separated list of one or more BeNomad's attribute numbers to be queried.
 * Possible exception is `NotValidAttributesParameterException`.
 
 ##### __attCompares__: Filtering by value of attributes.
@@ -55,7 +55,7 @@ Format:
 * URL Format: `&attCompares=attribute code, comparison operators, value`.
 * Examples:
  * Single expression: `&attCompares=20306==TOUR EIFFEL`.
- * Multiple expression OR: `&attCompares=20306==TOUR EIFFEL&attCompares=20306==JARDIN DU CHAMP DE MARS&attCompares=20306==EIFFEL`.
+ * Multiple expressions OR: `&attCompares=20306==TOUR EIFFEL&attCompares=20306==JARDIN DU CHAMP DE MARS&attCompares=20306==EIFFEL`.
 * Possible exception is `NotValidAttributesParameterException`.
 
 ##### __callback__: Define the JSONP callback name.
@@ -73,14 +73,14 @@ Format:
 ##### __layers__: Comma-separated list of one or more layer names (or [BeNomad class id](index.html#page-sdk-jsiv-classids.md)) to be queried.
 See the page [Class ID list](index.html#page-sdk-jsiv-classids.md) to know the available values. 
 
-##### __maxResult__: The maximum number of items used to perform the search and returned by the server. `0` to disable.
+##### __maxResult__: Maximum number of items searched and returned by the server. `0` to disable.
 * Default value: `0`.
 
 ##### __options__: Comma-separated list of one or more options.
 * Available values:
  * `REVGEOCODING_SEARCH`: Enable the road match search by reverse geocoding to return a postal address.
  * `POLYGON_SEARCH`: Enable search on polygon layers.
- * `OTHER_SEARCH`: Enable the research on any layers type (POI, park, etc.). See the layers parameter.
+ * `OTHER_SEARCH`: Enable the research on any layer type (POI, park, etc.). See the layers parameter.
  * `VISIBLE_FILTER`: Return only the objects visible on the map.
  * `POLYGON`: Return the list of coordinates of geometry.
  * `DISTANCE_FROMCENTER`: Calculate the distance in meters between the request center and each element.
@@ -91,13 +91,13 @@ See the page [Class ID list](index.html#page-sdk-jsiv-classids.md) to know the a
  * `TRAFFIC_HISTORICAL`: (Beta) Return the historical traffic information. The timestamp defined in each coordinate is used.
  * `RAWDATA`: Returns the native values of the map database (like SVS attributes).
  * `SVS_ALL_CLASS`: Export all layers (class).
- * `SVS_ALL_ATTRIBUTE`: Export all attributes for each element found (form).
+ * `SVS_ALL_ATTRIBUTE`: Export all attributes of each element found.
 * Possible exception is `NotValidOptionsParameterException`.
 
 ##### __radius__: Maximum search radius around GPS point (xy parameter). The value is in meters.
 * Possible exceptions are `MissingRadiusParameterException` and `NotValidRadiusParameterException`.
 
-##### __styles__: Comma-separated list of one or more style name to be queried.
+##### __styles__: Comma-separated list of one or more style names to be queried.
 
 ##### __svsGeoscale__: Define the geo-scale of generated SVS.
 Mandatory if the options `SVS_ALL_CLASS` or `SVS_ALL_ATTRIBUTE` are set. Integer value between 40000 or 100000.
@@ -105,13 +105,13 @@ Mandatory if the options `SVS_ALL_CLASS` or `SVS_ALL_ATTRIBUTE` are set. Integer
 
 ##### __viewBbox__: Define a bounding box (in WGS84 format) to restrict the research.
 The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn.
-First couple of coordinates is composed of minimal values of longitude (X axis) and latitude (Y axis).
+The first pair of coordinates consists of the minimum longitude (X axis) and latitude (Y axis).
 Second couple of coordinates is composed of maximal values of longitude (X axis) and latitude (Y axis).
 * URL Format: `&viewBbox=minimal X,minimal Y,maximal X,maximal Y`.
 * Example: `&viewBbox=1.13342,40.75561,6.51123,46.13342`.
 * Possible exceptions are `MissingBBoxParameterException` and `NotValidBBoxParameterException`.
 
-##### __viewWidth__: The viewWidth parameters specify the size in integer pixels of the map on which the request is made. Use in addition to parameter viewBbox.
+##### __viewWidth__: The viewWidth parameter specifies the size in integer pixels of the map on which the request is made. Use in addition to parameter viewBbox.
 * Default value is `-1`.
 * Possible exceptions are `MissingDimensionValueException` and `InvalidDimensionValueException`.
 
@@ -123,7 +123,7 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
 
 ##### __xyShape__: Define the geometry interpretation of xy parameter(s). By default `CIRCLE`.
 * Available values:
- * `CIRCLE`: the first xy parameter is parsed as an circle geometry, require the radius parameter.
+ * `CIRCLE`: the first xy parameter is parsed as a circle geometry, requires the radius parameter.
  * `POLYGON`: the xy parameters are parsed as an polygon geometry.
 
 
@@ -142,7 +142,7 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
 ##### __GeocodingElement__: The response element of reverse-geocoding.
 
 ##### __BoundingBox__: The bounding box of matched element.
-Coordinates are in in [WGS84](index.html#page-glossary-coordinate_system.md).
+Coordinates are in [WGS84](index.html#page-glossary-coordinate_system.md).
 The bounding box contains a couple of coordinates that represent the bottom left corn and the top right corn:
 * minX: minimal value of longitude (X axis).
 * minY: minimal value of latitude (Y axis).
@@ -152,7 +152,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 ##### __Coordinate__: Matched coordinate.
 * x: matched longitude [WGS84](index.html#page-glossary-coordinate_system.md).
 * y: matched latitude [WGS84](index.html#page-glossary-coordinate_system.md).
-* distanceFromRequest: distance form the request coordinate in meter.
+* distanceFromRequest: distance from the request coordinate in meter.
 * lengthUnity: Unit of length (by default meter).
 
 ##### __PostalAddress__: The postal address found.
@@ -163,7 +163,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * City: name of city.
 * District: name of district.
 * PostalCode: the postal code (Zip code).
-* RoadNumber: the administrative street number.
+* RoadNumber: the administrative road number.
 * Street: name of street.
 * StreetNumber: the house number.
 
@@ -171,7 +171,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 
 ##### __SpeedLimit__: Administrative speed limit in km/h.
 
-##### __RelevanceScore__: Scoring of last (deepest) item found. Range value is a double between 0 to 1. the best matching is 1. 
+##### __RelevanceScore__: Score of last (deepest) item found. Range value is a double between 0 and 1. the best matching is 1. 
 
 ##### __TrafficElements__: List of traffic element found on the matched road segment.
 * count: number of traffic element in list.
@@ -187,7 +187,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * length:
 * openLrBase64:
 * alertCCode:
-* reason: flag to define the reason a road condition. Available values:
+* reason: flag to define the reason for a road condition. Available values:
  * `NA`: not available.
  * `CONGESTION`: traffic congestion (jam).
  * `CARRIAGEWAY_REDUCED`: carriageway reduced.
@@ -199,7 +199,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
  * `BLOCKED_ROAD`: Blocked road.
  * `ROAD_UNDER_CONTRUCTION`: Road under construction.
 
-##### __ReasonComment__: Contains a textual comment of reason field.
+##### __ReasonComment__: Text comment about the reason.
 * language: language code of text.
 
 ##### __FeatureElements__: List of reverse-geocoding element.
@@ -212,7 +212,7 @@ The bounding box contains a couple of coordinates that represent the bottom left
 
 ##### __Type__: Type of matched geometry or object.
 
-##### __Attributes__: List of map data attribute.
+##### __Attributes__: List of map data attributes.
 
 ##### __Attribute__: Attribute information.
 * code: BeNomad attribute code.
@@ -220,10 +220,10 @@ The bounding box contains a couple of coordinates that represent the bottom left
 * value: The value of map data.
 
 ##### __Polyline__: Geometry of matched road segment.
-In XML output is a string contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
+In XML output is a string containing a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
  * points: number of coordinate.
 
-In JSON output is an array of coordinate of polyline.
+In JSON output is an array of coordinates of polyline.
  * Line:
   * X: longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
   * Y: latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).

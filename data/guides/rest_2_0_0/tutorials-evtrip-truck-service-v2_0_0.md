@@ -33,7 +33,7 @@ Key truck features include:
 
 In this example, we calculate a trip for an electric truck between **Amnéville (near Metz)** and **Lunéville (near Nancy)**.
 
-The `vehicle.key` must be a vehicle of the catalogue (`/bgis/service/vehicle/1.1/findvehicles`). On production, the vehicles whose `transportType` is `TRUCK` are two Ford e-Transit vans; this example uses the `e-Transit E425 - L2H2`, and its `feature` block sets the weight and the load of this trip. A key the catalogue does not hold answers `400 INTERNAL_ERROR "EV brands not allowed!"`, which does not say that the vehicle was not found.
+The `vehicle.key` must be a vehicle of the catalogue (`/bgis/service/vehicle/1.1/findvehicles`). On production, the vehicles whose `transportType` is `TRUCK` are two Ford e-Transit vans; this example uses the `e-Transit E425 - L2H2`, and its `feature` block sets the weight and the load of this trip. A key the catalogue does not hold returns `403 ACCESS_DENIED "Access denied."`, which does not say that the vehicle was not found.
 
 ### 🔧 Request
 

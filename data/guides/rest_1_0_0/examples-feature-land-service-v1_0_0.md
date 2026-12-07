@@ -1,14 +1,14 @@
 ## Feature of land
-Can used to get any information of map data item.
-The research can made by geographical are (circle, bounding box, etc.) and filters.
-The result is an attributes list for each geographical items.
+Can be used to get any information of map data item.
+The research can be made by geographical area (circle, bounding box, etc.) and filters.
+The result is an attributes list for each geographical item.
 
 ## Sample
-For more details see the documentation API of [Feature of land](index.html##subpage-rest_1_0_0-feature-service.md).
+For more details see the API documentation of [Feature of land](index.html##subpage-rest_1_0_0-feature-service.md).
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
-    <div class="panel-heading">Please enter valid coordinate: Latitude and longitude.</div>
+    <div class="panel-heading">Please enter valid coordinates: latitude and longitude.</div>
       <div class="panel-body">
         <div class="row">
           <div class="col-md-6">
@@ -56,12 +56,12 @@ For more details see the documentation API of [Feature of land](index.html##subp
             &emsp; <input type="checkbox" class="control-form" id="filterbyradius" value="FILTERBY_RADIUS"> Filter By Radius</input>
             &emsp; <input type="checkbox" class="control-form" id="rawdata" value="RAWDATA"> Raw data</input>
             &emsp; <input type="checkbox" class="control-form" id="visiblefilter" value="VISIBLE_FILTER"> Visible Filter</input>
-            &emsp; <input type="checkbox" class="control-form" id="trafficpredective" value="TRAFFIC_PREDICTIVE"> Traffic Predective</input>
+            &emsp; <input type="checkbox" class="control-form" id="trafficpredective" value="TRAFFIC_PREDICTIVE"> Traffic Predictive</input>
             &emsp; <input type="checkbox" class="control-form" id="traffichistorical" value="TRAFFIC_HISTORICAL" placeholder="(Beta version)"> Traffic Historical</input>
             &emsp; <input type="checkbox" class="control-form" id="othersearch" value="OTHER_SEARCH"> Other Search</input>
             &emsp; <input type="checkbox" class="control-form" id="traffic" value="TRAFFIC"> Traffic</input>
             &emsp; <input type="checkbox" class="control-form" id="svsallclass" value="SVS_ALL_CLASS"> All Class (only SVS output)</input>
-            &emsp; <input type="checkbox" class="control-form" id="svsallattribute" value="SVS_ALL_ATTRIBUTE"> All Attribute (only SVS output)</input>
+            &emsp; <input type="checkbox" class="control-form" id="svsallattribute" value="SVS_ALL_ATTRIBUTE"> All Attributes (only SVS output)</input>
           </div>
         </div>
         <div class="row form-group">

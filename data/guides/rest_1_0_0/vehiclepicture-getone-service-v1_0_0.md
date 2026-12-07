@@ -22,5 +22,5 @@ Optional parameters:
 
 ## Response
 
-The response is the image itself. The image type is specified as the `content-type` header in the HTTP response.
+The response is the image itself. The image type is specified in the `content-type` header in the HTTP response.
 

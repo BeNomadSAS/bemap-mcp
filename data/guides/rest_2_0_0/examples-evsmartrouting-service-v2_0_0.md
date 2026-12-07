@@ -1,5 +1,5 @@
 # EV Smart Routing
-Performs a route calculation dedicated to electrical vehicles optimizing overall driving and charging time. If necessary, the resulting route includes charging stations where recharging is required.
+Performs a route calculation dedicated to electric vehicles optimizing overall driving and charging time. If necessary, the resulting route includes charging stations where recharging is required.
 Finally, the result includes all related information of these charging stations.
 
 ## Sample
@@ -503,7 +503,7 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
     <h3><span id="drivingHeaderLabel">Driving style</span></h3>
     <div class="listContainer">
       <p>
-        <input type="checkbox" id="allowMaxSpdReco" title="Allow to calculate the maximum speeds to reach destination or step-point"> Allow to calculate the maximum speeds to reach destination or step-point.
+        <input type="checkbox" id="allowMaxSpdReco" title="Calculate the maximum speeds to reach the destination or step-point"> Calculate the maximum speeds to reach the destination or step-point.
       </p>
       <p>
         Driving mode: <span id="drivingModeIcon" class="fas fa-leaf"></span>
@@ -567,7 +567,7 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
         <div id="startUTurnThresholdSection">
           <p>
             <span class="fas fa-arrows-alt-v"></span> Start UTurn threshold:
-            <input type="number" id="startUTurnThreshold" min="0" value="3000" title="Specifies the start UTurn threshold. This value determines, at start point or any via point for which a use start angle / avoid UTurn property is set, the threshold (in 1/10th seconds / meters / Wh in resp. FASTEST / SHORTEST / ECO mode) above which the property may be ignored (default = 3000). For instance, in SHORTEST mode, if the route from start to stop leaving start point in the desired direction is more than startUTurnThreshold meters longer than the route from start to stop leaving start point in the opposite direction, leave the start point in the opposite direction." class="form-control" />
+            <input type="number" id="startUTurnThreshold" min="0" value="3000" title="Specifies the start UTurn threshold. This value determines, at the start point or any via point for which a use start angle / avoid UTurn property is set, the threshold (in 1/10th seconds / meters / Wh in resp. FASTEST / SHORTEST / ECO mode) above which the property may be ignored (default = 3000). For instance, in SHORTEST mode, if the route from start to stop leaving start point in the desired direction is more than startUTurnThreshold meters longer than the route from start to stop leaving start point in the opposite direction, leave the start point in the opposite direction." class="form-control" />
           </p>
         </div>
       </p>

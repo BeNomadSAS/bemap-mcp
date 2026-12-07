@@ -16,7 +16,6 @@ __DEPRECATED API__: please use the [Get brands API of Vehicle Service](index.htm
 
 ### Request
 The request must be sent with the HTTP method `GET`.
-If you want to use the HTTP method `POST` add the HTTP header `Content-Type` set to `application/json`.
 
 Sample:
 URI: `/bgis/service/evsmartrouting/vehiclebrands/list/1.0`

@@ -81,7 +81,7 @@ For more details see the documentation API of [Charging Station service](index.h
           <div class="col-md-3">
             <label for="selectType" class="control-label">Mode</label></br>
             <select id="mode" class="selectpicker">
-              <option value="LOCAL">From local base (LOCAL)</option>
+              <option value="LOCAL">From local database (LOCAL)</option>
               <option value="REMOTE">From provider (REMOTE)</option>
               <option value="LOCAL_AND_REMOTE">LOCAL_AND_REMOTE</option>
               <option value="LOCAL_OR_REMOTE" selected>LOCAL_OR_REMOTE</option>

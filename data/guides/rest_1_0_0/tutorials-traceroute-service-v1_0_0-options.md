@@ -17,7 +17,7 @@ You want to retrieve an **energy consumption estimate** for the route, based on 
 
 When this option is set, the API returns an `energyConsumption` field in the response (`routingRoutes[].energyConsumption`), representing the **estimated energy usage** in kilowatt-hours (kWh) across the entire route: one total per route.
 This helps assess whether a full trip is feasible with the current battery or if charging stops are needed.
-For per-segment data, use `EVENT` with `EVT_ENERGY_CONSUMPTION_SAMPLE` instead: the route's `events` then carry an energy sample for each second of travel (`distFromStart`, `speed`, `cumulativeConsumption` in Wh, …).
+For detailed data along the route, use `EVENT` with `EVT_ENERGY_CONSUMPTION_SAMPLE` instead: the route's `events` then carry an energy sample for each second of travel (`distFromStart`, `speed`, `cumulativeConsumption` in Wh, …).
 
 > ⚠️ This option **requires** a `routingEnergyVehicleFeature` block in your `routingVehicleProfile`. If it's missing, the request fails: `400` EnergyVehicleFeatureIsRequiredException, *"Energy vehicle feature (evf) is required!"* — `evf` is `routingVehicleProfile.routingEnergyVehicleFeature`.
 
@@ -834,7 +834,7 @@ Add both `WAYPOINTS` and `NO_MINIMAL_WAYPOINTS` to the options array in your Tra
   ]
 }
 ```
-> ✅ Returns every waypoint of the trace in the `waypoints` array, instead of reducing to a minimal list.
+> ✅ Returns every waypoint of the trace in the `waypoints` array, instead of reducing it to a minimal list.
 ---
 <a name="traceroute_offroads_tutorial"></a>
 ## 🛤 OFFROADS – Return off-road polylines in waypoints
@@ -1097,7 +1097,7 @@ Add both `WAYPOINTS` and `OFFROADS` to the `options` array in your TraceRoute re
 ## 🧪 OFFROADS_RAWDATA – Include raw map attributes for off-road segments
 ✅ **Use case**
 
-You want **detailed map information** about the **off-road segments** (e.g. which road type it snapped to, surface type, etc.).
+You want **detailed map information** about the **off-road segments** (e.g. which road type they snapped to, surface type, etc.).
 This is particularly useful for **debugging**, **analysis**, or building advanced visualizations.
 
 💡 **What it does**
@@ -1902,7 +1902,7 @@ You want to retrieve the postal address (street name, number, city, zip code, et
 
 💡 **What it does**
 
-When this option is enabled, the API performs a reverse geocoding on each matched coordinate and returns detailed postal address information. This is useful for displaying contextual data like start and end addresses or logging route steps.
+When this option is enabled, the API performs reverse geocoding on each matched coordinate and returns detailed postal address information. This is useful for displaying contextual data like start and end addresses or logging route steps.
 
 🔧 **How to enable**
 

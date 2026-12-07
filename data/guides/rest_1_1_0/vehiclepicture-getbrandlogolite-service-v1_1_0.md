@@ -2,9 +2,9 @@
 
 
 
-## Get all
+## Get brand logo (lite)
 
-Returns the logo picture of brand in picture file format.
+Returns the logo picture of the brand in picture file format.
 
 HTTP method `GET`.
 URI: `/bgis/service/vehicle/1.1/getbrandlogolite`
@@ -19,4 +19,4 @@ Mandatory parameters:
 
 ## Response
 
-The logo image of brand in picture file format.
+The logo image of the brand in picture file format.

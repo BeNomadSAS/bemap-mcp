@@ -462,7 +462,7 @@ Add `alternative: 1` (or another non-zero index) to the condition block of your 
   "alternative": 1
 },
 ```
-> ⚠️ Send `alternative` as a number. The specification shows it as a base64 string (`format: byte`), but BeMap reads a number: `1` and `"1"` answer `200`, while `"AQ=="` answers `400 INVALID_ARGUMENT` *"Invalid request"*, which names no field (measured on production, 29 September 2026).
+> ⚠️ Send `alternative` as a number. The specification shows it as a base64 string (`format: byte`), but BeMap reads a number: `1` and `"1"` return `200`, while `"AQ=="` returns `400 INVALID_ARGUMENT` *"Invalid request"*, which names no field (measured on production, 29 September 2026).
 
 📦 **Example**
 ```
@@ -1115,7 +1115,7 @@ Set the boolean field in the `condition` block:
 ## 🌍 CO2emissions – Include CO₂ emissions in the journey
 ✅ **Use case**
 
-You want to **evaluate the environmental benefit** of your trip by computing **CO₂ emissions saved** compared to a thermal (ICE) vehicle.
+You want to **evaluate the environmental benefit** of your trip by computing **CO₂ emissions saved** compared to an internal combustion engine (ICE) vehicle.
 This is especially useful for:
 
 - Eco-conscious routing
@@ -1411,7 +1411,7 @@ Measured on production (29 September 2026), the example trip with `[32]` alone c
               },
               ...
             ],
-            "chargingStations": [
+            "stations": [
               {
                 ...
                 "bookable": false,
@@ -1814,11 +1814,11 @@ To use custom values:
 }
 ```
 🧩 **Custom fields (used with `mode: CUSTOM`)**
-- `limitMaxSpeed`	:	Max speed in km/h. Null uses vehicle's DB. Use with `allowOverVehSpdLim`.
-- `allowOverVehSpdLim` : Allows exceeding the maximum speed stored in the vehicle database.
-- `maxAcc` : Average acceleration (m/s²), > 0. Example: 1.25
-- `maxDec` : Average deceleration (m/s²), < 0. Example: -1.25
-- `sps`	:	Road-type speed adjustment list (`SpeedPonderationFront`).
+- `limitMaxSpeed`: Max speed in km/h. Null uses vehicle's DB. Use with `allowOverVehSpdLim`.
+- `allowOverVehSpdLim`: Allows exceeding the maximum speed stored in the vehicle database.
+- `maxAcc`: Average acceleration (m/s²), > 0. Example: 1.25
+- `maxDec`: Average deceleration (m/s²), < 0. Example: -1.25
+- `sps`: Road-type speed adjustment list (`SpeedPonderationFront`).
 
 📦 **Example – ECO Mode**
 ```
@@ -1947,7 +1947,7 @@ To use custom values:
               },
               ...
             ],
-            "chargingStations": [
+            "stations": [
               {
                 ...
                 "bookable": false,
@@ -2133,7 +2133,7 @@ Add the `encodedGeometry` field in your `condition` block and set it to `true`:
               },
               ...
             ],
-            "chargingStations": [
+            "stations": [
               {
                 ...
                 "bookable": false,
@@ -3998,7 +3998,7 @@ Determines **how many instructions** the route sheet returns. The wording of an 
 
 🔧 **Available values**
 
-- `LOW` – The fewest instructions. A request without `routesheetVerboseLevel` answers like `LOW`.
+- `LOW` – The fewest instructions. A request without `routesheetVerboseLevel` behaves like `LOW`.
 
 - `MEDIUM` – More instructions.
 

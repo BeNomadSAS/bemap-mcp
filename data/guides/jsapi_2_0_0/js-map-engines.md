@@ -39,7 +39,7 @@ $(document).ready(function() {
 <li><code>bemap.LeafletMap</code> — lightest, raster/WMS, huge plugin ecosystem. Leaflet 1.9.</li>
 <li><code>bemap.OlMap</code> — richest 2D feature set, projections, precise vector handling. OpenLayers 10.</li>
 <li><code>bemap.MapLibreMap</code> — vector tiles, 3D, globe, GPU rendering. MapLibre GL 5. <span data-right="ROLE_MAPPING and ROLE_MAPPING_MPTILES"><strong>The only engine that supports BeNomad Tiles.</strong></span></li>
-<li>The shared surface is <code>bemap.Map</code>: <strong>113 methods</strong>. Leaflet implements 73, OpenLayers 91, MapLibre all of them plus extras.</li>
+<li>The shared surface is <code>bemap.Map</code>: <strong>113 methods</strong>. Leaflet implements 74, OpenLayers 91, MapLibre all of them plus extras.</li>
 <li><strong>34 methods are MapLibre-only.</strong> None of them throw on the other engines: 25 warn once, the remaining 9 fail <em>silently</em>.</li>
 <li>Swapping engines is a one-line change: the constructor. Everything else is portable, within the limits below.</li>
 </ul>
@@ -174,7 +174,7 @@ cross-engine.
 
 ### Engine-specific extras
 
-Present on one or two engines and absent from the shared `bemap.Map` surface.
+Methods outside the shared `bemap.Map` surface. The table says which engines have them.
 
 | Method | Engines |
 | --- | --- |

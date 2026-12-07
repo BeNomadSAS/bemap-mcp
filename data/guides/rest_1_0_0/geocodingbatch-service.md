@@ -35,7 +35,7 @@ POST data:
     ],
     "searchType": "FUZZY",
     "language": "fr",
-    "maximumResult": 1
+    "maximumResults": 1
 }
 ```
 

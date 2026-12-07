@@ -31,7 +31,7 @@ $(document).ready(function() {
 
 ### 1. Load the library
 
-Self-host the files (from the [GitHub](https://github.com/BeNomadSAS/bemap-js-api) or a cloned repo):
+Self-host the files (from [GitHub](https://github.com/BeNomadSAS/bemap-js-api) or a cloned repo):
 
 ```html
 <link rel="stylesheet" href="dist/leaflet.css">
@@ -127,6 +127,6 @@ See [Error handling](index.html#subpage-jsapi_2_0_0-error-handling.md) for the f
 
 ## Next steps
 
-- Get the library — from **[GitHub](https://github.com/BeNomadSAS/bemap-js-api)** (clone or *Download ZIP*, or browse the `examples/` and API reference online) or as a **[GitHub](https://github.com/BeNomadSAS/bemap-js-api)** — then open `examples/index.html`: the demo dashboard lets you switch engines, switch geoservers, copy code, and try every service.
+- Get the library — from **[GitHub](https://github.com/BeNomadSAS/bemap-js-api)** (clone or *Download ZIP*, or browse the `examples/` and API reference online) — then open `examples/index.html`: the demo dashboard lets you switch engines, switch geoservers, copy code, and try every service.
 - Pick a service and read its reference: [Routing](index.html#subpage-jsapi_2_0_0-js-routing-v2.md), [Geocoder](index.html#subpage-jsapi_2_0_0-js-geocoding.md), [EV Smart Routing](index.html#subpage-jsapi_2_0_0-js-ev-smart-routing.md), …
 - Coming from v1? Read [Migration from v1](index.html#subpage-jsapi_2_0_0-migration-from-v1.md).

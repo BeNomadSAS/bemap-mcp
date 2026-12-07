@@ -1468,3 +1468,27 @@ JSON Sample:
 
 
 All coordinates are defined by longitude and latitude, see the [coordinate system](index.html#page-glossary-coordinate_system.md) glossary for more details.
+
+
+
+## Current weather and forecast services
+Two shortcuts of the weather service return only one part of the weather. They take the same request as the weather service, and ignore its `current` and `forecast` fields:
+
+- `/bgis/service/weather/1.0/current` returns the current weather only (as `current` set to `true` and `forecast` set to `false`);
+- `/bgis/service/weather/1.0/forecast` returns the forecast only (as `current` set to `false` and `forecast` set to `true`).
+
+The requests must be sent with the HTTP method `POST` and the HTTP header `Content-Type` set to `application/json`. They require the `ROLE_WEATHER` right.
+
+POST data sample for `/bgis/service/weather/1.0/forecast`:
+```
+{"bemap":{"language":"javascript"}}
+{
+    "provider": "owm",
+    "coord": {
+        "lon": 2.3412,
+        "lat": 48.85693
+    }
+}
+```
+
+The response has the same structure as the response of the weather service (`WeatherResponse`).

@@ -211,7 +211,7 @@ The `findVehicle` method in the `VehicleServer` class retrieves the vehicle info
 - `name`: The name of the model for which to retrieve the AC charging information.
 - `batteryCapacity`: The battery capacity of the model for which to retrieve the AC charging information.
 - `dc`: The DC charging information of the model for which to retrieve the AC charging information.
-- `ac`: The AC charging information of the model for which to retrieve the AC charging information.
+- `ac`: AC charging information of the model.
 
 #### Returns
 

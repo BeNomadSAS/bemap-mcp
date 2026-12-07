@@ -32,13 +32,13 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 * __route__:
   * extent: `bemap.BoundingBox` object
-  * events: if `EVENT` option is called. Find the details of fields events on the [dedicated page](index.html#subpage-rest_0_9_0-routing-bnd-response.md).
+  * events: if the `EVENT` option is set. Find the details of fields events on the [dedicated page](index.html#subpage-rest_0_9_0-routing-bnd-response.md).
   * length: length of route in meters.
   * duration: duration of travel in seconds.
   * averageSpeed: average speed in km/h.
   * polyline: if `POLYLINE` option is called.
 
-##### __markerMapObject__: List of markers `bemap.Marker` only when `showOnMapMarkers` or `createMarker` called.
+##### __markerMapObject__: List of markers `bemap.Marker` only when `showOnMapMarkers` or `createMarker` is called.
 
 ##### __stopPoints__: List of `stopPoints`.
 * used: if the coordinate is used in the routing calculation or not. Available values are `true` and `false`.
@@ -54,9 +54,9 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 * hourMinute: estimated time from departure time
 * dateString: estimated time of arrival
 
-##### __geometryId__: Id added to polyline with number at the end if more polyline.
+##### __geometryId__: Id added to polyline with number at the end if there are more polylines.
 
-##### __destinations__: List of ``bemap.Coordinate`` are used by the routing calculation to found the route(s)..
+##### __destinations__: List of ``bemap.Coordinate`` used by the routing calculation to find the route(s).
 
 ##### __criterias__: List of ``criterias`` used in request.
 
@@ -64,11 +64,11 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 
 ##### __isoChroneLimit__: The limit of the isochrone.
 
-##### __language__: Define the language that was be used to perform the address lookup.
+##### __language__: Define the language that was used to perform the address lookup.
 
 ##### __maxAlter__: Define number of alternative routes that was used.
 
-##### __options__: Define options that was used.
+##### __options__: Define options that were used.
 
 ##### __speed__: speed in meters per second..
 

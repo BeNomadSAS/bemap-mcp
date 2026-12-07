@@ -40,11 +40,11 @@ This parameter is comma-separated list, see below the details of parameter forma
 9. ignorePoint: Unused.
 10. ignoreTrafficDirections: Unused.
 11. ignoreRoadBlocks: Unused.
-12. ignoreRestrictions Unused.
+12. ignoreRestrictions: Unused.
 13. avoidUTurn: Unused.
 14. useStartAngle: Unused.
 15. useStopRoadSide: Unused.
-16. mandatory: (optional) If mandatory is set to true, the coordinate will be kept in the way-points response array. Available values are `true` or `false`. `false` by default.
+16. mandatory: (optional) If mandatory is set to true, the coordinate is kept in the way-points response array. Available values are `true` or `false`. `false` by default.
 17-n. customData: Custom data can be repeated and contains a key and value separated by `:`. URL format `[key]:[value],[key]:[value],[key]:[value]`. URL example `a_key:the_value_of_a,b_key:the_value_of_b,c_key:the_value_of_c`.
 
 Format:
@@ -60,14 +60,14 @@ Format:
 
 ##### __corridorRadius__: Builds a corridor along this route with the given radius and the default scale resolution 100000. Corridor's radius in meters (Corridor's width = 2*corridorRadius). 
 
-##### <s> __*criterias*__ </s>: (Deprecated) The criteria parameter don't have any effect on trace-route results.
+##### <s> __*criterias*__ </s>: (Deprecated) The criteria parameter doesn't have any effect on trace-route results.
 
 ##### __departureTime__: This parameter is an EPOCH time stamp in milliseconds (UTC) or a string in ISO local date-time format like '2011-12-03T10:15:30', '2011-12-03T10:15:30+01:00' or '2011-12-03T10:15:30+01:00[Europe/Paris]'. It is used to define the date and time of routing departure. (For traffic patterns support, this parameter has no effect if the loaded SVS map data does not contain either the HERE Traffic Patterns or TomTom Speed Profiles databases).
 * Possible exception is `NotValidDepartureTimeParameterException`.
 
-##### __adjustEta__: Defines if the ETAs match with time stamps defined in destinations.
+##### __adjustEta__: Defines if the ETAs match the time stamps defined in destinations.
 
-##### <s> __*euroEmiClass*__ </s>: (Deprecated) Define the Euro class used by the Eco-tax feature. Replaced by vehicle's emission type of vf parameter.
+##### <s> __*euroEmiClass*__ </s>: (Deprecated) Define the Euro class used by the Eco-tax feature. Replaced by the vehicle's emission type in the vf parameter.
 
 ##### __evCnnType__: Connector (plug) type of electrical vehicle, used to process the energy consumption estimation.
 
@@ -87,12 +87,12 @@ This parameter is comma-separated list, see below the details of parameter forma
 12. maxChargePowerAc1: Maximum charge power AC single phase authorized by the vehicle (in kW).
 13. maxChargePowerAc3: Maximum charge power AC three phases authorized by the vehicle (in kW).
 14. maxChargePowerDc: Maximum charge power DC authorized by the vehicle (in kW).
-15. regenerativeBraking: Defines if the vehicle supports regenerative braking. By default is set to `true`.
+15. regenerativeBraking: Defines if the vehicle supports regenerative braking. By default, it is set to `true`.
 * URL format `&evf=scx,crr,engineEfficiency,batCapacity,dryWeight,payload,auxConsumption,maxAccel,maxDecel,extTemp,energyLoad,maxChargePowerAc1,maxChargePowerAc3,maxChargePowerDc,regenerativeBraking`.
 * URL example `&evf=0.75,0.012,0.693,22,1468,100,300,2.1,-2,15,12,23`.
 * Possible exception is `NotValidEnergyVehicleFeatureParameterException`.
 
-##### __evRange__: Energy vehicle range. Define the pre-calculated electric vehicle autonomy in meters.
+##### __evRange__: Energy vehicle range: pre-calculated electric vehicle autonomy, in meters.
 Comma-separated list of one or more options.
 * URL example `&evRange=50000,100000`.
 * Possible exception is `NotValidEnergyVehicleFeatureParameterException`.
@@ -103,7 +103,7 @@ This parameters can be repeated.
 * Possible exception is `NotValidFenceParameterException`.
 
 Main fields: `fence=id,type`.
-* id: your fence id. if negate value the server set it with an auto-incrementing number.
+* id: your fence id. If the value is negative, the server sets it to an auto-incrementing number.
 * type: define the type of geometric shape of fence, like CIRCLE or POLYGON.
 
 Geometric fields for CIRCLE type: `fence=id,type,longitude,latitude,radius`.
@@ -130,17 +130,17 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
 * Available values:
  * `USED_DESTINATIONS_OFF`: Disable used destinations list.
  * `ROUTESHEET`: Return the route sheet.
- * `ROUTESHEET_VERBOSE_LOW`: Low level of verbose for the route sheet (default).
+ * `ROUTESHEET_VERBOSE_LOW`: Low level of verbosity for the route sheet (default).
  * `ROUTESHEET_VERBOSE_MEDIUM`: Medium level of verbose for the route sheet.
  * `ROUTESHEET_VERBOSE_HIGH`: High level of verbose for the route sheet.
  * `FENCE_SHAPE`: Enable tests between the route found and geometric fences. Return the shape of the fence used to perform the test.
- * `POLYLINE`: Return the polyline (geometry) of itinerary.
+ * `POLYLINE`: Return the polyline (geometry) of the itinerary.
  * `DETAILED_POLYLINE`: Return the polyline (geometry) of itinerary with more information for each sub-segment.
- * `POLYLINE_INDEX`: Enable the index calculation of used destination on the polyline.
+ * `POLYLINE_INDEX`: Enable the index calculation of used destinations on the polyline.
  * `OPENLR`: Return the geometry of route as an encoded OpenLR base64 string.
  * `SEGMENTIDS`: Return the list of segment IDs of the itinerary.
  * `ROAD_SEGMENTS`: Return the list of road segments of itinerary.
- * `JUNCTION_NODES`: Return the junction notes of itinerary.
+ * `JUNCTION_NODES`: Return the junction nodes of itinerary.
  * `OFFROADS`: Return the off-road polylines of itinerary.
  * `OFFROADS_RAWDATA`: Returns the native values of the map database (like SVS attributes) of the Off-road section.
  * `NO_MINIMAL_WAYPOINTS`: Disable the minimal way-points algorithm.
@@ -149,11 +149,11 @@ Geometric fields for POLYGON type: `fence=id,type,longitude,latitude,longitude,l
  * `ENERGY_CONSUMPTION`: Enable energy consumption estimation. The Energy vehicle feature (evf) is mandatory.
  * <s>`TOLL_COST`</s>: (Deprecated) Enable the toll cost calculation. The Vehicle feature, `vf` parameter is mandatory. Replaced by `EVT_TOLL_COST` option.
  * <s>`TAX_COST`</s>: (Deprecated) Enable the tax cost calculation. The Vehicle feature, `vf` parameter is mandatory. Replaced by `EVT_TAX_COST` option.
- * <s>`ECO_TAX`</s>: (Deprecated) Enable the eco-tax calculation. The Vehicle feature, `vf` parameter and Euro emission class are mandatory. You can used the additional `departureTime` parameter. Replaced by `EVT_TAX_COST` option.
+ * <s>`ECO_TAX`</s>: (Deprecated) Enable the eco-tax calculation. The Vehicle feature, `vf` parameter and Euro emission class are mandatory. You can use the additional `departureTime` parameter. Replaced by `EVT_TAX_COST` option.
  * `REVGEO_POSTAL_ADDRESS`: Return the postal address of matched input coordinates.
  * <s> `ALGO_EXP0` </s>: (Deprecated) Old algorithm.
- * <s> `ALGO_EXP1` </s>: (Deprecated) Current algorithm. Enable by default.
- * `EVENT`: Enable structure of events on road. See EVT other values.
+ * <s> `ALGO_EXP1` </s>: (Deprecated) Current algorithm. Enabled by default.
+ * `EVENT`: Enable structure of events on road. See other EVT values.
  * `EVT_DUPLICATE_FILTER`: Enable filter on repeated values.
  * `EVT_ROAD_FEATURE`: Add road feature information.
  * `EVT_PROHIBITED_DRIVING`: Add the prohibited driving information like againstTrafficDir, prohibitedTurn and prohibitedBlockedPassage.
@@ -210,7 +210,7 @@ Available values of routingRoadAttribute:
 * `TUNNEL`: Roads in tunnels.
 * `BRIDGE`: Roads on bridges.
 * `TAX`: Roads subject to a government tax (like the German Maut).
-* `CARPOOL`: Roads reserved to carpooling.
+* `CARPOOL`: Roads reserved for carpooling.
 
 Available values of routingPonderationType:
 * `ALL`: Speed ponderations apply to route calculation and to route ETA.
@@ -221,12 +221,12 @@ Format:
 * URL format `&pr=[factor],[routingRoadAttribute],[routingPonderationType]`.
 * URL example `&pr=0.1,TOLL_ROAD,CAL`.
  
-##### __rb__: List of road blocks. Specifies a location the route must not go through. As many road blocks as desired can be set. A ponderation can be set to define that location is not blocked but average speed is slow down on that location. For instance, a ponderation of 0.4 means that average speed is 40% of the usual average speed.
+##### __rb__: List of road blocks. Specifies a location the route must not go through. As many road blocks as desired can be set. A ponderation can be set to define that location is not blocked but average speed is slowed down on that location. For instance, a ponderation of 0.4 means that average speed is 40% of the usual average speed.
 This parameter can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
 1. longitude: longitude in degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
 2. latitude: latitude in degrees ([WGS84](index.html#page-glossary-coordinate_system.md)).
-3. ponderation: The average speed ponderation in [0-255] of this location (0 will close the
+3. ponderation: Average speed weighting at this location, from 0 to 1 (0 closes the road).
 4. uniDirectional: If true, this road block will only apply in direction defined by a heading (optional).
 5. heading: Heading in degrees (optional).
 6. ponderationType: Defines if ponderation should be used for route calculation and/or for route time estimation (ETA) (default = ALL).
@@ -241,10 +241,10 @@ Format:
 * URL example `&rb=7.41537,43.73169,0,true,320,ALL`.
 
 ##### __sp__: Defines a new speed ponderation factor for the specified road network level.
-Note: since road attributes are non exclusive, ponderations are cumulated. They are also cumulated with ponderations defined on road levels and types.
+Note: since road attributes are non-exclusive, ponderations are cumulated. They are also cumulated with ponderations defined on road levels and types.
 This parameter can be repeated.
 This parameter is comma-separated list, see below the details of parameter format in order of fields value:
-1. factor: Specifies a new ponderation factor for speeds, by default is `1`. A value below `1` reduces the speed, e.g. `0.8`. A value above `1` increases the speed, e.g. `1.3`.
+1. factor: Specifies a new ponderation factor for speeds, by default `1`. A value below `1` reduces the speed, e.g. `0.8`. A value above `1` increases the speed, e.g. `1.3`.
 2. level: Road network level (`0`: all 4 levels, `1`: main level, `2`: secondary level, `3`: third level, `4`: fourth level).
 3. routingRoadType: Define the road type.
 4. routingPonderationType: Define the ponderation type.
@@ -306,7 +306,7 @@ This parameter is comma-separated list, see below the details of parameter forma
 1. height: height of vehicle in centimeters.
 2. width: width of vehicle in centimeters.
 3. length: length of vehicle in centimeters.
-4. weight: weight of vehicle in tenths of metric tons, e.i: 3.5t = `35`.
+4. weight: weight of vehicle in tenths of metric tons, i.e.: 3.5t = `35`.
 5. axleWeight: axle weight in tenths of metric tons, e.i: 1.2t = `12`.
 6. hazardousMaterials: (optional) hazardous materials carried by the vehicle. See the available values below.
 7. tollTransportCategory: (optional) vehicle category of toll. See the available values below.
@@ -325,8 +325,8 @@ This parameter is comma-separated list, see below the details of parameter forma
 20. vehWeight: (optional) defines vehicle's weight in tenths of tons (use field weight to define total weight : vehicle + trailer).
 21. emissionClass: (optional) The vehicle's emission type. See the available values below. See more on [Wikipedia European emission standards](http://en.wikipedia.org/wiki/European_emission_standards).
 22. nbTrailer: (optional) vehicle's number of trailers (`-1`: not defined, `0`: no trailer).
-23. adrTunnelCategory: (optional) ADR tunnel category defines all supported ADR (European Agreement concerning the International Carriage of Dangerous Goods by Road) tunnel categories. 
-24. onlyPhysical: (optional) Defines if vehicle's weight (weight, weight per axle and trailers) and hazardous materials (hazardous materials and ADR) should be ignored except on bridges (weight) and in tunnels (hazardous materials). By default is set to false.
+23. adrTunnelCategory: (optional) ADR tunnel category of the vehicle, among the supported ADR (European Agreement concerning the International Carriage of Dangerous Goods by Road) tunnel categories. 
+24. onlyPhysical: (optional) Defines if vehicle's weight (weight, weight per axle and trailers) and hazardous materials (hazardous materials and ADR) should be ignored except on bridges (weight) and in tunnels (hazardous materials). By default, it is set to false.
 See the available values below.
 
 Available values of hazardousMaterials:
@@ -392,7 +392,7 @@ Available values of adrTunnelCategory:
 Format:
 * URL format `&vf=height,width,length,weight,axleWeight,hazardousMaterials,tollTransportCategory,caravan,hybrid,disEquipped,pollMin,hov,cial,nbVehAxles,nbTrailAxles,nbTires,nbPassengers,vehHeight,trailHeight,vehWeight,emissionClass,nbTrailer,adrTunnelCategory`.
 * URL example `&vf=380,240,1875,35,10,NONE`.
-* URL complex example `&vf=334,249,660,38,19,NONE,TRUCK,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,2,0,0,0,0,0,0,EURO3,1,NONE`.
+* Complex URL example `&vf=334,249,660,38,19,NONE,TRUCK,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,UNDEFINED,2,0,0,0,0,0,0,EURO3,1,NONE`.
 * Possible exception is `NotValidVehicleProfileParameterException`.
 
 ##### __xslt__: Add xml-stylesheet element in the header of generated XML. e.g. `<?xml-stylesheet type="text/xsl" href="/bgis/html/clt-api/xslt/en/routing.xsl"?>`.
@@ -402,7 +402,7 @@ Format:
 ### Response
 
 #### Details of fields
-Please, find the details of fields response on the [dedicated page](index.html#subpage-rest_0_9_0-routing-bnd-response.md).
+Please find the details of the response fields on the [dedicated page](index.html#subpage-rest_0_9_0-routing-bnd-response.md).
 
 
 #### Response samples

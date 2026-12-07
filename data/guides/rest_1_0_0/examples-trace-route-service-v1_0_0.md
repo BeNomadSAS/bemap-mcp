@@ -1,12 +1,12 @@
 # Trace Route service
-Performs a road-matching of GPS coordinates and routing process for a specified type of vehicle. Road-matching consists of correcting uncertainties related to GPS measurements by repositioning a vehicle on the most accurate segment of neighboring roads. This service assumes that the input positions form a chronological sequence of positions of a single vehicle driving on the road network.
+Performs road-matching of GPS coordinates and a routing process for a specified type of vehicle. Road-matching consists of correcting uncertainties related to GPS measurements by repositioning a vehicle on the most accurate segment of neighboring roads. This service assumes that the input positions form a chronological sequence of positions of a single vehicle driving on the road network.
 
 ## Sample
-For more details see the documentation API of [Trace Route](index.html#subpage-rest_1_0_0-traceroute-service.md).
+For more details see the API documentation of [Trace Route](index.html#subpage-rest_1_0_0-traceroute-service.md).
 
 <form class="form-horizontal" role="form">
   <div class="panel panel-default">
-    <div class="panel-heading">Click on the map move it</div>
+    <div class="panel-heading">Click on the map to move it</div>
       <div class="panel-body">
         <div class="row">
           <div class="col-md-6">
@@ -16,9 +16,9 @@ For more details see the documentation API of [Trace Route](index.html#subpage-r
 ```
   </div>
           <div class="col-md-6">
-            <h3>Below the GPS coordinates</h3>
+            <h3>Below are the GPS coordinates</h3>
             <p>
-              Thoses lines are analysed by the trace-route service to get the route information.
+              Those lines are analysed by the trace-route service to get the route information.
             </p>
             <div class="row form-group">
               <div class="col-md-4">
@@ -65,4 +65,4 @@ __Response__
 <pre id="responseSimpleView"></pre>
 
 
-See the [authentication page](index.html#page-authentication.md) for the login, password process.
+See the [authentication page](index.html#page-authentication.md) for the login/password process.

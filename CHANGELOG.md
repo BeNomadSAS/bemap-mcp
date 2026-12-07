@@ -3,7 +3,7 @@
 Notable changes to `@benomad/bemap-mcp`, in the
 [Keep a Changelog](https://keepachangelog.com/) format.
 
-## [0.0.1] — not yet released
+## [0.0.2] — not yet released
 
 First version, built from BeMap's own OpenAPI specification.
 

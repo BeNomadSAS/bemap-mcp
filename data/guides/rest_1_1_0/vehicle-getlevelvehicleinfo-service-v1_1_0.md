@@ -15,8 +15,8 @@ For the `POST` method, the request must be sent with the HTTP header `Content-Ty
 
 Please note that when requesting information for a specific level, all lower-level details must be provided in the request.
 Any higher-level information included in the request will be ignored.
-For example, to get a list of battery names, the level must be set to `BATTERY_NAME`, and parameters such as `brandId`, `name`, `variant` and `year` need to be defined.
-It is also possible to make the same request without specifying the variant and year by defining the level at `BATTERY_NAME` and only providing the `brandId` and `name`.
+For example, to get a list of battery names, the level must be set to `BATTERY_NAME`, and parameters such as `brandId`, `name`, `variant` and `year` can be defined.
+It is also possible to make the same request without specifying the variant and year by setting the level to `BATTERY_NAME` and only providing the `brandId` and `name`.
 
 
 Mandatory parameters:

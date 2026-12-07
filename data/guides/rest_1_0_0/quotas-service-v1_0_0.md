@@ -3,9 +3,9 @@
 
 ## Quotas system
 
-All Services and API can raise an error if a "hard" limit is reached.
+All Services and APIs can raise an error if a "hard" limit is reached.
 
-Example of returned message :
+Example of returned message:
 
 ```json
 {"code":"RequestsQuotasExceededException","message":"Requests quotas exceeded for usage b7177792-a6f7-43bf-b269-c9866f8fa47f 'b7177792-a6f7-43bf-b269-c9866f8fa47f' and service 'ReverseGeocoding'. Will be unlocked at the beginning of the next hour."}
@@ -13,17 +13,17 @@ Example of returned message :
 
 Fields description :
 
-- `code` : The code of error. In this case the quotas was exceeded.
+- `code` : The code of error. In this case the quota was exceeded.
   - Can be used by the application code to catch the error. 
   - Is a String type.
-- `message` : The textual message of error than explain the issue.
-  - Can be used by the developers of application to know more about the issue.
+- `message` : The textual message of error that explains the issue.
+  - Can be used by the developers of the application to know more about the issue.
   - Is a String type.
 
 
 
 ## Quotas service
-Get the current quotas limits
+Get the current quota limits
 
 
 

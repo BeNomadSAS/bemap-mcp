@@ -98,7 +98,7 @@ bemap.map.removePolyline(polyline);
 ```
 
 ##Working example:
-In this example polyline is added to layer created by us
+In this example, the polyline is added to a layer created by us
 ```
 {"bemap":{"language":"javascript"}}
 
@@ -149,4 +149,4 @@ $("#remove").click(function(){
 ```
 
 
-See the complete feature of [OpenLayers](https://leafletjs.com//).
+See the complete features of [OpenLayers](https://leafletjs.com//).

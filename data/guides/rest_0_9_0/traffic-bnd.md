@@ -23,14 +23,14 @@ Sample:
 All coordinates are defined by longitude and latitude, see the [coordinate system](index.html#page-glossary-coordinate_system.md) glossary for more details.
 
 #### __Mandatory parameters__
-The parameters `bbox` and `countryCode` can be used alternately, but the presence of one of them in the request is mandatory.
+The parameters `bbox` and `countryCode` can be used alternatively, but the presence of one of them in the request is mandatory.
 
 ##### __action__: Name of service (action), here is `traffic`.
 
 ##### __bbox__: Define a bounding box (in [WGS84](index.html#page-glossary-coordinate_system.md) format) to get the traffic information of restricted area.
 The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn.
-First couple of coordinates is composed of minimal values of longitude (X axis) and latitude (Y axis).
-Second couple of coordinates is composed of maximal values of longitude (X axis) and latitude (Y axis).
+First pair of coordinates is composed of minimal values of longitude (X axis) and latitude (Y axis).
+Second pair of coordinates is composed of maximal values of longitude (X axis) and latitude (Y axis).
 * URL Format: `&bbox=minimal X,minimal Y,maximal X,maximal Y`.
 * Example: `&bbox=1.13342,40.75561,6.51123,46.13342`.
 * Possible exceptions are `MissingBBoxParameterException` and `NotValidBBoxParameterException`.
@@ -55,13 +55,13 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
 ##### __language__: Define the language that will be used. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (case-insensitive) language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
 * Example for French: `&LANGUAGE=FR`.
 
-##### __minJamFactor__: Set the minimal value of jam factory, under this value the element will be ignored.
+##### __minJamFactor__: Set the minimal value of jam factor, under this value the element will be ignored.
 
 ##### __options__: Comma-separated list of one or more options.
 * Available values:
  * `STATS`: Enable the data outputs like jam factor, speed and other information.
  * `POLYLINE`: Enable the polyline geometry output.
- * `SYNC`: SYNC works only with binac10 format.
+ * `SYNC`: SYNC works only with the binac10 format.
  * `ALERTC`: Enable the Alert-C outputs.
  * `OPENLR`: Enable the OpenLR outputs.
  * `TRAFFIC_PREDICTIVE`: Enable the predictive traffic information.
@@ -80,12 +80,12 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
  * `EVT_ENCODED_POLYLINE`: Add encoded polyline geometry of road segments or route.
  * `EVT_LENGTH`: Enable length calculation.
  * `EVT_DURATION`: Enable duration calculation (ETA).
- * `EVT_ENERGY_CONSUMPTION`: Enable energy consumption estimation in events structure. The Energy vehicle feature, `evf` parameter is mandatory. This option can calculate the end of autonomy distance.
- * `EVT_ENERGY_CONSUMPTION_SAMPLE`: Enable energy consumption estimation with sample data in the events structure. The Energy vehicle feature, `evf` parameter is mandatory. This option can calculate the end of autonomy distance.
+ * `EVT_ENERGY_CONSUMPTION`: Enable energy consumption estimation in events structure. The Energy vehicle feature (`evf`) parameter is mandatory. This option can calculate the distance at the end of autonomy (range).
+ * `EVT_ENERGY_CONSUMPTION_SAMPLE`: Enable energy consumption estimation with sample data in the events structure. The Energy vehicle feature (`evf`) parameter is mandatory. This option can calculate the distance at the end of autonomy (range).
  * `EVT_CHARGING_STATION`: Add electrical charging station information (static data).
  * `EVT_CHARGING_STATION_DYNAMIC`: Add electrical charging station information (dynamic data).
- * `EVT_TOLL_COST`: Enable the toll cost calculation in event structure. The Vehicle feature, `vf` parameter is mandatory. This option disable the `Tolls` list of `TollCost` output structure.
- * `EVT_TAX_COST`: Enable the tax cost calculation in event structure. The Vehicle feature `vf` is mandatory. This option disable the `TaxSections` list of `TaxCost` output structure.
+ * `EVT_TOLL_COST`: Enable the toll cost calculation in event structure. The Vehicle feature, `vf` parameter is mandatory. This option disables the `Tolls` list of `TollCost` output structure.
+ * `EVT_TAX_COST`: Enable the tax cost calculation in event structure. The Vehicle feature `vf` is mandatory. This option disables the `TaxSections` list of `TaxCost` output structure.
  * `EVT_TRAFFIC`: Enable the traffic info in event structure.
  * `EVT_TRAFFIC_PREDICTIVE`: Enable the predictive traffic information in event structure.
  * `EVT_TRAFFIC_HISTORICAL`: (Beta) Enable the historical traffic information in event structure.
@@ -94,7 +94,7 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
  * `EVT_TRAFFIC_SIGNS`: Enable the traffic sign information in event structure.
 * Possible exception is `NotValidOptionsParameterException`.
 
-##### __previousUpdateTS__: (Deprecated): The previous time stamp in milliseconds of update, can be used for synchronization mode. 
+##### __previousUpdateTS__: (Deprecated): The time stamp in milliseconds of the previous update; it can be used for synchronization mode. 
 
 ##### __reverseDirection__: Available values `TRUE`, `FALSE`.
 
@@ -107,8 +107,8 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
 
 #### Details of fields
 
-Fields described below are use by the XML or JSON response format.
-For the others response format follow the links below:
+Fields described below are used by the XML or JSON response format.
+For the other response formats follow the links below:
 - [BINAC10](index.html#subpage-traffic-bnd-response-binac10.md)
 - [BINLID10](index.html#subpage-rest_0_9_0-traffic-bnd-response-binlid10.md)
 - [BNDJSON10](index.html#subpage-rest_0_9_0-traffic-bnd-response-bndjson10.md)
@@ -120,10 +120,10 @@ For the others response format follow the links below:
 * action: performed action (the name of called service).
 * version: version of protocol used.
 
-##### __Elements__: List of traffic element.
+##### __Elements__: List of traffic elements.
 * count: number of traffic element.
 
-##### __SyncMode__: For compliance with previous protocol. The field (SyncMode) will be used for next feature.
+##### __SyncMode__: For compliance with the previous protocol. The field (SyncMode) will be used for a future feature.
 * Available value is `OFF`.
 
 ##### __Info__: Information about the traffic information data.
@@ -136,16 +136,16 @@ For the others response format follow the links below:
 ##### __Element__: Traffic info element. 
 * ElementId: element ID.
 * TmcId: TMC ID.
-* ReverseDirection: represents the queuing direction of traffic in positive or negative notation. Therefore, if the direction of travel is Eastbound (`true`), the queuing direction will be Westbound (`false`). Available values are `true` or `false`.
-* PredictedSecondsInFuture: seconds in future relative to the creation time of the complete flow data the specified speed information is relevant. A value of `0` shall indicate the current speed data.
+* ReverseDirection: represents the queuing direction of traffic in positive or negative notation. For example, if the direction of travel is Eastbound (`true`), the queuing direction is Westbound (`false`). Available values are `true` or `false`.
+* PredictedSecondsInFuture: seconds in future relative to the creation time of the complete flow data at which the specified speed information is relevant. A value of `0` shall indicate the current speed data.
 
-##### __JamFactor__: Percent of traffic jam. The number between `0.0` and `100.0` indicating the expected quality of travel. When there is a road closure, the Jam Factor will be `100`. As the number approaches `100.0` the quality of travel is getting worse. `-1.0` indicates that a Jam Factor could not be calculated.
+##### __JamFactor__: Percent of traffic jam. The number between `0.0` and `100.0` indicating the expected quality of travel. When there is a road closure, the Jam Factor will be `100`. As the number approaches `100.0`, the quality of travel gets worse. `-1.0` indicates that a Jam Factor could not be calculated.
 
 ##### __CurrentJamFactor__: Jam on route (in percent) from real time traffic information.
  
 ##### __StatisticJamFactor__: Jam on route (in percent) from statistic traffic information (traffic patterns).
 
-##### __BoundingBox__: Bounding box of traffic info geometry (maximum extend). Define a bounding box (in [WGS84](index.html#page-glossary-coordinate_system.md) format).
+##### __BoundingBox__: Bounding box of traffic info geometry (maximum extent). Define a bounding box (in [WGS84](index.html#page-glossary-coordinate_system.md) format).
 The bounding box parameter is contains a couple of coordinates that represent the bottom left corn and the top right corn.
  * minX: minimal value of longitude (X axis).
  * minY: minimal value of latitude (Y axis).
@@ -153,28 +153,28 @@ The bounding box parameter is contains a couple of coordinates that represent th
  * maxY: maximal value of latitude (Y axis).
 
 ##### __CurrentAvrSpeed__: The current average speed.
-* unity: measure of unit. Default value `kph` (kilometer by hour). Available values are `kph` and `mph`.
+* unity: unit of measure. Default value `kph` (kilometers per hour). Available values are `kph` and `mph`.
 
 ##### __CurrentDuration__: The current time to traverse this route.
-* unity: measure of unit. Default value `second`. 
+* unity: unit of measure. Default value `second`. 
 
 ##### __FreeFlowAvrSpeed__: The average speed without jam.
-* unity: measure of unit. Default value `kph` (kilometer by hour). Available values are `kph` and `mph`.
+* unity: unit of measure. Default value `kph` (kilometers per hour). Available values are `kph` and `mph`.
 
 ##### __FreeFlowDuration__: The time without jam to traverse this route.
-* unity: measure of unit. Default value `second`. 
+* unity: unit of measure. Default value `second`. 
 
 ##### __JamFactorTrend__: The number between `-1.0` and `1.0` indicating the trend of the jam factor over a period of time. As the number approaches `1.0` the jam factor is getting worse.
 
 ##### __Length__: Length of traffic jam.
-* unity: measure of unit. Default value `m` (meter).
+* unity: unit of measure. Default value `m` (meter).
 
-##### __Offset__: Offset beging at start of jam segment.
-* unity: measure of unit. Default value `m` (meter).
+##### __Offset__: Offset beginning at start of jam segment.
+* unity: unit of measure. Default value `m` (meter).
 
 ##### __RelevanceScore__: This indicates the level of confidence that traffic info source has in the flow data. The normal value will be a value from `0.0` to `1.0` where `1.0` is the highest level of confidence (i.e. dense sensor coverage) and `0.0` is the lowest level of confidence (i.e. completely estimated).
 
-##### __Reason__: Reason of traffic jam.
+##### __Reason__: Reason for traffic jam.
 * Available values:
  * `NA`: not available.
  * `CONGESTION`: traffic congestion (jam).
@@ -201,7 +201,7 @@ The bounding box parameter is contains a couple of coordinates that represent th
 
 ##### __Polyline__: Geometry of traffic information. String contains a list of coordinates in [WGS84](index.html#page-glossary-coordinate_system.md) format.
 * points: number of coordinate.
-* Line: Used in JSON output, is an array of coordinate of polyline.
+* Line: Used in JSON output, is an array of coordinates of polyline.
  * X: longitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
  * Y: latitude in degrees [WGS84](index.html#page-glossary-coordinate_system.md).
 
@@ -283,7 +283,7 @@ JSON Sample:
 					"PredictedSecondsInFuture": "0",
 					"JamFactor": 40.275303,
 					"CurrentJamFactor": 55.8835,
-					"StatisticJamFactor": 55.8835
+					"StatisticJamFactor": 55.8835,
 					"BoundingBox": {
 						"minX": 5.42752,
 						"minY": 43.28165,
@@ -451,7 +451,7 @@ JSON Sample:
 					"PredictedSecondsInFuture": "0",
 					"JamFactor": 47.253098,
 					"CurrentJamFactor": 55.8835,
-					"StatisticJamFactor": 55.8835 
+					"StatisticJamFactor": 55.8835, 
 					"BoundingBox": {
 						"minX": 1.08363,
 						"minY": 49.42724,

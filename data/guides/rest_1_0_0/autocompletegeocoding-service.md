@@ -19,7 +19,9 @@ _For more details: [Wikipedia](https://en.wikipedia.org/wiki/Geocoding)_
 The request must be sent with the HTTP method `POST` and the HTTP header `Content-Type` set to `application/json`. 
 
 Sample:
-URI: `/bgis/service/geocoding/autocomplete/1.0`
+URI: `/bgis/service/1.0/geocoding/autocomplete`
+
+The former URI `/bgis/service/geocoding/autocomplete/1.0` remains available for backward compatibility; use `/bgis/service/1.0/geocoding/autocomplete` in new developments.
 
 POST data:
 ```
@@ -79,7 +81,7 @@ JSON Sample:
 
 
 #### Error response
-If an error occurs during the process on server side, only an error object will be returned in the response. See the Error example section below.
+If an error occurs during the process on the server side, only an error object will be returned in the response. See the Error example section below.
 * `code`: error code. 
 * `message`: error message. 
 * `coordinate`: coordinate of error (optional). 

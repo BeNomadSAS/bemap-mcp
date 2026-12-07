@@ -95,7 +95,7 @@ See [Error handling](index.html#subpage-jsapi_2_0_0-error-handling.md).
 - **`bemap.Context` constructor.** New optional fields (`chargingStationProvider` and others) are additive — existing init code keeps working.
 - **Map classes** — `bemap.Map`, `bemap.LeafletMap`, `bemap.Ol3Map`, `bemap.MapLibreMap` — not touched.
 - **Model classes** — `bemap.Marker`, `bemap.Polyline`, `bemap.Polygon`, `bemap.Coordinate`, `bemap.BoundingBox`, `bemap.Color`, `bemap.LineStyle`, … every model class survives.
-- **`bemap.ajax`** legacy helper — kept for retrocompat.
+- **`bemap.ajax`** legacy helper — kept for backward compatibility.
 
 ## See also
 

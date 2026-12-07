@@ -73,7 +73,7 @@ Sample of WMS GetFeatureInfo request:
 
 #### __Extra parameters (not part of the WMS standard)__
 
-##### __ANGLE__: Orientation angle of vehicle. Use it to make the search more precise. Use it with "speed" parameter.
+##### __ANGLE__: Orientation angle of the vehicle. Use it to make the search more precise. Use it with the "speed" parameter.
 * Default value: `-1.0`.
 
 ##### __ATTRIBUTES__: Comma-separated list of BeNomad attribute codes.
@@ -86,7 +86,7 @@ Sample of WMS GetFeatureInfo request:
 * Available values are:
  * `REVGEOCODING_SEARCH`: Enable the road match search by reverse geocoding to return a postal address.
  * `POLYGON_SEARCH`: Enable search on polygon layers.
- * `OTHER_SEARCH`: Enable the research on any layers type (POI, park, etc.). See the layers parameter.
+ * `OTHER_SEARCH`: Enable the search on any layer type (POI, park, etc.). See the layers parameter.
  * `VISIBLE_FILTER`: Return only the objects visible on the map.
  * `POLYGON`: Return the coordinates of the shape of each found element.
  * `DISTANCE_FROMCENTER`: Calculate the distance in meters between the request center and each element.
@@ -102,7 +102,7 @@ Sample of WMS GetFeatureInfo request:
 ##### __LANGUAGE__: Define the language that will be used. If the requested language is not available for an object, the default language will be used. A US-ASCII string that defines an ISO 639-1 (2-letter) language code. The special "IC" (or "ic") language code allows you to search for a country depending on its ISO-3166 Alpha-3 or Alpha-2 country code.
 * Example for French: `&LANGUAGE=FR`.
 
-##### __SPEED__: Speed of vehicle. Use it to make the search more precise. Use it with "angle" parameter.
+##### __SPEED__: Speed of the vehicle. Use it to make the search more precise. Use it with the "angle" parameter.
 * Default value: `-1.0`.
 
 ##### __STYLES__: Comma-separated list of one or more rendering style names.

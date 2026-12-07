@@ -57,7 +57,7 @@ $(document).ready(function() {
 <li><code>map.moveToBoundingBox(bbox)</code> — frame a rectangle; centre and zoom are computed for you.</li>
 <li><code>map.moveToLayerData(layer)</code> — frame everything currently in a layer.</li>
 <li>Read it back: <code>getCenter()</code>, <code>getZoom()</code>, <code>getBoundingBox()</code>, <code>getRotation()</code>.</li>
-<li>MapLibre adds true 3D camera control: <code>setPitch()</code>, <code>setBearing()</code>.</li>
+<li>MapLibre adds true 3D camera control: <code>setPitch()</code>. <code>setBearing()</code> works on all three engines.</li>
 </ul>
 
 ## Usage

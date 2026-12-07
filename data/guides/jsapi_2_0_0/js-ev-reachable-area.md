@@ -149,7 +149,7 @@ new bemap.EvReachableArea(context)
 | --- | --- | --- |
 | `getPolygon()` | `Array<bemap.Coordinate>` | Ready for `new bemap.Polygon(...)`. Empty when `polyline: false` was requested. |
 | `getEncodedPolygon()` | String \| null | Google-encoded polyline. Only present when `encodedPolyline: true`. |
-| `getBoundingBox()` | `bemap.BoundingBox \| null` | |
+| `getBoundingBox()` | `bemap.BoundingBox` or `null` | |
 
 ## Notes
 

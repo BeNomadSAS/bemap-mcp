@@ -2,7 +2,7 @@
 
 
 ## Geoserverinfo service
-Expose the information, limitations and statistics of map data about the Geo-server(s).
+Expose the information, limitations and statistics about the map data of the Geo-server(s).
 
 ### Summary
 1. Request
@@ -17,6 +17,8 @@ The request must be sent with the HTTP method `POST` and the HTTP header `Conten
 
 Sample:
 URI: `/bgis/service/1.0/geoserverinfo`
+
+The former URIs `/bgis/service/geoserverinfo/1.0` and `/bgis/service/geoServerInfo/1.0` remain available for backward compatibility; use `/bgis/service/1.0/geoserverinfo` in new developments.
 
 POST data:
 ```
@@ -94,12 +96,6 @@ JSON Sample:
             "description": "Allow to get the information about the selected geoserver, like copyright of map data, limits, etc."
         },
         {
-            "fieldName": "customService",
-            "serviceName": "Custom",
-            "title": "Custom",
-            "description": "Allow access to custom service (only for demonstration)"
-        },
-        {
             "fieldName": "mappingService",
             "serviceName": "Mapping",
             "title": "Mapping",
@@ -146,18 +142,6 @@ JSON Sample:
             "serviceName": "RoadsExtractor",
             "title": "Roads extractor",
             "description": "Performs a Road-Matching (or Map-Matching) process for a specified type of vehicle within a specified polygon."
-        },
-        {
-            "fieldName": "geofencingChkService",
-            "serviceName": "GeofencingChk",
-            "title": "DEPRECATED Geofencing checker",
-            "description": "Deprecated replaced by Geofencing"
-        },
-        {
-            "fieldName": "geofencingMgrService",
-            "serviceName": "GeofencingMgr",
-            "title": "DEPRECATED Geofencing manager",
-            "description": "Deprecated replaced by Geofencing"
         },
         {
             "fieldName": "geofencingService",

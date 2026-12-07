@@ -62,7 +62,7 @@
 | `WORLD_CAPITALS`            | 7001     | World capitals                                               |
 | `VEHICLE_REPAIR`            | 7310     | Vehicle repair facility                                      |
 | `PETROL_STATION`            | 7311     | Petrol station                                               |
-| `RENT_A_CAR`                | 7312     | Rent a car facility                                          |
+| `RENT_A_CAR`                | 7312     | Car rental facility                                          |
 | `PARKING_GARAGE`            | 7313     | Parking garage                                               |
 | `HOTEL_MOTEL`               | 7314     | Hotel or motel                                               |
 | `RESTAURANT`                | 7315     | Restaurant                                                   |
@@ -163,7 +163,7 @@
 | `MILITARY_CEMETERY`         | 9915     | Military cemetery                                            |
 | `MONASTERY`                 | 9916     | Monastery                                                    |
 | `MONUMENT`                  | 9917     | Monument                                                     |
-| `NATURAL_RESERVE`           | 9918     | Natural reserve                                              |
+| `NATURAL_RESERVE`           | 9918     | Nature reserve                                              |
 | `PRISON`                    | 9919     | Prison                                                       |
 | `ROCKS`                     | 9921     | Rocks                                                        |
 | `WALKING_AREA`              | 9924     | Walking area                                                 |

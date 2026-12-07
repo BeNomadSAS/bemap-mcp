@@ -969,7 +969,7 @@ Each filter is a **string** following this structure:
 
 - Under `filtersVersion` 1, an action like `prefCoeff` does **not exclude** stations: `"pool.brand /= /.*Tesla.*/ -> prefCoeff=5.0;"` keeps all 11 pools. In this search it changed neither the pools returned nor their order (measured with `prefCoeff=10.0` and `0.1`). Under `filtersVersion` 2 the same filter keeps 1 pool.
 
-- Improperly formatted filters are **not ignored**. Under version 1 the search answers `400 CHARGING_STATION_FAILED` and names the filter: an action without its trailing `;` gives "Invalid format of charging station filter with value …", a field the filter language does not know (`pool.nameOfPool`) "Unsupported filter field: 'nameOfPool'". Under version 2 an unknown field is accepted and ignored: `200`, nothing filtered.
+- Improperly formatted filters are **not ignored**. Under version 1 the search answers `400 CHARGING_STATION_FAILED` and names the filter: an action without its trailing `;` gives "Invalid format of charging station filter with value …", and a field unknown to the filter language (`pool.nameOfPool`) gives "Unsupported filter field: 'nameOfPool'". Under version 2 an unknown field is accepted and ignored: `200`, nothing filtered.
 ---
 <a name="chargingstation_filtersVersion_tutorial"></a>
 
@@ -2703,7 +2703,7 @@ Values are case-sensitive and must match the exact provider keys configured in t
 
 The providers your account may use are the keys of `chargingStationProviders` in `GET /bgis/service/acl/1.0/user/details`; they differ per account and per environment. `"ecoMovement"` is recommended, and it is the only provider that carries charge passes and tariffs.
 
-A provider your account does not hold is refused with `400` and the code `INTERNAL_ERROR` (an access refusal, not a server fault). Measured on production, `["ocm", "bemap"]` answers "Not allowed charging station provider for input 'ocm'!".
+A provider your account does not hold is refused with `403` and the code `ACCESS_DENIED` (message "Access denied.", which does not name the provider): for example `["ocm", "bemap"]` when `ocm` is not among your providers.
 
 Combine with `mode: "LOCAL_OR_REMOTE"` to ensure compatibility with both local cache and remote API access.
 

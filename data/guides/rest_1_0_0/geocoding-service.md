@@ -30,7 +30,7 @@ POST data:
 		"street": "villa des pyrénées"
 	},
 	"searchType": "FUZZY",
-	"maximumResult": 2,
+	"maximumResults": 2,
 	"language": "fr"
 }
 ```
@@ -38,7 +38,7 @@ POST data:
 All coordinates are defined by longitude and latitude, see the [coordinate system](index.html#page-glossary-coordinate_system.md) glossary for more details.
 
 #### __Parameters__
-The parameters `country`/`countryCode` or `bbox` can be used alternately, but the presence of one of them in the request is mandatory.
+The parameters `country`/`countryCode` or `bbox` can be used alternatively, but the presence of one of them in the request is mandatory.
 To restrict the search area with a bounding box, use the `boundingBox` parameter.
 
 <a target="_blank" rel="noopener" href="scheme.html?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.geocodingService.GeocodingRequest">Show the class diagram</a>

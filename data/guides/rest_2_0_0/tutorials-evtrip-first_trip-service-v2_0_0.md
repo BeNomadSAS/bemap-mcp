@@ -83,7 +83,7 @@ To compute the trip, the EV Smart Routing API needs to know which vehicle to use
 
 
 
-To do this selection we have two main APIs:
+To make this selection we have two main APIs:
 
 - A helper API to fill a drop-down list. See the chapter `Select the vehicle from a drop-down list` below.
 - An API to find or list the vehicles. See the `Find vehicle` chapter below.
@@ -279,7 +279,7 @@ See more details in the [API reference](index.html#subpage-rest_1_1_0-vehicle-fi
 If you already have GPS coordinates for your trip (lat/lon), you can skip this section.
 Otherwise, use **geocoding** to convert a postal address to coordinates.
 
-The EV Smart Routing API runs with coordinates (longitude and latitude): if you have a postal address, you need to find the coordinate of this address.
+The EV Smart Routing API runs with coordinates (longitude and latitude): if you have a postal address, you need to find the coordinates of this address.
 
 To do this, 2 APIs are available:
 
@@ -291,8 +291,8 @@ To do this, 2 APIs are available:
 This API can take the postal address in categorized fields and returns the coordinate and postal address.
 
 - The `address` field contains subfields like `country`, `city` and `street`. More fields are available.
-- The `language` field defines the language in search and response.
-- The `maximumResults` field defines the maximum results to be returned in the response. The response names it `maximunResult`, spelled so by the service.
+- The `language` field defines the language of the search and of the response.
+- The `maximumResults` field defines the maximum number of results to be returned in the response. The response names it `maximunResult`, spelled so by the service.
 
 For more details, see the [API reference](index.html#subpage-rest_1_0_0-geocoding-service.md).
 

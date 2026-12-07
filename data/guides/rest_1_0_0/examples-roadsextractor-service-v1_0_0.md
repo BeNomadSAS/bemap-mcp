@@ -1,5 +1,5 @@
 ## Roads extractor
-Extract the roads information from a specified polygon and a type of vehicle.
+Extract the road information from a specified polygon and a type of vehicle.
 Performs a Road-Matching (or Map-Matching) process for a specified type of vehicle within a specified polygon.
 This method builds a list of `ExtractedRoadFront` on each road element within the specified polygon.
 For road elements which are open in both directions according to the specified type of vehicle, two `ExtractedRoadFront` will be created, one for each direction.
@@ -40,7 +40,7 @@ For more details see the documentation API of [Roads extractor](index.html#subpa
             </select>
           </div>
           <div class="col-md-6">
-            <label for="classIdFilters" class="control-label">Class ID Filters (comma separated). The class ID must be a road network.</label>
+            <label for="classIdFilters" class="control-label">Class ID filters (comma-separated). The class IDs must be road network classes.</label>
             <input type="text" class="form-control" id="classIdFilters" value="" placeholder="e.g. 4000,4016,4032,4048,4064,4080,4096,4256,4272,4288,4304,4320,4336,4512,4528,4544,4560,4576,4592,4768,4784,4800,4816,4832,4848" />
           </div>
         </div>

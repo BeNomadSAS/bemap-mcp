@@ -394,3 +394,23 @@ JSON Sample:
 }
 ```
 
+
+
+
+## TraceRoute service with an RNC response
+The same road-matching, with the result returned as three RNC commands, ready to be sent to a navigation application that accepts the RNC format:
+
+1. `setVehicleProfile`, built from the `routingVehicleProfile` of the request;
+2. `setRouteCriteria`, built from the optimization mode of the calculated route;
+3. `startCircuitNav`, carrying the matched route.
+
+### Request
+The request must be sent with the HTTP method `POST` and the HTTP header `Content-Type` set to `application/json`, to `/bgis/service/routing/1.0/traceroute/rnc`. It takes the same request as the trace route service (`TraceRouteRequest`) and requires the `ROLE_TRACEROUTE` right.
+
+### Response
+
+<a target="_blank" rel="noopener" href="scheme.html?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.rnc.RncRoutingResponse">Show the class diagram</a>
+
+```
+{"bemap":{"language":"!include","url":"/bgis/service/documentation/1.0/buildclass.md?className=com.benomad.bgis.fe.protocol.service.v1_0_0.model.rnc.RncRoutingResponse"}}
+```

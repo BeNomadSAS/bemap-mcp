@@ -32,7 +32,7 @@ To perform a map rendering of a specific area, three options are available:
 
 See below for more details of parameters.
 
-##### __action__: Name of service (action), here is `mapping`.
+##### __action__: Name of service (action), here: `mapping`.
 
 ##### __bbox__: Define the bounding box in WGS84 format. Performs a zoom operation inside the specified screen rectangular area.
 The bounding box parameter contains a pair of coordinates representing the bottom-left and top-right corners of the rendered map.
@@ -46,7 +46,7 @@ Second couple of coordinates is composed of maximal values of longitude (X axis)
 * URL Format: `&center=longitude,latitude`.
 * Possible exceptions are `MissingCoordinateParameterException` and `NotValidCoordinateParameterException`.
 
-##### __radius__: Define the radius of area in meters, used together with the center parameter.
+##### __radius__: Define the radius of the area in meters, used together with the center parameter.
 * Possible exceptions are `MissingRadiusParameterException` and `NotValidRadiusParameterException`.
 
 ##### __tileX__: Define the column (X axis) of tile. This coordinate can be reversed by using the `reverseTileX` parameter.

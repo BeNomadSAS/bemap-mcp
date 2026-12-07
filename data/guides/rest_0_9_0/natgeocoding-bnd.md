@@ -26,7 +26,7 @@ All coordinates are defined by longitude and latitude, see the [coordinate syste
 #### __Mandatory parameters__
 See below for more details of parameters.
 
-##### __action__: Name of service (action), here is `natgeocoding`.
+##### __action__: Name of service (action); here, `natgeocoding`.
 
 ##### __query__: textual postal address or POI name.
 

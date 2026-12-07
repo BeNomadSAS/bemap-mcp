@@ -82,7 +82,7 @@ JSON Sample:
                         "lat": 48.8739
                     },
                     "distanceFromRequest": 9.91,
-                    "postalCode": {
+                    "postalAddress": {
                         "countryCode": "FRA",
                         "country": "France",
                         "state": "Île-de-France",
@@ -121,7 +121,7 @@ JSON Sample:
                         "lat": 48.8738
                     },
                     "distanceFromRequest": 28.18,
-                    "postalCode": {
+                    "postalAddress": {
                         "countryCode": "FRA",
                         "country": "France",
                         "state": "Île-de-France",
@@ -170,7 +170,7 @@ JSON Sample:
                         "lat": 48.87474
                     },
                     "distanceFromRequest": 0.0,
-                    "postalCode": {
+                    "postalAddress": {
                         "countryCode": "FRA",
                         "country": "France",
                         "state": "Île-de-France",
@@ -209,7 +209,7 @@ JSON Sample:
                         "lat": 48.87482
                     },
                     "distanceFromRequest": 9.63,
-                    "postalCode": {
+                    "postalAddress": {
                         "countryCode": "FRA",
                         "country": "France",
                         "state": "Île-de-France",

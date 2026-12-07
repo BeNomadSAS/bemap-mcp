@@ -1,5 +1,5 @@
 # EV Smart Routing
-Performs a route calculation dedicated to electrical vehicles optimizing overall driving and charging time. If necessary, the resulting route includes charging stations where recharging is required.
+Performs a route calculation dedicated to electric vehicles, optimizing overall driving and charging time. If necessary, the resulting route includes charging stations where recharging is required.
 Finally, the result includes all related information of these charging stations.
 
 ## Sample
@@ -138,7 +138,7 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
       </p>
       <p>
         <div id="temperatureGroup">
-          <span class="fas fa-thermometer-half"></span> Outside temperature <span id="temperatureValue"></span> °.
+          <span class="fas fa-thermometer-half"></span> Outside temperature <span id="temperatureValue"></span> °C.
           <div id="temperatureSlider" title="If Automatic weather deactivated, manual temperature to be defined" class="temperature-gradient"></div>
         </div>
       </p>
@@ -259,7 +259,7 @@ For more details see the documentation API of [EV Smart Routing](index.html#subp
     <h3><span id="drivingHeaderLabel">Driving style</span></h3>
     <div class="listContainer">
       <p>
-        <input type="checkbox" id="allowMaxSpdReco" title="Allow to calculate the maximum speeds to reach destination or step-point"> Allow to calculate the maximum speeds to reach destination or step-point.
+        <input type="checkbox" id="allowMaxSpdReco" title="Calculate the maximum speeds to reach the destination or step-point"> Calculate the maximum speeds to reach the destination or step-point.
       </p>
       <p>&nbsp;</p>
       <p>

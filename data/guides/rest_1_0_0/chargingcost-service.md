@@ -6,7 +6,7 @@ Compute an estimated charging cost and time, based on vehicle, connector power, 
 The tariffs can be retrieved from the Tariffs service or Charging Station service.
 The time-zone can be retrieved from the Charging Station service.
 
-See the [tutorial of the full services process](index.html#subpage-rest_1_0_0-tutorials-chargingcost_from_charging_station_tariffs-v1_0_0.md) to build a request from the Charging Station and Tariffs services.
+See the [tutorial on the full services process](index.html#subpage-rest_1_0_0-tutorials-chargingcost_from_charging_station_tariffs-v1_0_0.md) to build a request from the Charging Station and Tariffs services.
 
 ### Summary
 1. Request
